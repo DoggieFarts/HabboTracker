@@ -4,7 +4,8 @@ Rastreador público de precios del Mercadillo de Habbo (por ejemplo `habbo.es` y
 
 ## Qué tiene
 
-- **Mercado:** todos los furnis con ventas, con su precio justo (mediana de 30 días), rango normal, minigráfica de 30 días y días para revender. Buscador de los ~18,000 furnis de cada hotel.
+- **Inicio:** estilo app de compras, en claro. Buscador grande, accesos por categoría (Raros, Ropa, Navidad, Halloween, Club, Menos de 50 créditos; salen del código de cada furni) y filas que se deslizan: "Buen momento ahora" (los 2 mejores para comprar y para vender, en vivo), "Abajo de su precio justo", "Lo más vendido" y "Recién llegados"; al final, el índice del mercado y el estado de los datos. En el celular, barra flotante abajo. Es un sitio de fans y lo dice en la página: no está afiliado a Habbo ni a Sulake.
+- **Explorar:** todos los furnis con ventas, con su precio justo (mediana de 30 días), rango normal, minigráfica de 30 días y días para revender. Buscador de los ~18,000 furnis de cada hotel, con filtro por categoría.
 - **Lanzamientos:** furnis nuevos de los últimos 30 días y cuánto han bajado desde su máximo.
 - **Presupuesto:** arma una lista de compras según tus créditos y en cuánto quieres revender.
 - **Gangas (en vivo):** furnis publicados muy por debajo de su precio justo que se venden lo bastante seguido para revenderlos pronto. Cada visitante ajusta sus filtros (descuento, ganancia, días para revender, ventas por día, precio máximo) y se guardan en su navegador; los valores de inicio salen de `vigia` en `avisos.json`. Los raros sin ventas en el último mes no entran: no hay un precio justo confiable con qué compararlos.
