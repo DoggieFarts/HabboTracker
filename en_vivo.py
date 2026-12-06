@@ -9,7 +9,7 @@ Mercadillo lo más frescos que Habbo permite.
   * Cada 10 segundos escribe vivo.json, que un servidor web (Caddy) entrega por HTTPS.
   * Guarda cada lectura en disco (un archivo .csv.gz por día) para entrenar más adelante un modelo de
     reventa el mismo día. Ocupa de ~4 a ~21 MB por día según el ritmo; borra los archivos más viejos que GUARDAR_DIAS.
-  * Resume cada 10 minutos los más vendidos (precio más bajo del intervalo y ofertas abiertas al cierre) y
+  * Resume cada 5 minutos los más vendidos (precio más bajo del intervalo y ofertas abiertas al cierre) y
     escribe las últimas 48 horas de cada uno en intradia/<room|wall>/<clase>.json, para la gráfica del día.
     Al reiniciar, rehace ese resumen con las lecturas guardadas.
 
@@ -22,7 +22,7 @@ Solo usa la biblioteca estándar de Python. La configuración viene de /etc/merc
   PAUSA_MIN  segundos mínimos entre consultas a Habbo (por defecto 1)
   HISTORIAL  carpeta donde guardar cada lectura (por defecto /var/lib/mercadillo/historial[-hotel])
   GUARDAR_DIAS  cuántos días de lecturas conservar (por defecto 120)
-  INTRADIA   carpeta del resumen cada 10 min (por defecto intradia[-hotel] junto a SALIDA)
+  INTRADIA   carpeta del resumen cada 5 min (por defecto intradia[-hotel] junto a SALIDA)
 """
 
 from __future__ import annotations
@@ -64,7 +64,7 @@ KEEP_SECONDS = 3 * 3600    # en vivo.json solo van precios de las últimas 3 hor
 HIST_DIR = Path(os.environ.get("HISTORIAL", f"/var/lib/mercadillo/historial-{HOTEL_ENV}" if HOTEL_ENV else "/var/lib/mercadillo/historial"))
 KEEP_DAYS = int(os.environ.get("GUARDAR_DIAS", "120"))
 INTRA_DIR = Path(os.environ.get("INTRADIA", OUT.parent / (f"intradia-{HOTEL_ENV}" if HOTEL_ENV else "intradia")))
-STEP = 600                 # un punto de la gráfica del día cada 10 minutos
+STEP = 300                 # un punto de la gráfica del día cada 5 minutos (la vuelta del top tarda ~3 min)
 INTRA_SECONDS = 48 * 3600  # cuánto cubre la gráfica del día
 SIGNAL_SECONDS = 6 * 3600  # contra cuándo se comparan las ofertas abiertas para la señal de venta
 USER_AGENT = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
@@ -154,7 +154,6 @@ class Live:
         self.bucket: int | None = None
         self.offers_6h: dict[str, int] = {}          # ofertas abiertas de hace ~6 h, para la señal de venta
         self.rebuilt = False
-        self.cleaned_at = 0.0
         self.load_previous()
 
     def load_previous(self) -> None:
@@ -253,7 +252,7 @@ class Live:
         if self.calm >= CALM_TO_SPEED_UP and self.pause > self.floor:  # sin quejas: se acelera un poco
             self.pause, self.calm = max(self.floor, self.pause * 0.9), 0
 
-    # ---- gráfica del día: un punto cada 10 minutos de los más vendidos ----
+    # ---- gráfica del día: un punto cada 5 minutos de los más vendidos ----
     def track(self, key: str, price: int | None, offers: int | None, t: int) -> None:
         bucket = t - t % STEP
         if self.bucket is None:
@@ -297,7 +296,7 @@ class Live:
         self.offers_6h = {}
         for k, bars in self.bars.items():
             # el intervalo más cercano a hace 6 h, con hasta media hora de margen
-            for d in (0, -STEP, STEP, -2 * STEP, 2 * STEP, -3 * STEP, 3 * STEP):
+            for d in sorted(range(-1800, 1801, STEP), key=abs):
                 v = bars.get(target + d)
                 if v and v[1] is not None:
                     self.offers_6h[k] = v[1]
@@ -321,15 +320,6 @@ class Live:
                 failed += 1
                 if failed == 1:
                     log(f"No se pudo escribir la gráfica del día en {INTRA_DIR} ({e}).")
-        if time.time() - self.cleaned_at > 3600:   # una vez por hora: fuera los que ya no se actualizan
-            self.cleaned_at = time.time()
-            cutoff = time.time() - INTRA_SECONDS
-            for f in INTRA_DIR.glob("*/*.json"):
-                try:
-                    if f.stat().st_mtime < cutoff:
-                        f.unlink(missing_ok=True)
-                except OSError:
-                    pass
 
     def rebuild_intraday(self) -> None:
         """Al arrancar, rehace las últimas 48 h de la gráfica del día con las lecturas guardadas."""

@@ -745,7 +745,7 @@
       </div>
       <div id="intra-chart" class="intra-chart"></div>
       <div class="intra-legend">
-        <span><i style="background:var(--accent)"></i>Oferta más barata cada 10 min</span>
+        <span><i style="background:var(--accent)"></i>Oferta más barata cada 5 min</span>
         <span><i style="background:var(--surface-3);height:8px"></i>Ofertas abiertas</span>
         <span><i style="background:var(--muted);height:1px"></i>Precio justo</span>
       </div>
@@ -1153,7 +1153,7 @@
   }
 
   // ---- Señal de venta y gráfica de las últimas 48 h ----
-  // en_vivo.py resume cada 10 min a los más vendidos (oferta más barata y ofertas abiertas) y publica en
+  // en_vivo.py resume cada 5 min a los más vendidos (oferta más barata y ofertas abiertas) y publica en
   // vivo.json cuántas ofertas había hace ~6 h (offers_6h). Buen momento para vender: lo que recibirías al
   // precio en vivo, ya sin comisión, está al menos 10% arriba del precio justo, y las ofertas abiertas bajaron
   // al menos 20% en 6 h (se están comprando más rápido de lo que se publican). Con menos de 5 ofertas hace 6 h
@@ -1170,7 +1170,6 @@
     if (above < SELL.above || net - s.fair < SELL.minCredits || drop < SELL.drop) return null;
     return { net, above, drop, o6 };
   }
-  const sellRule = () => `lo que recibirías al precio en vivo (ya sin comisión) supera el precio justo por ${Math.round(SELL.above * 100)}% o más y las ofertas abiertas bajaron ${Math.round(SELL.drop * 100)}% o más en ${SELL.hours} h`;
 
   function renderSellList() {
     const box = $("sell-list");
@@ -1182,7 +1181,7 @@
     box.hidden = false;
     const head = `<div class="section-header"><h2>Buen momento para vender</h2><span class="note">${rows.length} de ${fmt(tracked.length)} más vendidos</span></div>`;
     if (!rows.length) {
-      box.innerHTML = head + `<div class="empty" style="padding:28px 24px"><strong>Ninguno ahora mismo</strong>Aparecen aquí cuando ${sellRule()}.</div>`;
+      box.innerHTML = head + `<div class="empty" style="padding:28px 24px"><strong>Ninguno ahora mismo</strong>Aparecen aquí cuando lo que recibirías al precio en vivo (ya sin comisión) supera el precio justo por ${Math.round(SELL.above * 100)}% o más y las ofertas abiertas bajaron ${Math.round(SELL.drop * 100)}% o más en ${SELL.hours} h.</div>`;
       return;
     }
     box.innerHTML = head + `<div class="table-scroll"><table class="market-table"><thead><tr>
@@ -1204,10 +1203,10 @@
     if (!index.live || !live || !live.intradia || !s.c) return null;
     try { return new URL(`${live.intradia}${s.t}/${fileName(s.c)}.json`, index.live).href; } catch (e) { return null; }
   }
-  // se vuelve a bajar al abrir otro furni o cuando ya pasó un intervalo de 10 min
+  // se vuelve a bajar al abrir otro furni o cuando ya pasó un intervalo de 5 min
   function refreshIntraday(s) {
     if (!s) return;
-    if (intra && intra.key === s.key && Date.now() - intra.at < 600000) { drawIntraday(); return; }
+    if (intra && intra.key === s.key && Date.now() - intra.at < 300000) { drawIntraday(); return; }
     const url = intraUrl(s);
     if (!url) { drawIntraday(); return; }
     intra = { key: s.key, data: intra && intra.key === s.key ? intra.data : null, at: Date.now() };
@@ -1271,7 +1270,7 @@
       `<text x="${x(t)}" y="${H - 5}" text-anchor="${["start", "middle", "end"][k]}" ${mono}>${k === 2 && pts.at(-1).now ? "ahora" : fmtTime(t)}</text>`).join("");
     const last = pts.at(-1);
     const nowDot = last.now && last.p != null ? `<circle cx="${x(last.t)}" cy="${y(last.p)}" r="3.5" fill="#f5b83d"/>` : "";
-    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Oferta más barata y ofertas abiertas cada 10 minutos en las últimas 48 horas">
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Oferta más barata y ofertas abiertas cada 5 minutos en las últimas 48 horas">
       ${ticks}${bars}${fairLine}<path d="${path}" fill="none" stroke="#f5b83d" stroke-width="1.8" stroke-linejoin="round"/>${nowDot}
       ${times}<line id="intra-cross" y1="${pad.t}" y2="${H - pad.b}" stroke="rgba(232,236,243,.3)" visibility="hidden"/>
       <circle id="intra-dot" r="4" fill="#f5b83d" stroke="#070b14" stroke-width="2" visibility="hidden"/></svg>
