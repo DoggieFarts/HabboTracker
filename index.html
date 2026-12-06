@@ -9,9 +9,11 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 5' shape-rendering='crispEdges'%3E%3Cpath fill='%238C5E06' d='M1 0h3v5H1zM0 1h5v3H0z'/%3E%3Cpath fill='%23D6961A' d='M1 1h3v3H1z'/%3E%3Cpath fill='%23F6D46B' d='M1 1h1v1H1z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Fira+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Fira+Sans:wght@400;500;600;700&family=Pixelify+Sans:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-  /* Sistema de diseño (skill ui-ux-pro-max): Dark Mode OLED, Fira Sans + Fira Code, acento oro crédito */
+  /* Sistema de diseño: oscuro con toque pixel (skill redesign-existing-projects). Títulos en Pixelify Sans,
+     texto en Fira Sans, números en Fira Code. Un solo acento: el oro de los créditos; verde y rojo solo para
+     subidas y bajadas. Paneles con borde de 2 px y sombra dura hacia abajo, esquinas cortas, como bloques. */
   :root {
     --bg: #070b14;
     --surface: #0d1320;
@@ -30,11 +32,13 @@
     --green-soft: rgba(52, 211, 153, 0.12);
     --red: #f87171;
     --red-soft: rgba(248, 113, 113, 0.12);
-    --font-head: 'Fira Sans', system-ui, sans-serif;
+    --font-head: 'Pixelify Sans', 'Fira Sans', system-ui, sans-serif;
     --font-body: 'Fira Sans', system-ui, sans-serif;
     --mono: 'Fira Code', ui-monospace, monospace;
-    --radius: 14px;
-    --radius-sm: 10px;
+    --radius: 8px;
+    --radius-sm: 6px;
+    --edge: 0 3px 0 0 rgba(0, 0, 0, 0.45);          /* sombra dura de bloque */
+    --edge-press: inset 0 -3px 0 0 rgba(0, 0, 0, 0.28);   /* canto inferior de los botones */
     --sidebar-width: 248px;
     --topbar-height: 64px;
     --ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -46,7 +50,8 @@
   html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
-    background: var(--bg);
+    background-color: var(--bg);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Cpath fill='%23ffffff' fill-opacity='0.018' d='M0 0h8v8H0zM8 8h8v8H8z'/%3E%3C/svg%3E");
     color: var(--text);
     font-family: var(--font-body);
     font-size: 15px;
@@ -55,7 +60,9 @@
   }
   button, input, select { font: inherit; color: inherit; }
   a { color: var(--accent); }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+  /* sin ligaduras: en Pixelify Sans "fi" se dibuja como una sola letra parecida a una A ("Tus Altros") */
+  h1, h2, .logo-text { font-family: var(--font-head); font-weight: 600; letter-spacing: 0; text-wrap: balance; font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0; }
   .num, .price-val, .value, .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
@@ -81,15 +88,9 @@
     font-weight: 700; font-size: 18px; letter-spacing: -0.01em;
     color: var(--text); text-decoration: none;
   }
-  .logo-icon {
-    width: 32px; height: 32px; border-radius: 9px;
-    background: linear-gradient(135deg, var(--accent-strong), #d6961a);
-    color: var(--accent-ink);
-    display: grid; place-items: center;
-    font-family: var(--mono); font-weight: 600;
-  }
-  .logo small { display: block; font-size: 11px; font-weight: 500; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
-  .nav-label { padding: 0 12px 8px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
+  .logo-icon { width: 32px; height: 32px; flex-shrink: 0; display: block; image-rendering: pixelated; }
+  .logo small { display: block; font-family: var(--font-body); font-size: 12px; font-weight: 500; color: var(--muted); }
+  .nav-label { padding: 0 12px 8px; font-size: 12px; font-weight: 500; color: var(--faint); }
   .nav-group { display: flex; flex-direction: column; gap: 4px; }
   .nav-item {
     display: flex; align-items: center; gap: 12px;
@@ -104,10 +105,12 @@
   }
   .nav-item svg { width: 20px; height: 20px; flex-shrink: 0; }
   .nav-item:hover { color: var(--text); background: var(--surface-2); }
-  .nav-item.active { color: var(--text); background: var(--accent-soft); border-color: rgba(245, 184, 61, 0.25); }
+  .nav-item.active { color: var(--text); background: var(--accent-soft); border: 2px solid rgba(245, 184, 61, 0.45); box-shadow: var(--edge); }
+  .nav-item:active { transform: translateY(1px); }
   .nav-item.active svg { color: var(--accent); }
   .sidebar-footer { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--border); }
   .sidebar-footer label { display: block; font-size: 12px; color: var(--muted); margin: 0 4px 6px; }
+  .fan-note { margin: 12px 4px 0; font-size: 11.5px; line-height: 1.4; color: var(--faint); }
 
   .hotel-select {
     width: 100%; min-height: 44px;
@@ -167,16 +170,17 @@
 
   .content-scroll { flex: 1; padding: 32px; width: 100%; max-width: 1280px; margin: 0 auto; }
   .view-header { margin-bottom: 24px; }
-  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px; }
-  .view-header h1 { font-size: 28px; line-height: 1.2; letter-spacing: -0.02em; margin: 0 0 6px; }
+  .eyebrow { font-size: 13px; font-weight: 600; color: var(--accent); margin: 0 0 4px; }
+  .view-header h1 { font-size: 32px; line-height: 1.15; margin: 0 0 6px; }
   .view-header p { color: var(--muted); margin: 0; max-width: 70ch; }
 
   /* ---------- Tarjetas ---------- */
   .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 28px; }
   .stat-card {
     background: var(--surface);
-    border: 1px solid var(--border);
+    border: 2px solid var(--border);
     border-radius: var(--radius);
+    box-shadow: var(--edge);
     padding: 18px 20px;
     min-width: 0;
   }
@@ -189,7 +193,7 @@
   .trend.down { color: var(--red); }
   .stat-card.accent { border-color: rgba(245, 184, 61, 0.3); background: linear-gradient(180deg, var(--accent-soft), var(--surface) 70%); }
 
-  .data-section { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  .data-section { background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--edge); }
   .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .section-header {
     padding: 16px 20px;
@@ -197,7 +201,7 @@
     display: flex; flex-wrap: wrap; gap: 12px;
     justify-content: space-between; align-items: center;
   }
-  .section-header h2 { font-size: 17px; font-weight: 600; margin: 0; }
+  .section-header h2 { font-size: 19px; margin: 0; }
 
   /* Controles segmentados */
   .controls { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; }
@@ -209,7 +213,8 @@
     transition: color .2s, background-color .2s;
   }
   .btn-filter:hover { color: var(--text); background: var(--surface-3); }
-  .btn-filter[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+  .btn-filter[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); font-weight: 600; box-shadow: var(--edge-press); }
+  .btn-filter:active { transform: translateY(1px); }
 
   /* ---------- Tablas ---------- */
   .market-table { width: 100%; border-collapse: collapse; text-align: left; }
@@ -217,7 +222,7 @@
     position: sticky; top: 0;
     padding: 11px 20px;
     background: var(--surface);
-    color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+    color: var(--muted); font-size: 12.5px; font-weight: 600;
     border-bottom: 1px solid var(--border);
     white-space: nowrap;
   }
@@ -231,7 +236,7 @@
   .furni-cell { display: flex; align-items: center; gap: 12px; min-width: 0; }
   .furni-icon {
     width: 40px; height: 40px; flex-shrink: 0;
-    background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+    background: var(--surface-2); border: 2px solid var(--border-strong); border-radius: 4px;
     display: grid; place-items: center;
   }
   .furni-icon img { max-width: 32px; max-height: 32px; image-rendering: pixelated; }
@@ -240,7 +245,7 @@
 
   .spark { display: block; }
   .price-val { font-weight: 500; font-size: 15px; white-space: nowrap; }
-  .delta-pill { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 6px; font-family: var(--mono); font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .delta-pill { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 3px; font-family: var(--mono); font-size: 12px; font-weight: 600; white-space: nowrap; }
   .delta-pill.down { background: var(--green-soft); color: var(--green); }
   .delta-pill.up { background: var(--red-soft); color: var(--red); }
   .delta-pill.flat { background: var(--surface-3); color: var(--muted); }
@@ -265,7 +270,7 @@
   .detail-panel {
     width: min(640px, 100%); height: 100%;
     background: var(--surface);
-    border-left: 1px solid var(--border);
+    border-left: 2px solid var(--border-strong);
     padding: 28px;
     overflow-y: auto; overscroll-behavior: contain;
     transform: translateX(100%);
@@ -274,9 +279,9 @@
   .overlay.active .detail-panel { transform: translateX(0); }
   .detail-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 24px; }
   .detail-title { display: flex; align-items: center; gap: 14px; min-width: 0; }
-  .detail-title .furni-icon { width: 56px; height: 56px; border-radius: 12px; }
+  .detail-title .furni-icon { width: 56px; height: 56px; border-radius: 6px; }
   .detail-title .furni-icon img { max-width: 44px; max-height: 44px; }
-  #detail-name { margin: 0; font-size: 22px; line-height: 1.25; letter-spacing: -0.01em; }
+  #detail-name { margin: 0; font-size: 24px; line-height: 1.2; }
   #detail-key { color: var(--muted); font-family: var(--mono); font-size: 12.5px; overflow-wrap: anywhere; }
   .close-btn {
     width: 44px; height: 44px; flex-shrink: 0;
@@ -327,7 +332,7 @@
 
   .radar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
   .radar-card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius); box-shadow: var(--edge);
     padding: 18px; cursor: pointer;
     transition: border-color .2s, background-color .2s;
   }
@@ -339,7 +344,7 @@
   .tag { font-size: 12px; padding: 3px 8px; border-radius: 6px; background: var(--surface-3); color: var(--muted); }
   .radar-grid > .empty { grid-column: 1 / -1; }
 
-  .budget-form { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; margin-bottom: 24px; max-width: 640px; }
+  .budget-form { background: var(--surface); border: 2px solid var(--border); box-shadow: var(--edge); border-radius: var(--radius); padding: 24px; margin-bottom: 24px; max-width: 640px; }
   .form-group { margin-bottom: 20px; }
   .form-label { display: block; margin-bottom: 8px; color: var(--muted); font-weight: 500; font-size: 14px; }
   .form-input {
@@ -357,8 +362,41 @@
     font-weight: 600; text-decoration: none;
     cursor: pointer; transition: background-color .2s;
   }
+  .btn-submit { box-shadow: var(--edge-press); }
   .btn-submit:hover { background: var(--accent-strong); }
+  .btn-submit:active { transform: translateY(1px); }
 
+
+  /* Portada: qué hacer ahora */
+  .now-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .now-card { background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius); box-shadow: var(--edge); overflow: hidden; }
+  .now-card.buy { border-color: rgba(245, 184, 61, 0.45); }
+  .now-card.sell { border-color: rgba(52, 211, 153, 0.4); }
+  .now-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px 10px; }
+  .now-head h2 { margin: 0; font-size: 20px; }
+  .now-card.buy h2 { color: var(--accent); }
+  .now-card.sell h2 { color: var(--green); }
+  .now-head p { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
+  .link-btn { flex-shrink: 0; min-height: 36px; padding: 6px 12px; background: var(--surface-2); border: 2px solid var(--border-strong); border-radius: var(--radius-sm); color: var(--text); font-size: 13px; font-weight: 600; cursor: pointer; box-shadow: var(--edge-press); transition: background-color .2s; }
+  .link-btn:hover { background: var(--surface-3); }
+  .link-btn:active { transform: translateY(1px); }
+  .now-list { list-style: none; margin: 0; padding: 0 8px 8px; }
+  .now-item { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 8px; background: transparent; border: none; border-radius: var(--radius-sm); text-align: left; cursor: pointer; transition: background-color .15s; }
+  .now-item:hover { background: var(--surface-2); }
+  .now-item .furni-name { max-width: none; }
+  .now-item .grow { flex: 1; min-width: 0; }
+  .now-item .side { text-align: right; flex-shrink: 0; }
+  .now-item .side .price-val { display: block; }
+  .now-empty { margin: 0 16px 16px; padding: 14px; border: 2px dashed var(--border); border-radius: var(--radius-sm); color: var(--muted); font-size: 13.5px; }
+  .now-empty strong { display: block; color: var(--text); margin-bottom: 2px; }
+  /* las 4 cifras de estado, en una franja compacta */
+  #market-view .stats-grid { grid-template-columns: repeat(4, 1fr); gap: 0; margin-bottom: 24px; background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius); box-shadow: var(--edge); }
+  #market-view .stat-card { background: none; border: none; box-shadow: none; border-radius: 0; padding: 12px 16px; }
+  #market-view .stat-card + .stat-card { border-left: 2px solid var(--border); }
+  #market-view .stat-card .label { font-size: 12px; margin-bottom: 2px; }
+  #market-view .stat-card .value { font-size: 18px; margin-bottom: 2px; }
+  #market-view .stat-card .trend { font-size: 12px; }
+  .site-foot { margin: 32px 0 8px; font-size: 12.5px; color: var(--faint); text-align: center; }
 
   /* Índice del mercado */
   .market-index { margin-bottom: 28px; }
@@ -442,9 +480,13 @@
     .top-bar { padding: 0 16px; }
     .top-actions #meta, .search-wrapper kbd { display: none; }
     .content-scroll { padding: 20px 16px; }
-    .view-header h1 { font-size: 24px; }
+    .view-header h1 { font-size: 27px; }
     .stats-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
     .stat-card { padding: 14px; }
+    .now-grid { grid-template-columns: 1fr; gap: 12px; }
+    #market-view .stats-grid { grid-template-columns: 1fr 1fr; }
+    #market-view .stat-card:nth-child(3) { border-left: none; }
+    #market-view .stat-card:nth-child(n+3) { border-top: 2px solid var(--border); }
     .stat-card .value { font-size: 20px; }
     .market-table th, .market-table td { padding: 10px 12px; }
     .col-spark, .col-hide-sm { display: none; }
@@ -474,7 +516,7 @@
 <div id="dashboard-root">
 <aside class="sidebar" aria-label="Navegación">
   <a href="./" class="logo">
-    <div class="logo-icon" aria-hidden="true">H</div>
+    <svg class="logo-icon" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="#8C5E06" d="M1 0h3v5H1zM0 1h5v3H0z"/><path fill="#D6961A" d="M1 1h3v3H1z"/><path fill="#F6D46B" d="M1 1h1v1H1z"/></svg>
     <span class="logo-text">HabboTracker<small id="hotel-sub">Mercadillo</small></span>
   </a>
 
@@ -509,6 +551,7 @@
   <div class="sidebar-footer">
     <label for="hotel-switch">Hotel</label>
     <select id="hotel-switch" class="hotel-select" aria-label="Cambiar de hotel"></select>
+    <p class="fan-note">Sitio de fans. No está afiliado a Habbo ni a Sulake.</p>
   </div>
 </aside>
 
@@ -539,6 +582,23 @@
         <p id="market-title">Cargando el mercado…</p>
       </div>
 
+
+      <div class="now-grid" aria-live="polite">
+        <section class="now-card buy" aria-labelledby="now-buy-h">
+          <div class="now-head">
+            <div><h2 id="now-buy-h">Comprar ahora</h2><p>Abajo de lo normal, para revender</p></div>
+            <button type="button" class="link-btn" data-goto="live">Ver todos</button>
+          </div>
+          <div id="now-buy"></div>
+        </section>
+        <section class="now-card sell" aria-labelledby="now-sell-h">
+          <div class="now-head">
+            <div><h2 id="now-sell-h">Vender ahora</h2><p>Arriba de lo normal y con ofertas bajando</p></div>
+            <button type="button" class="link-btn" data-goto="live">Ver todos</button>
+          </div>
+          <div id="now-sell"></div>
+        </section>
+      </div>
 
       <div class="stats-grid">
         <div class="stat-card">
@@ -598,6 +658,7 @@
         </div>
         <button type="button" id="more" class="more-btn">Ver más resultados</button>
       </div>
+      <p class="site-foot">Sitio de fans: no está afiliado a Habbo ni a Sulake. Solo ayuda a decidir; las compras y ventas las haces tú en el juego.</p>
     </section>
 
     <!-- Radar -->
@@ -1206,15 +1267,19 @@
     return { net, ref, above, drop, o6 };
   }
 
-  // Lista de En vivo para una señal: solo entre los más vendidos que en_vivo.py lee cada 5 min (offers_6h).
+  // Furnis con la señal, solo entre los más vendidos que en_vivo.py lee cada 5 min (offers_6h), mejor primero.
+  function signalRows(signal, score) {
+    const tracked = Object.keys(live.offers_6h);
+    return { tracked, rows: tracked.map((k) => byKey.get(k)).filter(Boolean)
+      .map((s) => ({ s, sig: signal(s) })).filter((x) => x.sig)
+      .sort((a, b) => score(b.sig) - score(a.sig)) };
+  }
+  // Lista de En vivo para una señal.
   // cols: [encabezado, celda(s, sig), oculta en móvil]; en móvil quedan furni, precio y la píldora.
   function renderSignalList(id, title, signal, score, empty, cols) {
     const box = $(id);
     if (!live || !live.offers_6h) { box.hidden = true; return; }
-    const tracked = Object.keys(live.offers_6h);
-    const rows = tracked.map((k) => byKey.get(k)).filter(Boolean)
-      .map((s) => ({ s, sig: signal(s) })).filter((x) => x.sig)
-      .sort((a, b) => score(b.sig) - score(a.sig));
+    const { tracked, rows } = signalRows(signal, score);
     box.hidden = false;
     const head = `<div class="section-header"><h2>${title}</h2><span class="note">${rows.length} de ${fmt(tracked.length)} más vendidos</span></div>`;
     if (!rows.length) { box.innerHTML = head + `<div class="empty" style="padding:28px 24px"><strong>Ninguno ahora mismo</strong>${empty}</div>`; return; }
@@ -1230,13 +1295,45 @@
     bindRows(box);
   }
   const muted = (v) => `<span class="price-val" style="color:var(--muted)">${fmt(v)}</span>`;
+  const buyScore = (g) => g.pct, sellScore = (g) => g.above;
+
+  // Portada: los 3 mejores de cada señal
+  function renderNow() {
+    const NOW = 3;
+    const fill = (id, signal, score, pill, emptyText) => {
+      const box = $(id);
+      if (!index || !index.live) { box.innerHTML = `<p class="now-empty"><strong>Sin precios en vivo</strong>Este hotel no tiene servidor en vivo.</p>`; return; }
+      if (!live || !live.offers_6h) {
+        box.innerHTML = liveError ? `<p class="now-empty"><strong>Sin conexión con los precios en vivo</strong>${esc(liveError)}. Se reintenta solo.</p>`
+          : `<p class="now-empty"><strong>Conectando…</strong>Las señales salen de los precios en vivo.</p>`;
+        return;
+      }
+      const { rows } = signalRows(signal, score);
+      if (!rows.length) { box.innerHTML = `<p class="now-empty"><strong>Ninguno ahora mismo</strong>${emptyText}</p>`; return; }
+      box.innerHTML = `<ol class="now-list">${rows.slice(0, NOW).map(({ s, sig }) => `<li><button type="button" class="now-item" data-key="${s.key}">
+        <span class="furni-icon"><img ${iconAttrs(s)} alt=""></span>
+        <span class="grow"><span class="furni-name">${esc(s.name)}</span><span class="furni-key">normal ${fmt(sig.ref)}</span></span>
+        <span class="side"><span class="price-val">${fmt(s.price)}</span>${pill(sig)}</span>
+      </button></li>`).join("")}</ol>`;
+    };
+    fill("now-buy", buySignal, buyScore, (g) => `<span class="delta-pill down">+${fmt(g.gain)} (${pct(g.pct)})</span>`,
+      "Se revisa cada vez que llega un precio en vivo.");
+    fill("now-sell", sellSignal, sellScore, (g) => `<span class="delta-pill down">${pct(g.above)}</span>`,
+      "Se revisa cada vez que llega un precio en vivo.");
+  }
+  document.querySelector(".now-grid").addEventListener("click", (ev) => {
+    const go = ev.target.closest("[data-goto]");
+    if (go) { showView(go.dataset.goto); return; }
+    const item = ev.target.closest(".now-item");
+    if (item) location.hash = item.dataset.key;
+  });
   function renderSignalLists() {
-    renderSignalList("buy-list", "Buen momento para comprar", buySignal, (g) => g.pct,
+    renderSignalList("buy-list", "Buen momento para comprar", buySignal, buyScore,
       `Aparecen aquí cuando revenderlo a lo normal (el menor entre el precio justo, lo que se vendió en los últimos ${SELL.recentDays} días y lo de su último día con ventas), ya sin comisión, deja ${Math.round(BUY.gain * 100)}% y ${BUY.minCredits} créditos o más sobre el precio en vivo.`,
       [["Revendes a", (s, g) => muted(g.resale), true],
        ["Ganancia", (s, g) => `<span class="delta-pill down">+${fmt(g.gain)} (${pct(g.pct)})</span>`],
        ["Ofertas", (s) => `<span class="num">${fmt(s.offers)}</span>`, true]]);
-    renderSignalList("sell-list", "Buen momento para vender", sellSignal, (g) => g.above,
+    renderSignalList("sell-list", "Buen momento para vender", sellSignal, sellScore,
       `Aparecen aquí cuando lo que recibirías al precio en vivo (ya sin comisión) supera lo normal (el mayor entre el precio justo y lo que se vendió en los últimos ${SELL.recentDays} días) por ${Math.round(SELL.above * 100)}% o más y las ofertas abiertas bajaron ${Math.round(SELL.drop * 100)}% o más en ${SELL.hours} h.`,
       [["Recibes", (s, g) => muted(g.net), true],
        ["Sobre lo normal", (s, g) => `<span class="delta-pill down">${pct(g.above)}</span>`],
@@ -1310,7 +1407,9 @@
     const bw = Math.max(1, (W - pad.l - pad.r) / pts.length - 1);
     const bars = pts.map((q) => q.o ? `<rect x="${(x(q.t) - bw / 2).toFixed(1)}" y="${(offTop + offH * (1 - q.o / maxO)).toFixed(1)}" width="${bw.toFixed(1)}" height="${(offH * q.o / maxO).toFixed(1)}" fill="${q.now ? "#64748b" : "#1e293b"}"/>` : "").join("");
     const mono = `font-size="10" font-family="Fira Code, monospace" fill="#94a3b8"`;
-    const ticks = [lo + span * 0.08, (lo + hi) / 2, hi - span * 0.08].map((v) =>
+    // valores enteros sin repetir, y la línea a la altura del valor redondeado (antes salía 49, 49, 48)
+    const tickVals = [...new Set([lo + span * 0.08, (lo + hi) / 2, hi - span * 0.08].map(Math.round))].filter((v) => v >= lo && v <= hi);
+    const ticks = tickVals.map((v) =>
       `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y(v)}" y2="${y(v)}" stroke="#1a2436"/>
        <text x="${pad.l - 6}" y="${y(v) + 3}" text-anchor="end" ${mono}>${fmt(Math.round(v))}</text>`).join("");
     const fairLine = fair && fair >= lo && fair <= hi
@@ -1954,7 +2053,7 @@
       $("hotel-name").textContent = index.hotel;
       $("hotel-sub").textContent = index.hotel;
       document.title = `Mercado de ${index.hotel} — HabboTracker`;
-      $("market-title").textContent = `Analizando el mercado de ${index.hotel.toUpperCase()}, ${fmt(all.length)} furnis rastreados`;
+      $("market-title").textContent = `Qué conviene comprar y vender ahora en el Mercadillo de ${index.hotel}, y cuánto vale cada furni.`;
       
       renderStats();
       loadPrediction().then(() => { renderStats(); renderMarketIndex(); });
@@ -1973,6 +2072,7 @@
       });
 
       renderList();
+      renderNow();
       route();
 
       if (index.live) {
@@ -1992,6 +2092,7 @@
             live = data;
             renderStats();
             all.forEach(applyLiveTo);
+            renderNow();
             const ind = $("live-indicator");
             ind.classList.remove("offline");
             ind.querySelector("span:last-child").textContent = "EN VIVO";
@@ -2022,6 +2123,7 @@
         function showLiveProblem(reason) {
           liveError = reason;
           renderStats();
+          renderNow();
           const ind = $("live-indicator");
           ind.classList.add("offline");
           ind.querySelector("span:last-child").textContent = "SIN EN VIVO";

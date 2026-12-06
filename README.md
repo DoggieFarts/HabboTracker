@@ -4,6 +4,7 @@ Rastreador público de precios del Mercadillo de Habbo (por ejemplo `habbo.es` y
 
 ## Qué tiene
 
+- **Portada:** arriba, "Comprar ahora" y "Vender ahora" con los 3 mejores de cada señal en vivo; luego el estado de los datos, el índice del mercado y la tabla. Estilo oscuro con toque pixel (títulos en Pixelify Sans, paneles tipo bloque, un solo acento oro). Es un sitio de fans y lo dice en la página: no está afiliado a Habbo ni a Sulake.
 - **Mercado:** todos los furnis con ventas, con su precio justo (mediana de 30 días), rango normal, minigráfica de 30 días y días para revender. Buscador de los ~18,000 furnis de cada hotel.
 - **Lanzamientos:** furnis nuevos de los últimos 30 días y cuánto han bajado desde su máximo.
 - **Presupuesto:** arma una lista de compras según tus créditos y en cuánto quieres revender.
