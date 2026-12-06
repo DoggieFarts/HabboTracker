@@ -1159,20 +1159,28 @@
   // ---- Señal de venta y gráfica de las últimas 48 h ----
   // en_vivo.py resume cada 5 min a los más vendidos (oferta más barata y ofertas abiertas) y publica en
   // vivo.json cuántas ofertas había hace ~6 h (offers_6h). Buen momento para vender: lo que recibirías al
-  // precio en vivo, ya sin comisión, está al menos 10% arriba del precio justo, y las ofertas abiertas bajaron
+  // precio en vivo, ya sin comisión, está al menos 10% arriba de lo normal, y las ofertas abiertas bajaron
   // al menos 20% en 6 h (se están comprando más rápido de lo que se publican). Con menos de 5 ofertas hace 6 h
   // no se marca: de 2 a 1 ya sería -50% y no dice nada. Tampoco si la diferencia es de menos de 5 créditos:
   // en un furni de 5 créditos, 1 crédito ya es +20%.
-  const SELL = { above: 0.10, drop: 0.20, hours: 6, minOffers: 5, minCredits: 5, maxAgeMin: 30 };
+  // Lo normal es el mayor entre el precio justo (mediana de 30 días pesada por ventas) y la mediana de los
+  // últimos 7 días con ventas: si el precio subió de nivel hace poco, el justo se queda atrás (Astas de Hojas:
+  // justo 9 con ventas de 14 toda la semana) y avisaba de vender cuando solo estaba en su nuevo precio.
+  const SELL = { above: 0.10, drop: 0.20, hours: 6, minOffers: 5, minCredits: 5, maxAgeMin: 30, recentDays: 7 };
+  function normalPrice(s) {
+    const last = s.spark.slice(-SELL.recentDays).slice().sort((a, b) => a - b);
+    const recent = last.length ? last[Math.floor(last.length / 2)] : 0;
+    return Math.max(s.fair, recent);
+  }
   function sellSignal(s) {
     if (!live || !live.offers_6h || !s || !s.fairOk || !s.price || !s.liveAt || s.offers == null) return null;
     const o6 = live.offers_6h[s.key];
     if (o6 == null || o6 < SELL.minOffers || Date.now() - s.liveAt > SELL.maxAgeMin * 60000) return null;
     const fee = Number(index.fee_pct ?? 1) / 100;
     const net = Math.round(s.price * (1 - fee));
-    const above = net / s.fair - 1, drop = 1 - s.offers / o6;
-    if (above < SELL.above || net - s.fair < SELL.minCredits || drop < SELL.drop) return null;
-    return { net, above, drop, o6 };
+    const ref = normalPrice(s), above = net / ref - 1, drop = 1 - s.offers / o6;
+    if (above < SELL.above || net - ref < SELL.minCredits || drop < SELL.drop) return null;
+    return { net, ref, above, drop, o6 };
   }
 
   function renderSellList() {
@@ -1185,15 +1193,15 @@
     box.hidden = false;
     const head = `<div class="section-header"><h2>Buen momento para vender</h2><span class="note">${rows.length} de ${fmt(tracked.length)} más vendidos</span></div>`;
     if (!rows.length) {
-      box.innerHTML = head + `<div class="empty" style="padding:28px 24px"><strong>Ninguno ahora mismo</strong>Aparecen aquí cuando lo que recibirías al precio en vivo (ya sin comisión) supera el precio justo por ${Math.round(SELL.above * 100)}% o más y las ofertas abiertas bajaron ${Math.round(SELL.drop * 100)}% o más en ${SELL.hours} h.</div>`;
+      box.innerHTML = head + `<div class="empty" style="padding:28px 24px"><strong>Ninguno ahora mismo</strong>Aparecen aquí cuando lo que recibirías al precio en vivo (ya sin comisión) supera lo normal (el mayor entre el precio justo y lo que se vendió en los últimos ${SELL.recentDays} días) por ${Math.round(SELL.above * 100)}% o más y las ofertas abiertas bajaron ${Math.round(SELL.drop * 100)}% o más en ${SELL.hours} h.</div>`;
       return;
     }
     box.innerHTML = head + `<div class="table-scroll"><table class="market-table"><thead><tr>
         <th scope="col">Furni</th><th scope="col" class="r">Precio en vivo</th><th scope="col" class="r col-hide-sm">Recibes</th>
-        <th scope="col" class="r">Sobre el justo</th><th scope="col" class="r">Ofertas (hace ${SELL.hours} h → ahora)</th></tr></thead>
+        <th scope="col" class="r">Sobre lo normal</th><th scope="col" class="r">Ofertas (hace ${SELL.hours} h → ahora)</th></tr></thead>
       <tbody>${rows.slice(0, 50).map(({ s, sig }) => `<tr data-key="${s.key}" tabindex="0">
         <td><div class="furni-cell"><div class="furni-icon"><img ${iconAttrs(s)} alt=""></div>
-          <div style="min-width:0"><span class="furni-name">${esc(s.name)}</span><span class="furni-key">justo ${fmt(s.fair)}</span></div></div></td>
+          <div style="min-width:0"><span class="furni-name">${esc(s.name)}</span><span class="furni-key">normal ${fmt(sig.ref)}</span></div></div></td>
         <td class="r"><span class="price-val">${fmt(s.price)}</span></td>
         <td class="r col-hide-sm"><span class="price-val" style="color:var(--muted)">${fmt(sig.net)}</span></td>
         <td class="r"><span class="delta-pill down">${pct(sig.above)}</span></td>
@@ -1240,7 +1248,7 @@
     const sb = $("sell-signal");
     sb.hidden = !sig;
     if (sig) sb.innerHTML = `<span class="label">Buen momento para vender</span>
-      <span class="value up">Recibes ${fmt(sig.net)} (${pct(sig.above)} sobre el justo)</span>
+      <span class="value up">Recibes ${fmt(sig.net)} (${pct(sig.above)} sobre lo normal, ${fmt(sig.ref)})</span>
       <span class="trend">Las ofertas abiertas bajaron de ${fmt(sig.o6)} a ${fmt(s.offers)} en ${SELL.hours} h: se están comprando más rápido de lo que se publican.</span>`;
 
     const W = Math.max(280, el.clientWidth), H = el.clientHeight || 200;
@@ -1663,8 +1671,8 @@
       const net = Math.round(s.fair * (1 - fee/100) - s.price) || 0;   // || 0: sin "-0"
       const roi = Math.round((net / s.price) * 100);
       html += s.fairOk
-        ? `<div class="stat-card"><span class="label">Ganancia si revendes al justo (con comisión)</span><span class="value ${net > 0 ? 'up' : 'down'}">${net > 0 ? '+' : ''}${fmt(net)} (${roi}%)</span></div>`
-        : `<div class="stat-card"><span class="label">Ganancia si revendes al justo</span><span class="value" style="color:var(--muted);font-size:18px">No confiable</span>
+        ? `<div class="stat-card"><span class="label">Si lo compras a ${fmt(s.price)} y lo revendes al justo (con comisión)</span><span class="value ${net > 0 ? 'up' : 'down'}">${net > 0 ? '+' : ''}${fmt(net)} (${roi}%)</span></div>`
+        : `<div class="stat-card"><span class="label">Si lo compras a ${fmt(s.price)} y lo revendes al justo</span><span class="value" style="color:var(--muted);font-size:18px">No confiable</span>
            <span class="trend">${esc(s.fairIssue)}</span></div>`;
     }
     if (s.fair) {
