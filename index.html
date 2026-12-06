@@ -3,46 +3,45 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#070b14">
-<meta name="description" content="Precios del Mercadillo de Habbo: precio justo, historial de 2 años, precios en vivo y radar de oportunidades.">
+<meta name="theme-color" content="#f5f2ec">
+<meta name="description" content="Precios del Mercadillo de Habbo: qué conviene comprar y vender ahora, precio justo, historial de 2 años y precios en vivo.">
 <title>Habbo Market — HabboTracker</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 5' shape-rendering='crispEdges'%3E%3Cpath fill='%238C5E06' d='M1 0h3v5H1zM0 1h5v3H0z'/%3E%3Cpath fill='%23D6961A' d='M1 1h3v3H1z'/%3E%3Cpath fill='%23F6D46B' d='M1 1h1v1H1z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Fira+Sans:wght@400;500;600;700&family=Pixelify+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
 <style>
-  /* Sistema de diseño: oscuro con toque pixel (skill redesign-existing-projects). Títulos en Pixelify Sans,
-     texto en Fira Sans, números en Fira Code. Un solo acento: el oro de los créditos; verde y rojo solo para
-     subidas y bajadas. Paneles con borde de 2 px y sombra dura hacia abajo, esquinas cortas, como bloques. */
+  /* Diseño "Tienda": claro, como una app de compras. Fondo crema, tarjetas blancas con el furni en grande,
+     títulos en Outfit y texto en DM Sans (cifras tabulares). Un solo color fuerte por significado:
+     verde = conviene / baja de precio, rojo = caro / sube, oro = créditos y "para comprar". */
   :root {
-    --bg: #070b14;
-    --surface: #0d1320;
-    --surface-2: #131b2b;
-    --surface-3: #1a2436;
-    --border: #1f2a3d;
-    --border-strong: #2c3a52;
-    --text: #e8ecf3;
-    --muted: #94a3b8;          /* 6.8:1 sobre --surface */
-    --faint: #7a879c;          /* 5.1:1 sobre --surface (antes #64748b, 3.9:1: no pasaba AA) */
-    --accent: #f5b83d;         /* oro de los créditos de Habbo */
-    --accent-strong: #ffc857;
-    --accent-ink: #1a1203;     /* texto sobre el oro */
-    --accent-soft: rgba(245, 184, 61, 0.12);
-    --green: #34d399;
-    --green-soft: rgba(52, 211, 153, 0.12);
-    --red: #f87171;
-    --red-soft: rgba(248, 113, 113, 0.12);
-    --font-head: 'Pixelify Sans', 'Fira Sans', system-ui, sans-serif;
-    --font-body: 'Fira Sans', system-ui, sans-serif;
-    --mono: 'Fira Code', ui-monospace, monospace;
-    --radius: 8px;
-    --radius-sm: 6px;
-    --edge: 0 3px 0 0 rgba(0, 0, 0, 0.45);          /* sombra dura de bloque */
-    --edge-press: inset 0 -3px 0 0 rgba(0, 0, 0, 0.28);   /* canto inferior de los botones */
-    --sidebar-width: 248px;
-    --topbar-height: 64px;
+    --bg: #f5f2ec;
+    --surface: #ffffff;
+    --surface-2: #faf7f1;      /* hover y fondos suaves dentro de tarjetas */
+    --surface-3: #efe9de;
+    --pic: #f1ece2;            /* fondo del recuadro del furni */
+    --border: #e6e0d4;
+    --border-strong: #d3c9b6;
+    --text: #1c1b19;
+    --muted: #6f6a61;          /* 5.3:1 sobre blanco */
+    --faint: #756e62;          /* 4.9:1 sobre blanco */
+    --accent: #a86c00;         /* oro de los créditos, en versión que se lee sobre claro (4.6:1) */
+    --gold: #c98a12;           /* oro para líneas y gráficas */
+    --gold-soft: #fbefd2;
+    --gold-ink: #7d5200;       /* texto sobre --gold-soft */
+    --green: #11795a;
+    --green-soft: #dff2ea;
+    --red: #c2412d;
+    --red-soft: #fbe6e1;
+    --ink: #1c1b19;            /* botones principales */
+    --font-head: Outfit, 'DM Sans', system-ui, sans-serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+    --radius: 18px;
+    --radius-sm: 12px;
+    --shadow: 0 1px 2px rgba(60, 45, 20, .05);
+    --shadow-hover: 0 14px 30px -20px rgba(60, 45, 20, .55);
+    --wrap: 1240px;
     --ease: cubic-bezier(0.16, 1, 0.3, 1);
-    /* capas */
     --z-sticky: 10; --z-nav: 20; --z-overlay: 50;
   }
 
@@ -50,8 +49,7 @@
   html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
-    background-color: var(--bg);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Cpath fill='%23ffffff' fill-opacity='0.018' d='M0 0h8v8H0zM8 8h8v8H8z'/%3E%3C/svg%3E");
+    background: var(--bg);
     color: var(--text);
     font-family: var(--font-body);
     font-size: 15px;
@@ -59,451 +57,424 @@
     overflow-x: hidden;
   }
   button, input, select { font: inherit; color: inherit; }
-  a { color: var(--accent); }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
-  /* sin ligaduras: en Pixelify Sans "fi" se dibuja como una sola letra parecida a una A ("Tus Altros") */
-  h1, h2, .logo-text { font-family: var(--font-head); font-weight: 600; letter-spacing: 0; text-wrap: balance; font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0; }
-  .num, .price-val, .value, .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  a { color: var(--text); }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 6px; }
+  h1, h2, h3, .brand { font-family: var(--font-head); letter-spacing: -0.02em; text-wrap: balance; }
+  .num, .price-val, .value, .mono { font-variant-numeric: tabular-nums; }
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .coin { width: 14px; height: 14px; flex-shrink: 0; image-rendering: pixelated; }
 
-  #dashboard-root { display: flex; min-height: 100vh; }
-
-  /* ---------- Barra lateral ---------- */
-  .sidebar {
-    width: var(--sidebar-width);
-    background: var(--surface);
-    border-right: 1px solid var(--border);
-    display: flex;
-    flex-direction: column;
-    padding: 20px 14px;
-    flex-shrink: 0;
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    z-index: var(--z-nav);
-  }
-  .logo {
-    display: flex; align-items: center; gap: 10px;
-    padding: 6px 10px 22px;
-    font-weight: 700; font-size: 18px; letter-spacing: -0.01em;
-    color: var(--text); text-decoration: none;
-  }
-  .logo-icon { width: 32px; height: 32px; flex-shrink: 0; display: block; image-rendering: pixelated; }
-  .logo small { display: block; font-family: var(--font-body); font-size: 12px; font-weight: 500; color: var(--muted); }
-  .nav-label { padding: 0 12px 8px; font-size: 12px; font-weight: 500; color: var(--faint); }
-  .nav-group { display: flex; flex-direction: column; gap: 4px; }
-  .nav-item {
-    display: flex; align-items: center; gap: 12px;
-    min-height: 44px; padding: 10px 12px;
-    border-radius: var(--radius-sm);
-    border: 1px solid transparent;
-    background: transparent;
-    color: var(--muted);
-    font-weight: 500; text-align: left; width: 100%;
-    cursor: pointer;
-    transition: color .2s, background-color .2s, border-color .2s;
-  }
-  .nav-item svg { width: 20px; height: 20px; flex-shrink: 0; }
-  .nav-item:hover { color: var(--text); background: var(--surface-2); }
-  .nav-item.active { color: var(--text); background: var(--accent-soft); border: 2px solid rgba(245, 184, 61, 0.45); box-shadow: var(--edge); }
-  .nav-item:active { transform: translateY(1px); }
-  .nav-item.active svg { color: var(--accent); }
-  .sidebar-footer { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--border); }
-  .sidebar-footer label { display: block; font-size: 12px; color: var(--muted); margin: 0 4px 6px; }
-  .fan-note { margin: 12px 4px 0; font-size: 11.5px; line-height: 1.4; color: var(--faint); }
-
-  .hotel-select {
-    width: 100%; min-height: 44px;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 8px 12px;
-    cursor: pointer;
+  /* ---------- Encabezado ---------- */
+  .site-head {
+    position: sticky; top: 0; z-index: var(--z-nav);
+    background: rgba(245, 242, 236, 0.9);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid transparent;
     transition: border-color .2s;
   }
-  .hotel-select:hover { border-color: var(--border-strong); }
-
-  /* ---------- Área principal ---------- */
-  .main-content { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-  .main-content:focus { outline: none; }   /* destino del salto, no un control */
-  .top-bar {
-    position: sticky; top: 0; z-index: var(--z-sticky);
-    height: var(--topbar-height);
-    padding: 0 32px;
-    display: flex; align-items: center; justify-content: space-between; gap: 16px;
-    background: rgba(7, 11, 20, 0.85);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
+  .site-head.scrolled { border-bottom-color: var(--border); }
+  .head-in { display: flex; align-items: center; gap: 24px; max-width: var(--wrap); margin: 0 auto; padding: 14px 24px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; color: var(--text); text-decoration: none; flex-shrink: 0; }
+  .brand svg { width: 28px; height: 28px; image-rendering: pixelated; }
+  .brand small { font-family: var(--font-body); font-weight: 500; font-size: 13px; color: var(--muted); letter-spacing: 0; }
+  .top-nav { display: flex; gap: 2px; margin-left: auto; }
+  .top-nav .nav-item {
+    min-height: 40px; padding: 8px 12px;
+    background: none; border: 0; border-radius: 99px;
+    color: var(--muted); font-weight: 500; cursor: pointer;
+    transition: color .2s, background-color .2s;
   }
-  .search-wrapper { position: relative; flex: 1; max-width: 460px; }
-  .search-wrapper input {
-    width: 100%; min-height: 42px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 9px 56px 9px 40px;
-    outline: none;
+  .top-nav .nav-item:hover { color: var(--text); background: var(--surface-3); }
+  .top-nav .nav-item.active { color: var(--text); background: var(--surface); font-weight: 600; box-shadow: 0 0 0 1px var(--border); }
+  .head-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .status-pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 6px 12px; border-radius: 99px;
+    background: var(--surface-3); color: var(--muted);
+    font-size: 13px; font-weight: 600; white-space: nowrap;
+  }
+  #live-indicator { background: var(--green-soft); color: var(--green); }
+  #live-indicator.offline { background: var(--red-soft); color: var(--red); }
+  .pulse { width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: pulse-ring 2s ease-out infinite; }
+  #live-indicator.offline .pulse { animation: none; }
+  @keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgba(17, 121, 90, 0.45); } 70%, 100% { box-shadow: 0 0 0 7px rgba(17, 121, 90, 0); } }
+
+  /* ---------- Barra inferior (celular) ---------- */
+  .tabbar { display: none; }
+  .more-menu { display: none; }
+
+  /* ---------- Contenido ---------- */
+  main { display: block; max-width: var(--wrap); margin: 0 auto; padding: 8px 24px 40px; }
+  main:focus { outline: none; }
+  .view-content { display: none; }
+  .view-content.active { display: block; animation: view-in .25s ease-out; }
+  @keyframes view-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .view-header { margin: 18px 0 22px; }
+  .eyebrow { font-size: 13px; font-weight: 600; color: var(--accent); margin: 0 0 4px; }
+  .view-header h1 { font-size: clamp(30px, 4vw, 42px); line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 8px; }
+  .view-header p { color: var(--muted); margin: 0; max-width: 68ch; }
+
+  /* ---------- Portada ---------- */
+  .hero { margin: 22px 0 34px; }
+  .hero h1 { font-size: clamp(34px, 5vw, 56px); line-height: 1.02; letter-spacing: -0.035em; margin: 0 0 10px; max-width: 15ch; font-weight: 700; }
+  .hero > p { color: var(--muted); margin: 0 0 20px; max-width: 60ch; }
+  .sbox {
+    position: relative; display: flex; align-items: center; gap: 12px; max-width: 640px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 4px 8px 4px 18px; box-shadow: 0 10px 30px -18px rgba(60, 45, 20, .35);
     transition: border-color .2s, box-shadow .2s;
   }
-  .search-wrapper input::placeholder { color: var(--faint); }
-  .search-wrapper input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-  .search-wrapper svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--muted); width: 18px; height: 18px; pointer-events: none; }
-  .search-wrapper kbd {
-    position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
-    font-family: var(--mono); font-size: 11px; color: var(--muted);
-    border: 1px solid var(--border-strong); border-radius: 6px; padding: 1px 7px;
+  .sbox:focus-within { border-color: var(--border-strong); box-shadow: 0 0 0 4px var(--surface-3), 0 10px 30px -18px rgba(60, 45, 20, .35); }
+  .sbox > svg { color: var(--muted); flex-shrink: 0; }
+  .sbox input { flex: 1; min-width: 0; min-height: 50px; border: 0; outline: none; background: none; font-size: 17px; font-weight: 500; }
+  .sbox input::placeholder { color: var(--faint); }
+  .sbox:focus-within { outline: none; }
+  .sbox input:focus-visible { outline: none; }
+  .sbox kbd { font: 600 12px var(--font-body); color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 1px 7px; }
+  .chips { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+  .chip-btn {
+    min-height: 40px; padding: 8px 14px; border-radius: 99px;
+    background: var(--surface); border: 1px solid var(--border);
+    color: var(--text); font-weight: 500; font-size: 14px; cursor: pointer;
+    transition: border-color .2s, background-color .2s, color .2s;
   }
-  .top-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-  .status-pill {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 6px 12px; border-radius: 999px;
-    background: var(--surface-2); border: 1px solid var(--border);
-    color: var(--muted);
-    font-size: 12px; font-weight: 500; white-space: nowrap;
-  }
-  #live-indicator { background: var(--green-soft); border-color: rgba(52, 211, 153, 0.3); color: var(--green); font-weight: 600; letter-spacing: 0.04em; }
-  #live-indicator.offline { background: var(--red-soft); border-color: rgba(248, 113, 113, 0.3); color: var(--red); }
-  .pulse { width: 8px; height: 8px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 0 currentColor; animation: pulse-ring 2s ease-out infinite; }
-  #live-indicator.offline .pulse { animation: none; }
-  @keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6); } 70%, 100% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); } }
+  .chip-btn:hover { border-color: var(--border-strong); }
+  .chip-btn[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
 
-  .content-scroll { flex: 1; padding: 32px; width: 100%; max-width: 1280px; margin: 0 auto; }
-  .view-header { margin-bottom: 24px; }
-  .eyebrow { font-size: 13px; font-weight: 600; color: var(--accent); margin: 0 0 4px; }
-  .view-header h1 { font-size: 32px; line-height: 1.15; margin: 0 0 6px; }
-  .view-header p { color: var(--muted); margin: 0; max-width: 70ch; }
-
-  /* ---------- Tarjetas ---------- */
-  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 28px; }
-  .stat-card {
-    background: var(--surface);
-    border: 2px solid var(--border);
-    border-radius: var(--radius);
-    box-shadow: var(--edge);
-    padding: 18px 20px;
-    min-width: 0;
+  .rail { margin: 0 0 38px; }
+  .rail-h { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+  .rail-h h2 { margin: 0; font-size: 24px; font-weight: 700; }
+  .rail-h p { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+  .see-all {
+    flex-shrink: 0; min-height: 40px; padding: 8px 4px;
+    background: none; border: 0; color: var(--text); font-weight: 600; font-size: 14px;
+    cursor: pointer; text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 4px;
   }
-  .stat-card .label { display: block; color: var(--muted); font-size: 13px; font-weight: 500; margin-bottom: 8px; }
-  .stat-card .value { display: block; font-size: 26px; font-weight: 600; line-height: 1.2; margin-bottom: 6px; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+  .see-all:hover { text-decoration-color: currentColor; }
+
+  .track {
+    display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 5 * 14px) / 6);
+    gap: 14px; overflow-x: auto; padding: 2px 2px 10px; margin: 0 -2px;
+    scroll-snap-type: x mandatory; scrollbar-width: thin; overscroll-behavior-x: contain;
+  }
+  .card {
+    position: relative; scroll-snap-align: start;
+    display: flex; flex-direction: column; text-align: left;
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 12px; color: var(--text); cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: transform .2s var(--ease), box-shadow .2s;
+  }
+  .card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+  .card:active { transform: translateY(0); }
+  .pic { position: relative; height: 136px; border-radius: 12px; display: grid; place-items: center; background: var(--pic); }
+  .pic img { width: 76px; height: 76px; object-fit: contain; image-rendering: pixelated; }
+  .badge-tag { white-space: nowrap; position: absolute; top: 8px; left: 8px; padding: 3px 9px; border-radius: 99px; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .t-green { background: var(--green-soft); color: var(--green); }
+  .t-red { background: var(--red-soft); color: var(--red); }
+  .t-gold { background: var(--gold-soft); color: var(--gold-ink); }
+  .t-grey { background: var(--surface-3); color: var(--muted); }
+  .card-name { display: block; margin: 10px 2px 2px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0 2px; }
+  .price { display: inline-flex; align-items: center; gap: 5px; font: 700 18px var(--font-head); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .no-offer { font-size: 14px; font-weight: 600; color: var(--muted); line-height: 27px; }
+  .card-row small { color: var(--muted); font-size: 12.5px; white-space: nowrap; }
+  .track > .empty-card { grid-column: 1 / -1; }
+
+  .feature { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .feature-col { display: grid; gap: 14px; align-content: start; min-width: 0; }
+  .feature-col > h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0; font-size: 15px; font-weight: 600; font-family: var(--font-body); letter-spacing: 0; color: var(--muted); }
+  .big {
+    display: grid; grid-template-columns: 150px 1fr; gap: 18px; align-items: center;
+    width: 100%; text-align: left; color: var(--text);
+    background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+    padding: 14px; cursor: pointer; box-shadow: var(--shadow);
+    transition: transform .2s var(--ease), box-shadow .2s;
+  }
+  .big:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+  .big .pic { height: 150px; }
+  .big .pic img { width: 96px; height: 96px; }
+  .big .big-name { display: block; margin: 0 0 4px; font: 700 21px/1.15 var(--font-head); letter-spacing: -0.02em; overflow-wrap: anywhere; }
+  .big .why { display: block; color: var(--muted); font-size: 14px; }
+  .big .why b { color: var(--text); font-weight: 600; }
+  .big .price { font-size: 26px; margin-top: 10px; }
+  .big .price .coin { width: 18px; height: 18px; }
+  .empty-card { background: var(--surface); border: 1px dashed var(--border-strong); border-radius: 22px; padding: 22px; color: var(--muted); font-size: 14px; }
+  .empty-card strong { display: block; color: var(--text); font-size: 15px; margin-bottom: 2px; }
+
+  .pulse-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+
+  /* ---------- Tarjetas y secciones ---------- */
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 24px; }
+  .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; min-width: 0; box-shadow: var(--shadow); }
+  .stat-card .label { display: block; color: var(--muted); font-size: 13px; font-weight: 500; margin-bottom: 6px; }
+  .stat-card .value { display: block; font: 700 26px/1.15 var(--font-head); margin-bottom: 4px; letter-spacing: -0.02em; overflow-wrap: anywhere; }
   .stat-card .value.up { color: var(--green); }
   .stat-card .value.down { color: var(--red); }
   .stat-card .trend { display: block; font-size: 12.5px; color: var(--muted); }
   .trend.up { color: var(--green); }
   .trend.down { color: var(--red); }
-  .stat-card.accent { border-color: rgba(245, 184, 61, 0.3); background: linear-gradient(180deg, var(--accent-soft), var(--surface) 70%); }
+  /* las 4 cifras de estado de la portada, en una lista */
+  #home-view .stats-grid { grid-template-columns: 1fr; gap: 0; margin: 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+  #home-view .stat-card { background: none; border: 0; box-shadow: none; border-radius: 0; padding: 13px 18px; display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-items: baseline; }
+  #home-view .stat-card + .stat-card { border-top: 1px solid var(--border); }
+  #home-view .stat-card .label { margin: 0; font-size: 14px; color: var(--text); font-weight: 600; }
+  #home-view .stat-card .value { grid-row: 1 / 3; grid-column: 2; align-self: center; font-size: 20px; margin: 0; text-align: right; }
+  #home-view .stat-card .trend { grid-column: 1; }
 
-  .data-section { background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--edge); }
+  .data-section { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
   .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .section-header {
-    padding: 16px 20px;
-    border-bottom: 1px solid var(--border);
-    display: flex; flex-wrap: wrap; gap: 12px;
-    justify-content: space-between; align-items: center;
-  }
-  .section-header h2 { font-size: 19px; margin: 0; }
+  .section-header { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; }
+  .section-header h2 { font-size: 20px; font-weight: 700; margin: 0; }
 
   /* Controles segmentados */
-  .controls { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; }
+  .controls { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; background: var(--surface-3); border-radius: 99px; }
   .btn-filter {
     min-height: 36px; padding: 6px 14px;
-    background: transparent; border: none; border-radius: 8px;
-    color: var(--muted); font-size: 13.5px; font-weight: 500;
-    cursor: pointer;
-    transition: color .2s, background-color .2s;
+    background: transparent; border: none; border-radius: 99px;
+    color: var(--muted); font-size: 13.5px; font-weight: 600;
+    cursor: pointer; transition: color .2s, background-color .2s, box-shadow .2s;
   }
-  .btn-filter:hover { color: var(--text); background: var(--surface-3); }
-  .btn-filter[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); font-weight: 600; box-shadow: var(--edge-press); }
-  .btn-filter:active { transform: translateY(1px); }
+  .btn-filter:hover { color: var(--text); }
+  .btn-filter[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(60, 45, 20, .18); }
+
+  .explore-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .explore-bar .sbox { flex: 1 1 340px; max-width: 520px; box-shadow: none; border-radius: 99px; }
+  .explore-bar .sbox input { min-height: 44px; font-size: 16px; }
+  .explore-bar .chips { margin: 0 0 14px; }
+  .result-note { margin: 0 0 10px; color: var(--muted); font-size: 13.5px; }
 
   /* ---------- Tablas ---------- */
   .market-table { width: 100%; border-collapse: collapse; text-align: left; }
-  .market-table th {
-    position: sticky; top: 0;
-    padding: 11px 20px;
-    background: var(--surface);
-    color: var(--muted); font-size: 12.5px; font-weight: 600;
-    border-bottom: 1px solid var(--border);
-    white-space: nowrap;
-  }
-  .market-table td { padding: 12px 20px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  .market-table th { position: sticky; top: 0; padding: 11px 20px; background: var(--surface-2); color: var(--muted); font-size: 12.5px; font-weight: 600; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  .market-table td { padding: 11px 20px; border-bottom: 1px solid var(--border); vertical-align: middle; }
   .market-table tbody tr:last-child td { border-bottom: none; }
   .market-table tbody tr { cursor: pointer; transition: background-color .15s; }
   .market-table tbody tr:hover { background: var(--surface-2); }
-  .market-table tbody tr:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; background: var(--surface-2); }
+  .market-table tbody tr:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; background: var(--surface-2); }
   .market-table th.r, .market-table td.r { text-align: right; }
 
   .furni-cell { display: flex; align-items: center; gap: 12px; min-width: 0; }
-  .furni-icon {
-    width: 40px; height: 40px; flex-shrink: 0;
-    background: var(--surface-2); border: 2px solid var(--border-strong); border-radius: 4px;
-    display: grid; place-items: center;
-  }
-  .furni-icon img { max-width: 32px; max-height: 32px; image-rendering: pixelated; }
-  .furni-name { display: block; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 28ch; }
-  .furni-key { display: block; color: var(--faint); font-size: 12px; font-family: var(--mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 28ch; }
+  .furni-icon { width: 44px; height: 44px; flex-shrink: 0; background: var(--pic); border-radius: 10px; display: grid; place-items: center; }
+  .furni-icon img { max-width: 34px; max-height: 34px; image-rendering: pixelated; }
+  .furni-name { display: block; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 30ch; }
+  .furni-key { display: block; color: var(--faint); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 30ch; }
 
   .spark { display: block; }
-  .price-val { font-weight: 500; font-size: 15px; white-space: nowrap; }
-  .delta-pill { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 3px; font-family: var(--mono); font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .price-val { font-weight: 600; font-size: 15px; white-space: nowrap; }
+  .delta-pill { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 99px; font-size: 12.5px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .delta-pill.down { background: var(--green-soft); color: var(--green); }
   .delta-pill.up { background: var(--red-soft); color: var(--red); }
   .delta-pill.flat { background: var(--surface-3); color: var(--muted); }
 
-  .more-btn {
-    display: block; width: 100%; min-height: 48px;
-    background: transparent; border: none; border-top: 1px solid var(--border);
-    color: var(--accent); font-weight: 600;
-    cursor: pointer; transition: background-color .2s;
-  }
+  .more-btn { display: block; width: 100%; min-height: 50px; background: transparent; border: none; border-top: 1px solid var(--border); color: var(--text); font-weight: 600; cursor: pointer; transition: background-color .2s; }
   .more-btn:hover { background: var(--surface-2); }
 
   /* ---------- Panel de detalle ---------- */
-  .overlay {
-    position: fixed; inset: 0; z-index: var(--z-overlay);
-    display: flex; justify-content: flex-end;
-    pointer-events: none;
-    background: rgba(2, 4, 10, 0);
-    transition: background-color .25s;
-  }
-  .overlay.active { background: rgba(2, 4, 10, 0.65); pointer-events: auto; }
+  .overlay { position: fixed; inset: 0; z-index: var(--z-overlay); display: flex; justify-content: flex-end; pointer-events: none; background: rgba(28, 27, 25, 0); transition: background-color .25s; }
+  .overlay.active { background: rgba(28, 27, 25, 0.42); pointer-events: auto; }
   .detail-panel {
-    width: min(640px, 100%); height: 100%;
-    background: var(--surface);
-    border-left: 2px solid var(--border-strong);
-    padding: 28px;
+    width: min(660px, 100%); height: 100%;
+    background: var(--bg);
+    padding: 24px 28px 32px;
     overflow-y: auto; overscroll-behavior: contain;
     transform: translateX(100%);
     transition: transform .3s var(--ease);
   }
-  .overlay.active .detail-panel { transform: translateX(0); }
-  .detail-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 24px; }
-  .detail-title { display: flex; align-items: center; gap: 14px; min-width: 0; }
-  .detail-title .furni-icon { width: 56px; height: 56px; border-radius: 6px; }
-  .detail-title .furni-icon img { max-width: 44px; max-height: 44px; }
-  #detail-name { margin: 0; font-size: 24px; line-height: 1.2; }
-  #detail-key { color: var(--muted); font-family: var(--mono); font-size: 12.5px; overflow-wrap: anywhere; }
-  .close-btn {
-    width: 44px; height: 44px; flex-shrink: 0;
-    display: grid; place-items: center;
-    background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
-    color: var(--muted); cursor: pointer;
-    transition: color .2s, background-color .2s;
-  }
-  .close-btn:hover { color: var(--text); background: var(--surface-3); }
-
+  .overlay.active .detail-panel { transform: translateX(0); box-shadow: -20px 0 50px -30px rgba(28, 27, 25, .5); }
+  .detail-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 20px; }
+  .detail-title { display: flex; align-items: center; gap: 16px; min-width: 0; }
+  .detail-title .furni-icon { width: 88px; height: 88px; border-radius: 18px; background: var(--surface); border: 1px solid var(--border); }
+  .detail-title .furni-icon img { max-width: 64px; max-height: 64px; }
+  #detail-name { margin: 0 0 2px; font-size: 26px; line-height: 1.1; font-weight: 700; }
+  #detail-key { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+  .close-btn { width: 44px; height: 44px; flex-shrink: 0; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 99px; color: var(--text); cursor: pointer; transition: background-color .2s; }
+  .close-btn:hover { background: var(--surface-3); }
   .detail-panel .stats-grid { grid-template-columns: 1fr 1fr; margin-bottom: 20px; }
   .panel-heading { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; margin: 8px 0 12px; }
-  .panel-heading h2 { font-size: 16px; font-weight: 600; margin: 0; }
-  .chart-container {
-    position: relative;
-    width: 100%; height: 260px;
-    margin-bottom: 24px;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-  }
+  .panel-heading h2 { font-size: 18px; font-weight: 700; margin: 0; }
+  .chart-container { position: relative; width: 100%; height: 260px; margin-bottom: 24px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
   canvas { width: 100% !important; height: 100% !important; display: block; }
   #chart { cursor: crosshair; touch-action: pan-y; }
-  .chart-tip {
-    position: absolute; pointer-events: none;
-    background: rgba(13, 19, 32, 0.96);
-    border: 1px solid var(--border-strong);
-    border-radius: 10px;
-    padding: 8px 11px;
-    font-size: 12.5px; line-height: 1.6; white-space: nowrap;
-    font-variant-numeric: tabular-nums;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
-  }
-  .radar-box { background: var(--accent-soft); border-color: rgba(245, 184, 61, 0.3); }
-  .radar-box .label { color: var(--accent); }
+  .chart-tip { position: absolute; pointer-events: none; background: var(--ink); color: #fff; border-radius: 10px; padding: 8px 11px; font-size: 12.5px; line-height: 1.6; white-space: nowrap; font-variant-numeric: tabular-nums; box-shadow: 0 10px 28px rgba(28, 27, 25, 0.3); z-index: 2; }
+  .chart-tip [style*="--muted"] { color: #cfc8bb !important; }
+  .radar-box { background: var(--gold-soft); border-color: #f1dca8; margin-bottom: 20px; }
+  .radar-box .label { color: var(--gold-ink); font-weight: 700; }
   .radar-box p { margin: 6px 0 10px; }
   .radar-box ul { margin: 0; padding-left: 18px; color: var(--muted); }
-  .info-row {
-    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
-    background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm);
-    padding: 12px 16px; font-size: 14px;
-  }
+  .info-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 16px; font-size: 14px; }
 
-  /* ---------- Vistas ---------- */
-  .view-content { display: none; }
-  .view-content.active { display: block; animation: view-in .25s ease-out; }
-  @keyframes view-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-
-  .radar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
-  .radar-card {
-    background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius); box-shadow: var(--edge);
-    padding: 18px; cursor: pointer;
-    transition: border-color .2s, background-color .2s;
-  }
-  .radar-card:hover { border-color: rgba(245, 184, 61, 0.4); background: var(--surface-2); }
-  .radar-card .label { display: block; font-size: 12px; color: var(--muted); }
-  .radar-card .value { display: block; font-size: 24px; font-weight: 600; }
+  .radar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .radar-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; cursor: pointer; box-shadow: var(--shadow); transition: transform .2s var(--ease), box-shadow .2s; }
+  .radar-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+  .radar-card .label { display: block; font-size: 12.5px; color: var(--muted); }
+  .radar-card .value { display: block; font: 700 24px var(--font-head); }
   .radar-card .trend { font-size: 12.5px; color: var(--muted); }
   .radar-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-  .tag { font-size: 12px; padding: 3px 8px; border-radius: 6px; background: var(--surface-3); color: var(--muted); }
+  .tag { font-size: 12px; padding: 3px 9px; border-radius: 99px; background: var(--surface-3); color: var(--muted); }
   .radar-grid > .empty { grid-column: 1 / -1; }
 
-  .budget-form { background: var(--surface); border: 2px solid var(--border); box-shadow: var(--edge); border-radius: var(--radius); padding: 24px; margin-bottom: 24px; max-width: 640px; }
+  .budget-form { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; margin-bottom: 24px; max-width: 640px; box-shadow: var(--shadow); }
   .form-group { margin-bottom: 20px; }
-  .form-label { display: block; margin-bottom: 8px; color: var(--muted); font-weight: 500; font-size: 14px; }
-  .form-input {
-    width: 100%; min-height: 46px;
-    background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm);
-    padding: 10px 14px; font-family: var(--mono); font-size: 16px;
-    outline: none; transition: border-color .2s, box-shadow .2s;
-  }
-  .form-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-  .btn-submit {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    min-height: 46px; padding: 10px 22px;
-    background: var(--accent); color: var(--accent-ink);
-    border: none; border-radius: var(--radius-sm);
-    font-weight: 600; text-decoration: none;
-    cursor: pointer; transition: background-color .2s;
-  }
-  .btn-submit { box-shadow: var(--edge-press); }
-  .btn-submit:hover { background: var(--accent-strong); }
+  .form-label { display: block; margin-bottom: 8px; color: var(--muted); font-weight: 600; font-size: 14px; }
+  .form-input { width: 100%; min-height: 46px; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 14px; font-size: 16px; font-variant-numeric: tabular-nums; outline: none; transition: border-color .2s, box-shadow .2s; }
+  .form-input:focus { border-color: var(--border-strong); box-shadow: 0 0 0 4px var(--surface-3); }
+  .btn-submit { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 24px; background: var(--ink); color: #fff; border: none; border-radius: 99px; font-weight: 600; text-decoration: none; cursor: pointer; transition: background-color .2s, transform .1s; }
+  .btn-submit:hover { background: #3a3732; }
   .btn-submit:active { transform: translateY(1px); }
 
-
-  /* Portada: qué hacer ahora */
-  .now-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
-  .now-card { background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius); box-shadow: var(--edge); overflow: hidden; }
-  .now-card.buy { border-color: rgba(245, 184, 61, 0.45); }
-  .now-card.sell { border-color: rgba(52, 211, 153, 0.4); }
-  .now-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px 10px; }
-  .now-head h2 { margin: 0; font-size: 20px; }
-  .now-card.buy h2 { color: var(--accent); }
-  .now-card.sell h2 { color: var(--green); }
-  .now-head p { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
-  .link-btn { flex-shrink: 0; min-height: 36px; padding: 6px 12px; background: var(--surface-2); border: 2px solid var(--border-strong); border-radius: var(--radius-sm); color: var(--text); font-size: 13px; font-weight: 600; cursor: pointer; box-shadow: var(--edge-press); transition: background-color .2s; }
-  .link-btn:hover { background: var(--surface-3); }
-  .link-btn:active { transform: translateY(1px); }
-  .now-list { list-style: none; margin: 0; padding: 0 8px 8px; }
-  .now-item { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 8px; background: transparent; border: none; border-radius: var(--radius-sm); text-align: left; cursor: pointer; transition: background-color .15s; }
-  .now-item:hover { background: var(--surface-2); }
-  .now-item .furni-name { max-width: none; }
-  .now-item .grow { flex: 1; min-width: 0; }
-  .now-item .side { text-align: right; flex-shrink: 0; }
-  .now-item .side .price-val { display: block; }
-  .now-empty { margin: 0 16px 16px; padding: 14px; border: 2px dashed var(--border); border-radius: var(--radius-sm); color: var(--muted); font-size: 13.5px; }
-  .now-empty strong { display: block; color: var(--text); margin-bottom: 2px; }
-  /* las 4 cifras de estado, en una franja compacta */
-  #market-view .stats-grid { grid-template-columns: repeat(4, 1fr); gap: 0; margin-bottom: 24px; background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius); box-shadow: var(--edge); }
-  #market-view .stat-card { background: none; border: none; box-shadow: none; border-radius: 0; padding: 12px 16px; }
-  #market-view .stat-card + .stat-card { border-left: 2px solid var(--border); }
-  #market-view .stat-card .label { font-size: 12px; margin-bottom: 2px; }
-  #market-view .stat-card .value { font-size: 18px; margin-bottom: 2px; }
-  #market-view .stat-card .trend { font-size: 12px; }
-  .site-foot { margin: 32px 0 8px; font-size: 12.5px; color: var(--faint); text-align: center; }
+  .now-empty { margin: 0; }
+  .site-foot { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; max-width: var(--wrap); margin: 8px auto 0; padding: 24px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); }
+  .site-foot p { margin: 0; max-width: 70ch; }
+  .foot-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .foot-tools label { font-weight: 600; color: var(--text); }
+  .hotel-select { min-height: 40px; padding: 6px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 99px; cursor: pointer; }
 
   /* Índice del mercado */
-  .market-index { margin-bottom: 28px; }
+  .market-index { margin: 0; }
   .index-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .chip { display: inline-flex; align-items: baseline; gap: 6px; padding: 5px 10px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border); font-size: 12.5px; color: var(--muted); }
-  .chip b { font-family: var(--mono); font-weight: 600; }
+  .chip { display: inline-flex; align-items: baseline; gap: 6px; padding: 5px 11px; border-radius: 99px; background: var(--surface-3); font-size: 12.5px; color: var(--muted); }
+  .chip b { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text); }
   .chip.up b { color: var(--green); }
   .chip.down b { color: var(--red); }
-  .index-chart { position: relative; height: 170px; padding: 8px 12px 4px; }
+  .index-chart { position: relative; height: 190px; padding: 8px 12px 4px; }
   .index-chart svg { display: block; width: 100%; height: 100%; overflow: visible; cursor: crosshair; touch-action: pan-y; }
   .index-note { padding: 0 20px 14px; margin: 0; font-size: 12.5px; color: var(--muted); }
 
-  /* Gráfica de las últimas 48 h (en vivo) y señal de venta */
+  /* Gráfica de las últimas 48 h y señales del detalle */
   .intra-box { margin-bottom: 24px; }
-  .intra-chart { position: relative; height: 200px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); }
+  .intra-chart { position: relative; height: 200px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
   .intra-chart svg { display: block; width: 100%; height: 100%; overflow: visible; cursor: crosshair; touch-action: pan-y; }
   .intra-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 8px 2px 0; font-size: 12px; color: var(--muted); }
   .intra-legend i { display: inline-block; width: 12px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
-  .sell-box { margin-top: 12px; background: var(--green-soft); border-color: rgba(52, 211, 153, 0.3); }
-  .sell-box .label { color: var(--green); }
-  .buy-box { margin-top: 12px; background: var(--accent-soft); border-color: rgba(245, 184, 61, 0.3); }
-  .buy-box .label { color: var(--accent); }
+  .sell-box { margin-top: 12px; background: var(--green-soft); border-color: #bfe3d3; }
+  .sell-box .label { color: var(--green); font-weight: 700; }
+  .buy-box { margin-top: 12px; background: var(--gold-soft); border-color: #f1dca8; }
+  .buy-box .label { color: var(--gold-ink); font-weight: 700; }
 
-  /* Pronóstico en el detalle */
   .forecast-box { margin-bottom: 20px; }
   .forecast-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 4px; }
   .forecast-grid .k { display: block; font-size: 12px; color: var(--muted); }
-  .forecast-grid .v { display: block; font-family: var(--mono); font-size: 18px; font-weight: 600; }
+  .forecast-grid .v { display: block; font: 700 19px var(--font-head); font-variant-numeric: tabular-nums; }
   .prob-bar { height: 6px; border-radius: 99px; background: var(--surface-3); overflow: hidden; margin-top: 6px; }
   .prob-bar span { display: block; height: 100%; border-radius: 99px; }
   .fine { font-size: 12.5px; color: var(--muted); margin: 12px 0 0; }
 
-  /* Comparación de modelos del radar */
   .models-table td, .models-table th { padding: 10px 16px; }
   .models-table tbody tr { cursor: default; }
   .models-table tbody tr:hover { background: transparent; }
-  .badge { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 6px; font-size: 11px; font-weight: 600; background: var(--accent); color: var(--accent-ink); vertical-align: 1px; }
+  .badge { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 99px; font-size: 11px; font-weight: 700; background: var(--gold-soft); color: var(--gold-ink); vertical-align: 1px; }
 
-  .note { font-family: var(--font-body); font-size: 11.5px; font-weight: 500; color: var(--faint); white-space: nowrap; }
+  .note { font-size: 12px; font-weight: 500; color: var(--faint); white-space: nowrap; }
   .deal-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; align-items: end; padding: 18px 20px; }
   .deal-filters .form-group { margin: 0; }
   .deal-filters .form-input { min-height: 42px; font-size: 15px; }
   .deal-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 0 20px 16px; }
-  .btn-ghost { min-height: 40px; padding: 8px 14px; background: transparent; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); color: var(--muted); cursor: pointer; transition: color .2s, border-color .2s; }
-  .btn-ghost:hover { color: var(--text); border-color: var(--muted); }
-  .callout { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; margin-bottom: 20px; border-radius: var(--radius-sm); background: var(--accent-soft); border: 1px solid rgba(245, 184, 61, 0.3); font-size: 14px; }
-  .callout svg { flex-shrink: 0; color: var(--accent); margin-top: 2px; }
+  .btn-ghost { min-height: 40px; padding: 8px 16px; background: transparent; border: 1px solid var(--border-strong); border-radius: 99px; color: var(--text); font-weight: 600; cursor: pointer; transition: background-color .2s; }
+  .btn-ghost:hover { background: var(--surface-3); }
+  .callout { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; margin-bottom: 20px; border-radius: var(--radius-sm); background: var(--gold-soft); color: #4a3a17; font-size: 14px; }
+  .callout svg { flex-shrink: 0; color: var(--gold-ink); margin-top: 2px; }
 
-  .empty { padding: 48px 24px; text-align: center; color: var(--muted); }
+  .empty { padding: 44px 24px; text-align: center; color: var(--muted); }
   .empty strong { display: block; color: var(--text); font-size: 16px; margin-bottom: 6px; }
   .hidden { display: none !important; }
   [hidden] { display: none !important; }
 
   /* ---------- Responsivo ---------- */
-  @media (max-width: 1024px) {
-    :root { --sidebar-width: 76px; }
-    .logo { justify-content: center; padding: 6px 0 22px; }
-    .logo-text, .nav-item span, .nav-label, .sidebar-footer label { display: none; }
-    .nav-item { justify-content: center; padding: 10px; }
-    .sidebar-footer .hotel-select { padding: 8px 4px; font-size: 12px; }
-    .col-wide { display: none; }
+  @media (max-width: 1100px) {
+    .top-nav .nav-item { padding: 8px 9px; }
+    .track { grid-auto-columns: calc((100% - 3 * 14px) / 4); }
+  }
+  @media (max-width: 960px) {
+    .top-nav { display: none; }
+    .head-actions { margin-left: auto; }
+    body { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+    /* barra flotante abajo, como en las apps de compras */
+    .tabbar {
+      display: flex; position: fixed; z-index: var(--z-nav);
+      left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom));
+      padding: 6px; gap: 2px;
+      background: var(--ink); border-radius: 22px;
+      box-shadow: 0 14px 34px -14px rgba(28, 27, 25, .6);
+    }
+    .tabbar .nav-item {
+      flex: 1; min-width: 0; min-height: 52px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      background: none; border: 0; border-radius: 16px;
+      color: #b9b2a5; font-size: 11.5px; font-weight: 600; cursor: pointer;
+    }
+    .tabbar .nav-item svg { width: 20px; height: 20px; }
+    .tabbar .nav-item.active, .tabbar .nav-item[aria-expanded="true"] { color: #fff; background: rgba(255, 255, 255, .1); }
+    .tabbar .nav-item span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    .tabbar :focus-visible { outline-color: #fff; }
+    .more-menu {
+      display: grid; position: fixed; z-index: var(--z-nav);
+      right: 12px; bottom: calc(86px + env(safe-area-inset-bottom)); min-width: 200px;
+      padding: 6px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      box-shadow: 0 18px 40px -16px rgba(28, 27, 25, .5);
+    }
+    .more-menu[hidden] { display: none !important; }
+    .more-menu .nav-item { min-height: 46px; padding: 10px 14px; text-align: left; background: none; border: 0; border-radius: 12px; font-weight: 600; cursor: pointer; }
+    .more-menu .nav-item.active { background: var(--surface-3); }
+    .more-menu .nav-item:hover { background: var(--surface-2); }
+    .feature { grid-template-columns: 1fr; }
+    .pulse-grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 767px) {
+    .head-in { padding: 12px 16px; gap: 12px; }
+    .brand { font-size: 18px; }
+    .brand small { display: none; }
+    main { padding: 4px 16px 24px; }
+    .hero { margin: 12px 0 28px; }
+    .sbox kbd { display: none; }
+    .rail { margin-bottom: 30px; }
+    .rail-h h2 { font-size: 21px; }
+    .track { grid-auto-columns: minmax(150px, 44%); gap: 10px; }
+    .card { padding: 10px; border-radius: 16px; }
+    .pic { height: 118px; }
+    .pic img { width: 64px; height: 64px; }
+    .price { font-size: 16px; }
+    .big { grid-template-columns: 104px 1fr; gap: 14px; padding: 12px; border-radius: 18px; }
+    .big .pic { height: 104px; }
+    .big .pic img { width: 68px; height: 68px; }
+    .big .big-name { font-size: 18px; }
+    .big .why { font-size: 13px; }
+    .big .price { font-size: 21px; margin-top: 6px; }
     .forecast-grid { grid-template-columns: 1fr 1fr; }
     .forecast-grid > :last-child { grid-column: 1 / -1; }
-    body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
-    /* la barra lateral pasa a ser una barra inferior */
-    .sidebar {
-      position: fixed; top: auto; bottom: 0; left: 0; right: 0;
-      width: 100%; height: auto;
-      flex-direction: row; align-items: center;
-      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
-      border-right: none; border-top: 1px solid var(--border);
-      background: rgba(13, 19, 32, 0.96);
-      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-    }
-    .logo, .sidebar-footer { display: none; }
-    .nav-group { flex-direction: row; width: 100%; justify-content: space-around; }
-    .nav-item { flex-direction: column; gap: 2px; padding: 6px 4px; min-height: 52px; font-size: 11px; width: auto; flex: 1; }
-    .nav-item span { display: block; white-space: nowrap; }
-    .top-bar { padding: 0 16px; }
-    .top-actions #meta, .search-wrapper kbd { display: none; }
-    .content-scroll { padding: 20px 16px; }
-    .view-header h1 { font-size: 27px; }
     .stats-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
     .stat-card { padding: 14px; }
-    .now-grid { grid-template-columns: 1fr; gap: 12px; }
-    #market-view .stats-grid { grid-template-columns: 1fr 1fr; }
-    #market-view .stat-card:nth-child(3) { border-left: none; }
-    #market-view .stat-card:nth-child(n+3) { border-top: 2px solid var(--border); }
-    .stat-card .value { font-size: 20px; }
-    .market-table th, .market-table td { padding: 10px 12px; }
+    .stat-card .value { font-size: 21px; }
+    .market-table th, .market-table td { padding: 10px 8px; }
+    .market-table th:first-child, .market-table td:first-child { padding-left: 12px; }
+    .market-table th:last-child, .market-table td:last-child { padding-right: 12px; }
+    .delta-pill { font-size: 12px; padding: 3px 7px; }
     .col-spark, .col-hide-sm { display: none; }
-    .furni-name, .furni-key { max-width: 18ch; }
+    .furni-icon { width: 40px; height: 40px; }
+    .furni-name, .furni-key { max-width: 12ch; }
     /* En vivo: la ganancia y el porcentaje van a la derecha y tienen que verse sin desplazar la tabla */
     #live-view .furni-name, #live-view .furni-key { max-width: 11ch; }
     #live-view .furni-cell { gap: 8px; }
     #live-view .market-table th, #live-view .market-table td { padding: 10px 8px; }
-    .detail-panel { padding: 20px 16px calc(20px + env(safe-area-inset-bottom)); border-left: none; }
+    .detail-panel { padding: 18px 16px calc(24px + env(safe-area-inset-bottom)); box-shadow: none; }
+    .detail-title .furni-icon { width: 64px; height: 64px; border-radius: 14px; }
+    .detail-title .furni-icon img { max-width: 48px; max-height: 48px; }
+    #detail-name { font-size: 22px; }
     .section-header { padding: 14px 16px; }
+    .site-foot { padding: 20px 16px; }
   }
-  @media (max-width: 340px) {
-    .stats-grid { grid-template-columns: 1fr; }
+  @media (max-width: 360px) {
+    .track { grid-auto-columns: minmax(140px, 48%); }
+    .big { grid-template-columns: 84px 1fr; }
+    .big .pic { height: 84px; }
+    .big .pic img { width: 56px; height: 56px; }
+    .tabbar .nav-item { font-size: 10.5px; }
     #live-view .furni-icon { display: none; }
+    .furni-name, .furni-key { max-width: 11ch; }
+    .market-table .furni-icon { display: none; }
     #live-view .furni-name, #live-view .furni-key { max-width: 10ch; }
   }
-  .skip-link { position: fixed; left: 12px; top: -60px; z-index: 1000; padding: 10px 14px; border-radius: 8px; background: var(--accent); color: var(--accent-ink); font-weight: 600; text-decoration: none; }
+  .skip-link { position: fixed; left: 12px; top: -60px; z-index: 1000; padding: 10px 14px; border-radius: 99px; background: var(--ink); color: #fff; font-weight: 600; text-decoration: none; }
   .skip-link:focus { top: 12px; }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
@@ -513,260 +484,304 @@
 <body>
 <a class="skip-link" id="skip" href="#contenido">Saltar al contenido</a>
 
-<div id="dashboard-root">
-<aside class="sidebar" aria-label="Navegación">
-  <a href="./" class="logo">
-    <svg class="logo-icon" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="#8C5E06" d="M1 0h3v5H1zM0 1h5v3H0z"/><path fill="#D6961A" d="M1 1h3v3H1z"/><path fill="#F6D46B" d="M1 1h1v1H1z"/></svg>
-    <span class="logo-text">HabboTracker<small id="hotel-sub">Mercadillo</small></span>
-  </a>
-
-  <div class="nav-label">Secciones</div>
-  <nav class="nav-group">
-    <button class="nav-item active" data-view="market" aria-current="page">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg>
-      <span>Mercado</span>
-    </button>
-    <button class="nav-item" data-view="radar">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
-      <span>Radar</span>
-    </button>
-    <button class="nav-item" data-view="live">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
-      <span>En Vivo</span>
-    </button>
-    <button class="nav-item" data-view="launches">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z"></path></svg>
-      <span>Nuevos</span>
-    </button>
-    <button class="nav-item" data-view="deals">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
-      <span>Gangas</span>
-    </button>
-    <button class="nav-item" data-view="budget">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="14" rx="2"></rect><path d="M16 13h2"></path><path d="M2 10h20"></path><path d="M6 6V4h12v2"></path></svg>
-      <span>Inversor</span>
-    </button>
-  </nav>
-
-  <div class="sidebar-footer">
-    <label for="hotel-switch">Hotel</label>
-    <select id="hotel-switch" class="hotel-select" aria-label="Cambiar de hotel"></select>
-    <p class="fan-note">Sitio de fans. No está afiliado a Habbo ni a Sulake.</p>
-  </div>
-</aside>
-
-<main class="main-content" id="contenido" tabindex="-1">
-  <header class="top-bar">
-    <div class="search-wrapper" role="search">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-      <label for="q" class="sr-only">Buscar furnis</label>
-      <input type="search" id="q" placeholder="Buscar furni o código" autocomplete="off" spellcheck="false">
-      <kbd aria-hidden="true">/</kbd>
-    </div>
-
-    <div class="top-actions">
+<header class="site-head" id="site-head">
+  <div class="head-in">
+    <a href="./" class="brand">
+      <svg viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="#8C5E06" d="M1 0h3v5H1zM0 1h5v3H0z"/><path fill="#D6961A" d="M1 1h3v3H1z"/><path fill="#F6D46B" d="M1 1h1v1H1z"/></svg>
+      <span>HabboTracker</span><small id="hotel-sub">Mercadillo</small>
+    </a>
+    <nav class="top-nav nav-group" aria-label="Secciones">
+      <button class="nav-item active" data-view="home" aria-current="page">Inicio</button>
+      <button class="nav-item" data-view="market">Explorar</button>
+      <button class="nav-item" data-view="live">En vivo</button>
+      <button class="nav-item" data-view="deals">Gangas</button>
+      <button class="nav-item" data-view="radar">Radar</button>
+      <button class="nav-item" data-view="launches">Nuevos</button>
+      <button class="nav-item" data-view="budget">Inversor</button>
+    </nav>
+    <div class="head-actions">
       <div id="live-indicator" class="status-pill" role="status" hidden>
         <span class="pulse" aria-hidden="true"></span>
-        <span>EN VIVO</span>
+        <span>En vivo</span>
       </div>
-      <div class="status-pill" id="meta">Cargando…</div>
     </div>
-  </header>
-
-  <div class="content-scroll">
-    <!-- Mercado -->
-    <section id="market-view" class="view-content active" aria-labelledby="market-h">
-      <div class="view-header">
-        <p class="eyebrow" id="hotel-name">Habbo</p>
-        <h1 id="market-h">Mercado</h1>
-        <p id="market-title">Cargando el mercado…</p>
-      </div>
-
-
-      <div class="now-grid" aria-live="polite">
-        <section class="now-card buy" aria-labelledby="now-buy-h">
-          <div class="now-head">
-            <div><h2 id="now-buy-h">Comprar ahora</h2><p>Abajo de lo normal, para revender</p></div>
-            <button type="button" class="link-btn" data-goto="live">Ver todos</button>
-          </div>
-          <div id="now-buy"></div>
-        </section>
-        <section class="now-card sell" aria-labelledby="now-sell-h">
-          <div class="now-head">
-            <div><h2 id="now-sell-h">Vender ahora</h2><p>Arriba de lo normal y con ofertas bajando</p></div>
-            <button type="button" class="link-btn" data-goto="live">Ver todos</button>
-          </div>
-          <div id="now-sell"></div>
-        </section>
-      </div>
-
-      <div class="stats-grid">
-        <div class="stat-card">
-          <span class="label">Furnis rastreados</span>
-          <span class="value" id="hero-count">—</span>
-          <span class="trend" id="stat-active">—</span>
-        </div>
-        <div class="stat-card accent">
-          <span class="label" title="Furnis más de 15% abajo de su precio justo">Oportunidades</span>
-          <span class="value" id="opportunity-count">—</span>
-          <span class="trend" id="stat-radar">—</span>
-        </div>
-        <div class="stat-card">
-          <span class="label">Precios en vivo</span>
-          <span class="value" id="stat-live">—</span>
-          <span class="trend" id="stat-live-detail">—</span>
-        </div>
-        <div class="stat-card">
-          <span class="label">Datos del índice</span>
-          <span class="value" id="stat-updated-value">—</span>
-          <span class="trend" id="stat-updated">—</span>
-        </div>
-      </div>
-
-      <div class="data-section market-index" id="market-index" hidden>
-        <div class="section-header">
-          <h2>Índice del mercado</h2>
-          <div class="index-chips" id="index-chips"></div>
-        </div>
-        <div class="index-chart" id="index-chart"></div>
-        <p class="index-note">Precio del furni típico contra su propio nivel de los últimos dos años (base 100). Pasa el mouse para ver cada día.</p>
-      </div>
-
-      <div class="data-section">
-        <div class="section-header">
-          <h2>Resumen del mercado</h2>
-          <div class="controls" id="sort" role="group" aria-label="Ordenar">
-            <button class="btn-filter" data-sort="sold" aria-pressed="true">Más vendidos</button>
-            <button class="btn-filter" data-sort="delta">Más baratos</button>
-            <button class="btn-filter" data-sort="price">Precio</button>
-          </div>
-        </div>
-        <div class="table-scroll">
-          <table class="market-table">
-            <thead>
-              <tr>
-                <th scope="col">Furni</th>
-                <th scope="col" class="r">Precio</th>
-                <th scope="col" class="r col-hide-sm">Justo</th>
-                <th scope="col" class="col-spark">30 días</th>
-                <th scope="col" class="r">vs justo</th>
-                <th scope="col" class="r col-hide-sm">Ventas/mes</th>
-              </tr>
-            </thead>
-            <tbody id="list"></tbody>
-          </table>
-        </div>
-        <button type="button" id="more" class="more-btn">Ver más resultados</button>
-      </div>
-      <p class="site-foot">Sitio de fans: no está afiliado a Habbo ni a Sulake. Solo ayuda a decidir; las compras y ventas las haces tú en el juego.</p>
-    </section>
-
-    <!-- Radar -->
-    <section id="radar-view" class="view-content" aria-labelledby="radar-h">
-      <div class="view-header">
-        <p class="eyebrow">Predicción</p>
-        <h1 id="radar-h">Radar</h1>
-        <p>Furnis cuyas señales solían venir antes de una subida. Se prueba contra el último año y solo recomienda si le gana al mercado con claridad.</p>
-      </div>
-      <div id="radar" class="radar-grid"></div>
-      <div class="data-section" id="radar-models" style="margin-top:24px" hidden></div>
-    </section>
-
-    <!-- En vivo -->
-    <section id="live-view" class="view-content" aria-labelledby="live-h">
-      <div class="view-header">
-        <p class="eyebrow">Tiempo real</p>
-        <h1 id="live-h">En vivo</h1>
-        <p>Los precios más recientes leídos del Mercadillo.</p>
-      </div>
-      <div id="buy-list" class="data-section" style="margin-bottom:24px" hidden></div>
-      <div id="sell-list" class="data-section" style="margin-bottom:24px" hidden></div>
-      <div id="live-list" class="data-section">
-        <div class="table-scroll">
-          <table class="market-table">
-            <thead>
-              <tr>
-                <th scope="col">Furni</th>
-                <th scope="col" class="r">Precio</th>
-                <th scope="col" class="r">Ofertas</th>
-                <th scope="col" class="r">Leído</th>
-              </tr>
-            </thead>
-            <tbody id="live-rows"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- Lanzamientos -->
-    <section id="launches-view" class="view-content" aria-labelledby="launches-h">
-      <div class="view-header">
-        <p class="eyebrow">Últimos 30 días</p>
-        <h1 id="launches-h">Lanzamientos</h1>
-        <p>Furnis nuevos y cuánto han bajado desde su máximo.</p>
-      </div>
-      <div id="launches" class="data-section"></div>
-    </section>
-
-    <!-- Gangas en vivo -->
-    <section id="deals-view" class="view-content" aria-labelledby="deals-h">
-      <div class="view-header">
-        <p class="eyebrow">En vivo</p>
-        <h1 id="deals-h">Gangas</h1>
-        <p>Furnis que alguien está vendiendo muy por debajo de su precio justo y que se venden lo bastante seguido para revenderlos pronto. Se revisa con cada precio en vivo.</p>
-      </div>
-      <div class="callout" role="note">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
-        <span>Los precios se leen cada 1–2 minutos en los furnis más vendidos y cada varios minutos en el resto: otra persona puede comprar la ganga antes. Revisa el precio en el juego antes de comprar. La probabilidad de venta no es una suposición: se midió con lo que de verdad pasó en el último año con furnis que se vendían a ese precio igual de seguido. Habbo no muestra el precio de cada oferta de la fila, así que nadie puede darte el tiempo exacto.</span>
-      </div>
-      <form class="data-section" id="deal-form" style="margin-bottom:20px" onsubmit="return false">
-        <div class="section-header"><h2>Tus filtros</h2></div>
-        <div class="deal-filters">
-          <div class="form-group"><label class="form-label" for="f-desc">Descuento mínimo (%)</label><input class="form-input" id="f-desc" type="number" min="0" max="90" step="1" inputmode="numeric"></div>
-          <div class="form-group"><label class="form-label" for="f-gan">Ganancia mínima (créditos)</label><input class="form-input" id="f-gan" type="number" min="0" step="1" inputmode="numeric"></div>
-          <div class="form-group"><label class="form-label" for="f-reventa">Revender a</label>
-            <select class="form-input" id="f-reventa"><option value="1">el precio justo</option><option value="0.95">5% abajo del justo</option><option value="0.9">10% abajo del justo</option></select></div>
-          <div class="form-group"><label class="form-label" for="f-dias">Venderlo en máximo</label>
-            <select class="form-input" id="f-dias"><option value="1">1 día</option><option value="2">2 días</option><option value="3">3 días</option><option value="5">5 días</option><option value="7">7 días</option><option value="14">14 días</option></select></div>
-          <div class="form-group"><label class="form-label" for="f-prob">Con probabilidad mínima</label>
-            <select class="form-input" id="f-prob"><option value="0.4">40%</option><option value="0.5">50%</option><option value="0.6">60%</option><option value="0.7">70%</option><option value="0.8">80%</option></select></div>
-          <div class="form-group"><label class="form-label" for="f-ventas">Ventas mínimas por día</label><input class="form-input" id="f-ventas" type="number" min="0" step="0.5" inputmode="decimal"></div>
-          <div class="form-group"><label class="form-label" for="f-max">Precio máximo (opcional)</label><input class="form-input" id="f-max" type="number" min="0" step="1" inputmode="numeric" placeholder="Sin límite"></div>
-        </div>
-        <div class="deal-actions">
-          <span class="note" id="deals-status" aria-live="polite">Esperando precios en vivo…</span>
-          <button type="button" class="btn-ghost" id="deal-reset">Valores de inicio</button>
-        </div>
-      </form>
-      <div class="data-section" id="deals"></div>
-    </section>
-
-    <!-- Inversor -->
-    <section id="budget-view" class="view-content" aria-labelledby="budget-h">
-      <div class="view-header">
-        <p class="eyebrow">Presupuesto</p>
-        <h1 id="budget-h">Inversor</h1>
-        <p>Arma una lista de compras con tus créditos: furnis abajo de su precio justo que se revenden rápido.</p>
-      </div>
-      <form class="budget-form" id="budget-form" onsubmit="return false">
-        <div class="form-group">
-          <label class="form-label" for="budget">Tu presupuesto (créditos)</label>
-          <input type="number" id="budget" class="form-input" placeholder="Ej. 500" min="1" inputmode="numeric">
-        </div>
-        <div class="form-group">
-          <span class="form-label" id="budget-days-label">Tiempo máximo de reventa</span>
-          <div class="controls" id="budget-days" role="group" aria-labelledby="budget-days-label">
-            <button type="button" class="btn-filter" data-days="3">3 días</button>
-            <button type="button" class="btn-filter" data-days="7" aria-pressed="true">7 días</button>
-            <button type="button" class="btn-filter" data-days="14">14 días</button>
-          </div>
-        </div>
-        <button type="submit" id="budget-go" class="btn-submit">Calcular inversión</button>
-      </form>
-      <div id="budget-out" aria-live="polite"></div>
-    </section>
   </div>
+</header>
+
+<main id="contenido" tabindex="-1">
+  <!-- Inicio -->
+  <section id="home-view" class="view-content active" aria-labelledby="home-h">
+    <div class="hero">
+      <p class="eyebrow" id="hotel-name">Habbo</p>
+      <h1 id="home-h">¿Qué furni quieres comprar o vender?</h1>
+      <p id="market-title">Cargando el mercado…</p>
+      <form class="sbox" role="search" id="home-search" action="#" onsubmit="return false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-5-5"/></svg>
+        <label for="home-q" class="sr-only">Buscar furnis</label>
+        <input type="search" id="home-q" placeholder="Busca un furni por nombre o código" autocomplete="off" spellcheck="false" enterkeyhint="search">
+        <kbd aria-hidden="true">/</kbd>
+      </form>
+      <div class="chips" id="home-cats" role="group" aria-label="Categorías"></div>
+    </div>
+
+    <section class="rail" aria-labelledby="now-h">
+      <div class="rail-h">
+        <div><h2 id="now-h">Buen momento ahora</h2><p>Se revisa con cada precio en vivo</p></div>
+        <button type="button" class="see-all" data-goto="live">Ver todo</button>
+      </div>
+      <div class="feature" aria-live="polite">
+        <div class="feature-col"><h3><span class="badge-tag t-gold" style="position:static">Para comprar</span>abajo de lo normal, para revender</h3><div id="now-buy" class="feature-col"></div></div>
+        <div class="feature-col"><h3><span class="badge-tag t-green" style="position:static">Para vender</span>arriba de lo normal y con pocas ofertas</h3><div id="now-sell" class="feature-col"></div></div>
+      </div>
+    </section>
+
+    <section class="rail" aria-labelledby="down-h">
+      <div class="rail-h">
+        <div><h2 id="down-h">Abajo de su precio justo</h2><p>Se venden seguido y hoy están más baratos de lo normal</p></div>
+        <button type="button" class="see-all" data-goto="market" data-sort="delta">Ver todo</button>
+      </div>
+      <div class="track" id="rail-down"></div>
+    </section>
+
+    <section class="rail" aria-labelledby="top-h">
+      <div class="rail-h">
+        <div><h2 id="top-h">Lo más vendido</h2><p>Ventas de los últimos 30 días</p></div>
+        <button type="button" class="see-all" data-goto="market" data-sort="sold">Ver todo</button>
+      </div>
+      <div class="track" id="rail-top"></div>
+    </section>
+
+    <section class="rail" aria-labelledby="new-h">
+      <div class="rail-h">
+        <div><h2 id="new-h">Recién llegados</h2><p>Furnis nuevos de los últimos 30 días</p></div>
+        <button type="button" class="see-all" data-goto="launches">Ver todo</button>
+      </div>
+      <div class="track" id="rail-new"></div>
+    </section>
+
+    <section class="rail" aria-labelledby="pulse-h">
+      <div class="rail-h">
+        <div><h2 id="pulse-h">Cómo va el mercado</h2><p>El furni típico contra su propio nivel de los últimos dos años</p></div>
+      </div>
+      <div class="pulse-grid">
+        <div class="data-section market-index" id="market-index" hidden>
+          <div class="section-header">
+            <h2>Índice del mercado</h2>
+            <div class="index-chips" id="index-chips"></div>
+          </div>
+          <div class="index-chart" id="index-chart"></div>
+          <p class="index-note">Base 100 = su nivel de los últimos dos años. Pasa el dedo o el mouse para ver cada día.</p>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="label">Furnis rastreados</span>
+            <span class="value" id="hero-count">—</span>
+            <span class="trend" id="stat-active">—</span>
+          </div>
+          <div class="stat-card">
+            <span class="label" title="Furnis más de 15% abajo de su precio justo">Oportunidades</span>
+            <span class="value" id="opportunity-count">—</span>
+            <span class="trend" id="stat-radar">—</span>
+          </div>
+          <div class="stat-card">
+            <span class="label">Precios en vivo</span>
+            <span class="value" id="stat-live">—</span>
+            <span class="trend" id="stat-live-detail">—</span>
+          </div>
+          <div class="stat-card">
+            <span class="label">Datos del índice</span>
+            <span class="value" id="stat-updated-value">—</span>
+            <span class="trend" id="stat-updated">—</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- Explorar -->
+  <section id="market-view" class="view-content" aria-labelledby="market-h">
+    <div class="view-header">
+      <p class="eyebrow">Todo el catálogo</p>
+      <h1 id="market-h">Explorar</h1>
+      <p>Cada furni con su precio de ahora, su precio justo y lo que se vende al mes. Toca uno para ver su historial.</p>
+    </div>
+    <div class="explore-bar">
+      <div class="sbox" role="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-5-5"/></svg>
+        <label for="q" class="sr-only">Buscar furnis</label>
+        <input type="search" id="q" placeholder="Buscar furni o código" autocomplete="off" spellcheck="false" enterkeyhint="search">
+      </div>
+      <div class="controls" id="sort" role="group" aria-label="Ordenar">
+        <button class="btn-filter" data-sort="sold" aria-pressed="true">Más vendidos</button>
+        <button class="btn-filter" data-sort="delta">Más baratos</button>
+        <button class="btn-filter" data-sort="price">Precio</button>
+      </div>
+    </div>
+    <div class="explore-bar"><div class="chips" id="cats" role="group" aria-label="Categorías"></div></div>
+    <p class="result-note" id="result-note" aria-live="polite"></p>
+    <div class="data-section">
+      <div class="table-scroll">
+        <table class="market-table">
+          <thead>
+            <tr>
+              <th scope="col">Furni</th>
+              <th scope="col" class="r">Precio</th>
+              <th scope="col" class="r col-hide-sm">Justo</th>
+              <th scope="col" class="col-spark">30 días</th>
+              <th scope="col" class="r">vs justo</th>
+              <th scope="col" class="r col-hide-sm">Ventas/mes</th>
+            </tr>
+          </thead>
+          <tbody id="list"></tbody>
+        </table>
+      </div>
+      <button type="button" id="more" class="more-btn">Ver más resultados</button>
+    </div>
+  </section>
+
+  <!-- Radar -->
+  <section id="radar-view" class="view-content" aria-labelledby="radar-h">
+    <div class="view-header">
+      <p class="eyebrow">Predicción</p>
+      <h1 id="radar-h">Radar</h1>
+      <p>Furnis cuyas señales solían venir antes de una subida. Se prueba contra el último año y solo recomienda si le gana al mercado con claridad.</p>
+    </div>
+    <div id="radar" class="radar-grid"></div>
+    <div class="data-section" id="radar-models" style="margin-top:24px" hidden></div>
+  </section>
+
+  <!-- En vivo -->
+  <section id="live-view" class="view-content" aria-labelledby="live-h">
+    <div class="view-header">
+      <p class="eyebrow">Tiempo real</p>
+      <h1 id="live-h">En vivo</h1>
+      <p>Los precios más recientes leídos del Mercadillo y cuáles conviene comprar o vender ahora.</p>
+    </div>
+    <div id="buy-list" class="data-section" style="margin-bottom:20px" hidden></div>
+    <div id="sell-list" class="data-section" style="margin-bottom:20px" hidden></div>
+    <div id="live-list" class="data-section">
+      <div class="section-header"><h2>Últimos precios leídos</h2></div>
+      <div class="table-scroll">
+        <table class="market-table">
+          <thead>
+            <tr>
+              <th scope="col">Furni</th>
+              <th scope="col" class="r">Precio</th>
+              <th scope="col" class="r">Ofertas</th>
+              <th scope="col" class="r">Leído</th>
+            </tr>
+          </thead>
+          <tbody id="live-rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lanzamientos -->
+  <section id="launches-view" class="view-content" aria-labelledby="launches-h">
+    <div class="view-header">
+      <p class="eyebrow">Últimos 30 días</p>
+      <h1 id="launches-h">Nuevos</h1>
+      <p>Furnis que acaban de salir y cuánto han bajado desde su máximo.</p>
+    </div>
+    <div id="launches" class="data-section"></div>
+  </section>
+
+  <!-- Gangas en vivo -->
+  <section id="deals-view" class="view-content" aria-labelledby="deals-h">
+    <div class="view-header">
+      <p class="eyebrow">En vivo</p>
+      <h1 id="deals-h">Gangas</h1>
+      <p>Furnis que alguien está vendiendo muy por debajo de su precio justo y que se venden lo bastante seguido para revenderlos pronto. Se revisa con cada precio en vivo.</p>
+    </div>
+    <div class="callout" role="note">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+      <span>Los precios se leen cada 1–2 minutos en los furnis más vendidos y cada varios minutos en el resto: otra persona puede comprar la ganga antes. Revisa el precio en el juego antes de comprar. La probabilidad de venta no es una suposición: se midió con lo que de verdad pasó en el último año con furnis que se vendían a ese precio igual de seguido. Habbo no muestra el precio de cada oferta de la fila, así que nadie puede darte el tiempo exacto.</span>
+    </div>
+    <form class="data-section" id="deal-form" style="margin-bottom:20px" onsubmit="return false">
+      <div class="section-header"><h2>Tus filtros</h2></div>
+      <div class="deal-filters">
+        <div class="form-group"><label class="form-label" for="f-desc">Descuento mínimo (%)</label><input class="form-input" id="f-desc" type="number" min="0" max="90" step="1" inputmode="numeric"></div>
+        <div class="form-group"><label class="form-label" for="f-gan">Ganancia mínima (créditos)</label><input class="form-input" id="f-gan" type="number" min="0" step="1" inputmode="numeric"></div>
+        <div class="form-group"><label class="form-label" for="f-reventa">Revender a</label>
+          <select class="form-input" id="f-reventa"><option value="1">el precio justo</option><option value="0.95">5% abajo del justo</option><option value="0.9">10% abajo del justo</option></select></div>
+        <div class="form-group"><label class="form-label" for="f-dias">Venderlo en máximo</label>
+          <select class="form-input" id="f-dias"><option value="1">1 día</option><option value="2">2 días</option><option value="3">3 días</option><option value="5">5 días</option><option value="7">7 días</option><option value="14">14 días</option></select></div>
+        <div class="form-group"><label class="form-label" for="f-prob">Con probabilidad mínima</label>
+          <select class="form-input" id="f-prob"><option value="0.4">40%</option><option value="0.5">50%</option><option value="0.6">60%</option><option value="0.7">70%</option><option value="0.8">80%</option></select></div>
+        <div class="form-group"><label class="form-label" for="f-ventas">Ventas mínimas por día</label><input class="form-input" id="f-ventas" type="number" min="0" step="0.5" inputmode="decimal"></div>
+        <div class="form-group"><label class="form-label" for="f-max">Precio máximo (opcional)</label><input class="form-input" id="f-max" type="number" min="0" step="1" inputmode="numeric" placeholder="Sin límite"></div>
+      </div>
+      <div class="deal-actions">
+        <span class="note" id="deals-status" aria-live="polite">Esperando precios en vivo…</span>
+        <button type="button" class="btn-ghost" id="deal-reset">Valores de inicio</button>
+      </div>
+    </form>
+    <div class="data-section" id="deals"></div>
+  </section>
+
+  <!-- Inversor -->
+  <section id="budget-view" class="view-content" aria-labelledby="budget-h">
+    <div class="view-header">
+      <p class="eyebrow">Presupuesto</p>
+      <h1 id="budget-h">Inversor</h1>
+      <p>Arma una lista de compras con tus créditos: furnis abajo de su precio justo que se revenden rápido.</p>
+    </div>
+    <form class="budget-form" id="budget-form" onsubmit="return false">
+      <div class="form-group">
+        <label class="form-label" for="budget">Tu presupuesto (créditos)</label>
+        <input type="number" id="budget" class="form-input" placeholder="Ej. 500" min="1" inputmode="numeric">
+      </div>
+      <div class="form-group">
+        <span class="form-label" id="budget-days-label">Tiempo máximo de reventa</span>
+        <div class="controls" id="budget-days" role="group" aria-labelledby="budget-days-label">
+          <button type="button" class="btn-filter" data-days="3">3 días</button>
+          <button type="button" class="btn-filter" data-days="7" aria-pressed="true">7 días</button>
+          <button type="button" class="btn-filter" data-days="14">14 días</button>
+        </div>
+      </div>
+      <button type="submit" id="budget-go" class="btn-submit">Calcular inversión</button>
+    </form>
+    <div id="budget-out" aria-live="polite"></div>
+  </section>
 </main>
+
+<footer class="site-foot">
+  <p>Sitio de fans: no está afiliado a Habbo ni a Sulake. Solo ayuda a decidir; las compras y ventas las haces tú en el juego. <span id="meta">Cargando…</span></p>
+  <div class="foot-tools">
+    <label for="hotel-switch">Hotel</label>
+    <select id="hotel-switch" class="hotel-select"></select>
+  </div>
+</footer>
+
+<!-- Barra de abajo en el celular -->
+<nav class="tabbar nav-group" aria-label="Secciones">
+  <button class="nav-item active" data-view="home" aria-current="page">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
+    <span>Inicio</span>
+  </button>
+  <button class="nav-item" data-view="market">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-5-5"/></svg>
+    <span>Explorar</span>
+  </button>
+  <button class="nav-item" data-view="live">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+    <span>En vivo</span>
+  </button>
+  <button class="nav-item" data-view="deals">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+    <span>Gangas</span>
+  </button>
+  <button class="nav-item" id="more-btn" aria-expanded="false" aria-controls="more-menu">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+    <span>Más</span>
+  </button>
+</nav>
+<div class="more-menu nav-group" id="more-menu" hidden>
+  <button class="nav-item" data-view="radar">Radar</button>
+  <button class="nav-item" data-view="launches">Nuevos</button>
+  <button class="nav-item" data-view="budget">Inversor</button>
+</div>
 
 <!-- Detalle de un furni -->
 <div class="overlay" id="overlay" inert>
@@ -819,7 +834,7 @@
       </div>
       <div id="intra-chart" class="intra-chart"></div>
       <div class="intra-legend">
-        <span><i style="background:var(--accent)"></i>Oferta más barata cada 5 min</span>
+        <span><i style="background:var(--gold)"></i>Oferta más barata cada 5 min</span>
         <span><i style="background:var(--surface-3);height:8px"></i>Ofertas abiertas</span>
         <span><i style="background:var(--muted);height:1px"></i>Precio justo</span>
       </div>
@@ -839,8 +854,6 @@
   </div>
 </div>
 
-</div>
-
 <script>
 (function () {
   const $ = (id) => document.getElementById(id);
@@ -849,7 +862,7 @@
   const store = { get: (k) => localStorage.getItem(k), set: (k, v) => localStorage.setItem(k, v) };
   
   let index, all = [], byKey = new Map(), current = null, live = null;
-  let view = "market", sortMode = "sold", shown = 50, rangeDays = 7, budgetDays = 7;
+  let view = "home", catMode = "", sortMode = "sold", shown = 50, rangeDays = 7, budgetDays = 7;
   const PAGE = 50, LIVE_EVERY = 15000;   // en_vivo.py reescribe vivo.json cada 10 s
 
   function ago(ts) {
@@ -894,7 +907,7 @@
   }
   document.addEventListener("error", (ev) => {
     const img = ev.target;
-    if (!(img instanceof HTMLImageElement) || !img.closest(".furni-icon")) return;
+    if (!(img instanceof HTMLImageElement) || !img.closest(".furni-icon, .pic")) return;
     const alt = img.dataset.alt;
     if (alt && img.src !== alt) { img.src = alt; img.dataset.alt = ""; }
     else img.style.visibility = "hidden";
@@ -960,7 +973,7 @@
     const deltaClass = !s.delta || !s.fairOk ? "flat" : s.delta < -0.05 ? "down" : s.delta > 0.05 ? "up" : "flat";
     // delta 0 (precio igual al justo) es un dato válido: "0%", no "sin justo"
     const deltaText = s.fairIssue && !s.mw && s.delta != null ? "dudoso"
-      : s.delta != null ? pct(s.delta) : !s.price ? "sin oferta" : "sin justo";
+      : s.delta != null ? pct(s.delta) : !s.price ? "—" : "sin justo";
     return `<tr data-key="${s.key}" tabindex="0">
       <td>
         <div class="furni-cell">
@@ -978,7 +991,8 @@
 
   function renderList() {
     const q = $("q").value.trim().toLowerCase();
-    let rows = q ? all.filter((s) => s.q.includes(q)) : all.slice();
+    const cat = CATS.find((c) => c[0] === catMode);
+    let rows = all.filter((s) => (!q || s.q.includes(q)) && (!cat || !cat[2] || cat[2](s)));
     if (sortMode === "sold") rows.sort((a, b) => b.sold - a.sold);
     if (sortMode === "price") rows.sort((a, b) => (b.price || 0) - (a.price || 0));
     // los de precio justo dudoso van al final: si no, un justo inventado (−99%) encabezaba la lista
@@ -987,6 +1001,9 @@
     const page = rows.slice(0, shown);
     $("list").innerHTML = page.map((s) => rowHtml(s)).join("");
     $("more").hidden = shown >= rows.length;
+    $("result-note").textContent = `${fmt(rows.length)} ${rows.length === 1 ? "furni" : "furnis"}` +
+      (cat && cat[0] ? ` en ${cat[1]}` : "") + (q ? ` con “${$("q").value.trim()}”` : "");
+    if (!rows.length) $("list").innerHTML = `<tr><td colspan="6" class="empty"><strong>Nada por aquí</strong>Prueba con otra palabra o quita la categoría.</td></tr>`;
     
     const opportunities = all.filter(s => s.fairOk && s.delta && s.delta < -0.15).length;
     $("opportunity-count").textContent = opportunities;
@@ -1297,35 +1314,113 @@
   const muted = (v) => `<span class="price-val" style="color:var(--muted)">${fmt(v)}</span>`;
   const buyScore = (g) => g.pct, sellScore = (g) => g.above;
 
-  // Portada: los 3 mejores de cada señal
+  // ---- Portada (Inicio) ----
+  const COIN = '<svg class="coin" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="#8C5E06" d="M1 0h3v5H1zM0 1h5v3H0z"/><path fill="#D6961A" d="M1 1h3v3H1z"/><path fill="#F6D46B" d="M1 1h1v1H1z"/></svg>';
+  // Categorías: salen del código de cada furni (no hay otra fuente en los datos)
+  const CATS = [
+    ["", "Todos"],
+    ["raros", "Raros", (s) => /(^|_)(rare|ltd)(_|\d|$)/i.test(s.c || "")],
+    ["ropa", "Ropa", (s) => /^clothing_/i.test(s.c || "")],
+    ["navidad", "Navidad", (s) => /xmas/i.test(s.c || "")],
+    ["halloween", "Halloween", (s) => /hween|halloween/i.test(s.c || "")],
+    ["club", "Club", (s) => /^(hc\d?|bc|club)_/i.test(s.c || "")],
+    ["barato", "Menos de 50 créditos", (s) => s.price > 0 && s.price < 50],
+  ];
+  function renderCats() {
+    const chip = (c) => `<button type="button" class="chip-btn" data-cat="${c[0]}" aria-pressed="${c[0] === catMode}">${c[1]}</button>`;
+    $("home-cats").innerHTML = CATS.filter((c) => c[0]).map((c) => chip(c).replace(/ aria-pressed="[a-z]+"/, "")).join("");
+    $("cats").innerHTML = CATS.map(chip).join("");
+  }
+  function cardHtml(s, badge, sub) {
+    return `<button type="button" class="card" data-key="${s.key}">
+      <span class="pic">${badge || ""}<img ${iconAttrs(s)} alt="" loading="lazy" width="76" height="76"></span>
+      <span class="card-name">${esc(s.name)}</span>
+      <span class="card-row">${s.price ? `<span class="price">${COIN}${fmt(s.price)}</span>` : `<span class="no-offer">Sin ofertas</span>`}<small>${sub ?? (s.sold ? `${fmt(s.sold)}/mes` : "")}</small></span>
+    </button>`;
+  }
+  const emptyCard = (title, text) => `<p class="empty-card now-empty"><strong>${title}</strong>${text}</p>`;
+  const RAIL = 12;
+  function renderRails() {
+    if (!index) return;
+    const down = all.filter((s) => s.fairOk && s.price && s.delta != null && s.delta <= -0.1 && s.fair - s.price >= 5 && s.sold >= 30)
+      .sort((a, b) => a.delta - b.delta).slice(0, RAIL);
+    $("rail-down").innerHTML = down.length
+      ? down.map((s) => cardHtml(s, `<span class="badge-tag t-green">${pct(s.delta)}</span>`, `justo ${fmt(s.fair)}`)).join("")
+      : emptyCard("Ninguno ahora mismo", "Ningún furni que se venda seguido está 10% (y 5 créditos) o más abajo de su precio justo.");
+    const top = all.filter((s) => s.sold > 0).sort((a, b) => b.sold - a.sold).slice(0, RAIL);
+    $("rail-top").innerHTML = top.map((s) => cardHtml(s, s.fairOk && s.delta != null && Math.abs(s.delta) > 0.05
+      ? `<span class="badge-tag ${s.delta < 0 ? "t-green" : "t-red"}">${pct(s.delta)}</span>` : "")).join("");
+    // primero los que ya tienen ofertas y nombre de verdad (Habbo a veces deja el código, p. ej. "clothing_x name")
+    const named = (s) => !!s.name && !/^[\w*]+ (name|desc)$/i.test(s.name) && s.name !== s.c;
+    const fresh = all.filter((s) => s.launched).sort((a, b) => (named(b) - named(a)) || (!!b.price - !!a.price) || b.launched.localeCompare(a.launched) || b.sold - a.sold).slice(0, RAIL);
+    $("rail-new").innerHTML = fresh.length ? fresh.map((s) => {
+      const age = daysAgo(s.launched);
+      return cardHtml(s, `<span class="badge-tag t-gold">${age <= 0 ? "Hoy" : age === 1 ? "Ayer" : `Hace ${age} d`}</span>`);
+    }).join("") : emptyCard("Sin lanzamientos recientes", "No salió ningún furni en los últimos 30 días.");
+  }
+
+  // "Buen momento ahora": los 2 mejores de cada señal, en tarjeta grande
   function renderNow() {
-    const NOW = 3;
-    const fill = (id, signal, score, pill, emptyText) => {
+    const NOW = 2;
+    const fill = (id, signal, score, kind, emptyText) => {
       const box = $(id);
-      if (!index || !index.live) { box.innerHTML = `<p class="now-empty"><strong>Sin precios en vivo</strong>Este hotel no tiene servidor en vivo.</p>`; return; }
+      if (!index || !index.live) { box.innerHTML = emptyCard("Sin precios en vivo", "Este hotel no tiene servidor en vivo."); return; }
       if (!live || !live.offers_6h) {
-        box.innerHTML = liveError ? `<p class="now-empty"><strong>Sin conexión con los precios en vivo</strong>${esc(liveError)}. Se reintenta solo.</p>`
-          : `<p class="now-empty"><strong>Conectando…</strong>Las señales salen de los precios en vivo.</p>`;
+        box.innerHTML = liveError ? emptyCard("Sin conexión con los precios en vivo", `${esc(liveError)}. Se reintenta solo.`)
+          : emptyCard("Conectando…", "Las señales salen de los precios en vivo.");
         return;
       }
       const { rows } = signalRows(signal, score);
-      if (!rows.length) { box.innerHTML = `<p class="now-empty"><strong>Ninguno ahora mismo</strong>${emptyText}</p>`; return; }
-      box.innerHTML = `<ol class="now-list">${rows.slice(0, NOW).map(({ s, sig }) => `<li><button type="button" class="now-item" data-key="${s.key}">
-        <span class="furni-icon"><img ${iconAttrs(s)} alt=""></span>
-        <span class="grow"><span class="furni-name">${esc(s.name)}</span><span class="furni-key">normal ${fmt(sig.ref)}</span></span>
-        <span class="side"><span class="price-val">${fmt(s.price)}</span>${pill(sig)}</span>
-      </button></li>`).join("")}</ol>`;
+      if (!rows.length) { box.innerHTML = emptyCard("Ninguno ahora mismo", emptyText); return; }
+      box.innerHTML = rows.slice(0, NOW).map(({ s, sig: g }) => `<button type="button" class="big" data-key="${s.key}">
+        <span class="pic"><span class="badge-tag ${kind === "buy" ? "t-gold" : "t-green"}">${kind === "buy" ? `+${fmt(g.gain)}` : pct(g.above)}</span><img ${iconAttrs(s)} alt="" width="96" height="96"></span>
+        <span style="min-width:0"><span class="big-name">${esc(s.name)}</span>
+          <span class="why">${kind === "buy"
+            ? `Lo normal es <b>${fmt(g.ref)}</b>. Si lo revendes ahí ganas <b>${fmt(g.gain)}</b> (${pct(g.pct)}), ya con comisión.`
+            : `Recibirías <b>${fmt(g.net)}</b> ya con comisión: ${pct(g.above)} sobre lo normal (${fmt(g.ref)}). Las ofertas bajaron ${pct(-g.drop)} en ${SELL.hours} h.`}</span>
+          <span class="price">${COIN}${fmt(s.price)}</span></span>
+      </button>`).join("");
     };
-    fill("now-buy", buySignal, buyScore, (g) => `<span class="delta-pill down">+${fmt(g.gain)} (${pct(g.pct)})</span>`,
-      "Se revisa cada vez que llega un precio en vivo.");
-    fill("now-sell", sellSignal, sellScore, (g) => `<span class="delta-pill down">${pct(g.above)}</span>`,
-      "Se revisa cada vez que llega un precio en vivo.");
+    fill("now-buy", buySignal, buyScore, "buy", "Se revisa cada vez que llega un precio en vivo.");
+    fill("now-sell", sellSignal, sellScore, "sell", "Se revisa cada vez que llega un precio en vivo.");
   }
-  document.querySelector(".now-grid").addEventListener("click", (ev) => {
+  function renderHome() { renderNow(); renderRails(); }
+
+  // Clics de la portada y de las categorías de Explorar
+  $("home-view").addEventListener("click", (ev) => {
     const go = ev.target.closest("[data-goto]");
-    if (go) { showView(go.dataset.goto); return; }
-    const item = ev.target.closest(".now-item");
+    if (go) {
+      if (go.dataset.sort) setSort(go.dataset.sort);
+      if (go.dataset.goto === "market") { $("q").value = ""; setCat(""); }
+      showView(go.dataset.goto); return;
+    }
+    const cat = ev.target.closest("[data-cat]");
+    if (cat) { $("q").value = ""; setCat(cat.dataset.cat); showView("market"); return; }
+    const item = ev.target.closest("[data-key]");
     if (item) location.hash = item.dataset.key;
+  });
+  $("cats").addEventListener("click", (ev) => {
+    const b = ev.target.closest("[data-cat]");
+    if (b) setCat(b.dataset.cat);
+  });
+  function setCat(c) {
+    catMode = c; shown = PAGE;
+    renderCats(); renderList();
+  }
+  function setSort(mode) {
+    sortMode = mode; shown = PAGE;
+    $("sort").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x.dataset.sort === mode));
+    renderList();
+  }
+  // Lo que se escribe en el buscador de la portada sigue en Explorar
+  $("home-q").addEventListener("input", () => {
+    const v = $("home-q").value;
+    $("home-q").value = "";
+    $("q").value = v;
+    catMode = ""; renderCats();
+    showView("market");
+    shown = PAGE; renderList();
+    $("q").focus();
   });
   function renderSignalLists() {
     renderSignalList("buy-list", "Buen momento para comprar", buySignal, buyScore,
@@ -1405,25 +1500,25 @@
     });
     const maxO = Math.max(1, ...pts.map((q) => q.o || 0));
     const bw = Math.max(1, (W - pad.l - pad.r) / pts.length - 1);
-    const bars = pts.map((q) => q.o ? `<rect x="${(x(q.t) - bw / 2).toFixed(1)}" y="${(offTop + offH * (1 - q.o / maxO)).toFixed(1)}" width="${bw.toFixed(1)}" height="${(offH * q.o / maxO).toFixed(1)}" fill="${q.now ? "#64748b" : "#1e293b"}"/>` : "").join("");
-    const mono = `font-size="10" font-family="Fira Code, monospace" fill="#94a3b8"`;
+    const bars = pts.map((q) => q.o ? `<rect x="${(x(q.t) - bw / 2).toFixed(1)}" y="${(offTop + offH * (1 - q.o / maxO)).toFixed(1)}" width="${bw.toFixed(1)}" height="${(offH * q.o / maxO).toFixed(1)}" fill="${q.now ? "#b5aa95" : "#ebe4d6"}"/>` : "").join("");
+    const mono = `font-size="10" font-family="DM Sans, sans-serif" fill="#6f6a61"`;
     // valores enteros sin repetir, y la línea a la altura del valor redondeado (antes salía 49, 49, 48)
     const tickVals = [...new Set([lo + span * 0.08, (lo + hi) / 2, hi - span * 0.08].map(Math.round))].filter((v) => v >= lo && v <= hi);
     const ticks = tickVals.map((v) =>
-      `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y(v)}" y2="${y(v)}" stroke="#1a2436"/>
+      `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y(v)}" y2="${y(v)}" stroke="#efe9de"/>
        <text x="${pad.l - 6}" y="${y(v) + 3}" text-anchor="end" ${mono}>${fmt(Math.round(v))}</text>`).join("");
     const fairLine = fair && fair >= lo && fair <= hi
-      ? `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y(fair)}" y2="${y(fair)}" stroke="#94a3b8" stroke-dasharray="3 4" opacity=".7"/>
+      ? `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y(fair)}" y2="${y(fair)}" stroke="#6f6a61" stroke-dasharray="3 4" opacity=".7"/>
          <text x="${W - pad.r}" y="${y(fair) - 4}" text-anchor="end" ${mono}>justo</text>` : "";
     const marks = W < 480 ? [[t0, "start"], [t1, "end"]] : [[t0, "start"], [t0 + tspan / 2, "middle"], [t1, "end"]];
     const times = marks.map(([t, anchor]) =>
       `<text x="${x(t)}" y="${H - 5}" text-anchor="${anchor}" ${mono}>${t === t1 && pts.at(-1).now ? "ahora" : fmtTime(t)}</text>`).join("");
     const last = pts.at(-1);
-    const nowDot = last.now && last.p != null ? `<circle cx="${x(last.t)}" cy="${y(last.p)}" r="3.5" fill="#f5b83d"/>` : "";
+    const nowDot = last.now && last.p != null ? `<circle cx="${x(last.t)}" cy="${y(last.p)}" r="3.5" fill="#c98a12"/>` : "";
     el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Oferta más barata y ofertas abiertas cada 5 minutos en las últimas 48 horas">
-      ${ticks}${bars}${fairLine}<path d="${path}" fill="none" stroke="#f5b83d" stroke-width="1.8" stroke-linejoin="round"/>${nowDot}
-      ${times}<line id="intra-cross" y1="${pad.t}" y2="${H - pad.b}" stroke="rgba(232,236,243,.3)" visibility="hidden"/>
-      <circle id="intra-dot" r="4" fill="#f5b83d" stroke="#070b14" stroke-width="2" visibility="hidden"/></svg>
+      ${ticks}${bars}${fairLine}<path d="${path}" fill="none" stroke="#c98a12" stroke-width="1.8" stroke-linejoin="round"/>${nowDot}
+      ${times}<line id="intra-cross" y1="${pad.t}" y2="${H - pad.b}" stroke="rgba(28,27,25,.28)" visibility="hidden"/>
+      <circle id="intra-dot" r="4" fill="#c98a12" stroke="#ffffff" stroke-width="2" visibility="hidden"/></svg>
       <div id="intra-tip" class="chart-tip" hidden></div>`;
     const svg = el.querySelector("svg"), cross = el.querySelector("#intra-cross"), dot = el.querySelector("#intra-dot"), tip = el.querySelector("#intra-tip");
     const move = (ev) => {
@@ -1585,7 +1680,7 @@
     if (!current) return;
     const data = chartData();
     if (data.length < 2) {
-      ctx.fillStyle = "#94a3b8"; ctx.textAlign = "center"; ctx.font = "13px 'Fira Sans', sans-serif";
+      ctx.fillStyle = "#6f6a61"; ctx.textAlign = "center"; ctx.font = "13px 'DM Sans', sans-serif";
       ctx.fillText(currentHistory ? "Sin ventas suficientes en este periodo" : "Cargando historial…", w / 2, h / 2);
       return;
     }
@@ -1613,20 +1708,20 @@
     const getY = (p) => margin.top + chartH - ((p - minP) / (maxP - minP)) * chartH;
 
     // Rejilla y precios
-    ctx.font = "11px 'Fira Code', monospace";
+    ctx.font = "11px 'DM Sans', sans-serif";
     ctx.lineWidth = 1;
     ctx.textAlign = "right";
     [0, 0.25, 0.5, 0.75, 1].forEach((f) => {
       const p = minP + f * (maxP - minP), y = getY(p);
-      ctx.strokeStyle = "#1a2436";
+      ctx.strokeStyle = "#efe9de";
       ctx.beginPath(); ctx.moveTo(margin.left, y); ctx.lineTo(w - margin.right, y); ctx.stroke();
-      ctx.fillStyle = "#94a3b8";
+      ctx.fillStyle = "#6f6a61";
       ctx.fillText(fmt(Math.round(p)), margin.left - 8, y + 3);
     });
 
     // Fechas: marcas repartidas por tiempo, no por número de puntos
     ctx.textAlign = "center";
-    ctx.fillStyle = "#94a3b8";
+    ctx.fillStyle = "#6f6a61";
     const span = t1 - t0;
     // con pocos días, una marca por día como mucho: si no, salía "13 oct, 13 oct, 13 oct"
     const ticks = Math.max(1, Math.min(5, Math.floor(chartW / 90), dated ? Math.round(span / DAY) : 5));
@@ -1645,7 +1740,7 @@
     const maxO = Math.max(0, ...data.map((x) => x.offers || 0));
     if (maxO) {
       const bw = Math.max(1, Math.min(10, (chartW / data.length) * 0.6));
-      ctx.fillStyle = "rgba(100,116,139,0.28)";
+      ctx.fillStyle = "rgba(150,135,110,0.22)";
       data.forEach((d) => {
         if (!d.offers) return;
         const bh = (d.offers / maxO) * chartH * 0.3;
@@ -1657,7 +1752,7 @@
     if (current.fair && current.fair >= minP && current.fair <= maxP) {
       const y = getY(current.fair);
       ctx.save();
-      ctx.setLineDash([4, 4]); ctx.strokeStyle = "rgba(148,163,184,0.7)";
+      ctx.setLineDash([4, 4]); ctx.strokeStyle = "rgba(111,106,97,0.7)";
       ctx.beginPath(); ctx.moveTo(margin.left, y); ctx.lineTo(w - margin.right, y); ctx.stroke();
       ctx.restore();
     }
@@ -1672,12 +1767,12 @@
       segs.at(-1).push(i);
     }
     const grad = ctx.createLinearGradient(0, margin.top, 0, margin.top + chartH);
-    grad.addColorStop(0, "rgba(245, 184, 61, 0.22)"); grad.addColorStop(1, "rgba(245, 184, 61, 0)");
-    ctx.strokeStyle = "#f5b83d"; ctx.lineWidth = 2; ctx.lineJoin = "round";
+    grad.addColorStop(0, "rgba(201, 138, 18, 0.22)"); grad.addColorStop(1, "rgba(201, 138, 18, 0)");
+    ctx.strokeStyle = "#c98a12"; ctx.lineWidth = 2; ctx.lineJoin = "round";
     segs.forEach((seg) => {
       const sp = seg.map((i) => pts[i]);
       if (sp.length === 1) {
-        ctx.fillStyle = "#f5b83d";
+        ctx.fillStyle = "#c98a12";
         ctx.beginPath(); ctx.arc(sp[0][0], sp[0][1], 3, 0, Math.PI * 2); ctx.fill();
         return;
       }
@@ -1698,32 +1793,32 @@
         ctx.beginPath(); ctx.moveTo(lx0, ly0); ctx.lineTo(fx, getY(hi)); ctx.lineTo(fx, getY(lo)); ctx.closePath();
         ctx.fillStyle = color; ctx.fill();
       };
-      fan(fq[0], fq[4], "rgba(245, 184, 61, 0.10)");
-      fan(fq[1], fq[3], "rgba(245, 184, 61, 0.18)");
+      fan(fq[0], fq[4], "rgba(201, 138, 18, 0.10)");
+      fan(fq[1], fq[3], "rgba(201, 138, 18, 0.18)");
       ctx.save();
-      ctx.setLineDash([5, 4]); ctx.strokeStyle = "#f5b83d"; ctx.lineWidth = 1.5;
+      ctx.setLineDash([5, 4]); ctx.strokeStyle = "#c98a12"; ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.moveTo(lx0, ly0); ctx.lineTo(fx, getY(fq[2])); ctx.stroke();
       ctx.restore();
-      ctx.fillStyle = "#f5b83d";
+      ctx.fillStyle = "#c98a12";
       ctx.beginPath(); ctx.arc(fx, getY(fq[2]), 3, 0, Math.PI * 2); ctx.fill();
     }
 
     // Precio más bajo visto ese día
-    ctx.fillStyle = "#34d399";
+    ctx.fillStyle = "#11795a";
     data.forEach((d) => {
       if (d.low) { ctx.beginPath(); ctx.arc(getX(d), getY(d.low), 2.5, 0, Math.PI * 2); ctx.fill(); }
     });
 
     // Leyenda
-    ctx.textAlign = "left"; ctx.font = "12px 'Fira Sans', sans-serif";
+    ctx.textAlign = "left"; ctx.font = "12px 'DM Sans', sans-serif";
     let lx = margin.left;
     const legend = (color, text) => { ctx.fillStyle = color; ctx.fillText(text, lx, 12); lx += ctx.measureText(text).width + 14; };
     const narrow = w < 520;   // en celular, etiquetas cortas para que quepan
-    legend("#f5b83d", narrow ? "● Medio" : "● Precio medio");
-    if (data.some((x) => x.low)) legend("#34d399", narrow ? "● Baja" : "● Más baja");
-    if (current.fair) legend("#94a3b8", narrow ? "┄ Justo" : "┄ Precio justo");
-    if (maxO) legend("#64748b", "▮ Ofertas");
-    if (fq) legend("rgba(245,184,61,0.8)", narrow ? "◢ 14 d" : "◢ Pronóstico 14 d");
+    legend("#c98a12", narrow ? "● Medio" : "● Precio medio");
+    if (data.some((x) => x.low)) legend("#11795a", narrow ? "● Baja" : "● Más baja");
+    if (current.fair) legend("#6f6a61", narrow ? "┄ Justo" : "┄ Precio justo");
+    if (maxO) legend("#b5aa95", "▮ Ofertas");
+    if (fq) legend("rgba(201,138,18,0.8)", narrow ? "◢ 14 d" : "◢ Pronóstico 14 d");
 
     chartState = { data, pts, margin, chartH, w, h, getY };
     if (hoverIdx != null && hoverIdx < data.length) drawHover(ctx, hoverIdx);
@@ -1733,12 +1828,12 @@
     const { data, pts, margin, chartH, w } = chartState;
     const d = data[i], [x, y] = pts[i];
     ctx.save();
-    ctx.strokeStyle = "rgba(232,236,243,0.3)"; ctx.lineWidth = 1;
+    ctx.strokeStyle = "rgba(28,27,25,0.28)"; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(x, margin.top); ctx.lineTo(x, margin.top + chartH); ctx.stroke();
-    ctx.fillStyle = "#f5b83d"; ctx.strokeStyle = "#070b14"; ctx.lineWidth = 2;
+    ctx.fillStyle = "#c98a12"; ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.arc(x, y, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     if (d.low) {
-      ctx.fillStyle = "#34d399";
+      ctx.fillStyle = "#11795a";
       ctx.beginPath(); ctx.arc(x, chartState.getY(d.low), 4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     }
     ctx.restore();
@@ -1896,17 +1991,17 @@
     const path = v.map((val, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(val).toFixed(1)}`).join("");
     const area = `${path}L${x(n - 1).toFixed(1)},${H - pad.b}L${x(0).toFixed(1)},${H - pad.b}Z`;
     const ticks = [lo, (lo + hi) / 2, hi].map((val) =>
-      `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y(val)}" y2="${y(val)}" stroke="#1a2436"/>
-       <text x="${pad.l - 6}" y="${y(val) + 3}" text-anchor="end" fill="#94a3b8" font-size="10" font-family="Fira Code, monospace">${Math.round(val)}</text>`).join("");
+      `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y(val)}" y2="${y(val)}" stroke="#efe9de"/>
+       <text x="${pad.l - 6}" y="${y(val) + 3}" text-anchor="end" fill="#6f6a61" font-size="10" font-family="DM Sans, sans-serif">${Math.round(val)}</text>`).join("");
     const dates = [0, Math.floor((n - 1) / 2), n - 1].map((i, k) =>
-      `<text x="${x(i)}" y="${H - 4}" text-anchor="${["start", "middle", "end"][k]}" fill="#94a3b8" font-size="10" font-family="Fira Code, monospace">${
+      `<text x="${x(i)}" y="${H - 4}" text-anchor="${["start", "middle", "end"][k]}" fill="#6f6a61" font-size="10" font-family="DM Sans, sans-serif">${
         new Date(t0 + i * DAY).toLocaleDateString("es-MX", { month: "short", year: "numeric", timeZone: "UTC" })}</text>`).join("");
-    const base = 100 >= lo && 100 <= hi ? `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y(100)}" y2="${y(100)}" stroke="#94a3b8" stroke-dasharray="3 4" opacity=".6"/>` : "";
+    const base = 100 >= lo && 100 <= hi ? `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y(100)}" y2="${y(100)}" stroke="#6f6a61" stroke-dasharray="3 4" opacity=".6"/>` : "";
     el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Índice del mercado: ${pct1(m.change90)} en 90 días">
-      <defs><linearGradient id="ix-g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f5b83d" stop-opacity=".22"/><stop offset="1" stop-color="#f5b83d" stop-opacity="0"/></linearGradient></defs>
-      ${ticks}${base}<path d="${area}" fill="url(#ix-g)"/><path d="${path}" fill="none" stroke="#f5b83d" stroke-width="1.8" stroke-linejoin="round"/>
-      ${dates}<line id="ix-cross" y1="${pad.t}" y2="${H - pad.b}" stroke="rgba(232,236,243,.3)" visibility="hidden"/>
-      <circle id="ix-dot" r="4" fill="#f5b83d" stroke="#070b14" stroke-width="2" visibility="hidden"/></svg>
+      <defs><linearGradient id="ix-g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c98a12" stop-opacity=".22"/><stop offset="1" stop-color="#c98a12" stop-opacity="0"/></linearGradient></defs>
+      ${ticks}${base}<path d="${area}" fill="url(#ix-g)"/><path d="${path}" fill="none" stroke="#c98a12" stroke-width="1.8" stroke-linejoin="round"/>
+      ${dates}<line id="ix-cross" y1="${pad.t}" y2="${H - pad.b}" stroke="rgba(28,27,25,.28)" visibility="hidden"/>
+      <circle id="ix-dot" r="4" fill="#c98a12" stroke="#ffffff" stroke-width="2" visibility="hidden"/></svg>
       <div id="ix-tip" class="chart-tip" hidden></div>`;
     const svg = el.querySelector("svg"), cross = el.querySelector("#ix-cross"), dot = el.querySelector("#ix-dot"), tip = el.querySelector("#ix-tip");
     const move = (ev) => {
@@ -1974,23 +2069,43 @@
   // ---- App Logic ----
   function showView(name) {
     view = name;
-    document.querySelectorAll(".nav-item").forEach(b => {
+    document.querySelectorAll(".nav-item[data-view]").forEach(b => {
       b.classList.toggle("active", b.dataset.view === name);
       if (b.dataset.view === name) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
     });
     document.querySelectorAll(".view-content").forEach(v => {
       v.classList.toggle("active", v.id === name + "-view");
     });
+    const inMore = ["radar", "launches", "budget"].includes(name);
+    $("more-btn").classList.toggle("active", inMore);
+    if (inMore) $("more-btn").setAttribute("aria-current", "page"); else $("more-btn").removeAttribute("aria-current");
+    closeMore();
+    window.scrollTo(0, 0);
+    if (name === "home") renderHome();
     if (name === "radar") renderRadar();
     if (name === "live") renderLiveTab();
     if (name === "launches") renderLaunches();
     if (name === "deals") { fillDealForm(); renderDeals(); }
   }
   
-  document.querySelector(".nav-group").addEventListener("click", (ev) => {
-    const b = ev.target.closest(".nav-item");
+  document.querySelectorAll(".nav-group").forEach((g) => g.addEventListener("click", (ev) => {
+    const b = ev.target.closest(".nav-item[data-view]");
     if (b) showView(b.dataset.view);
+  }));
+  // "Más" en la barra del celular: Radar, Nuevos e Inversor
+  function closeMore() { $("more-menu").hidden = true; $("more-btn").setAttribute("aria-expanded", "false"); }
+  $("more-btn").addEventListener("click", () => {
+    const open = $("more-menu").hidden;
+    $("more-menu").hidden = !open;
+    $("more-btn").setAttribute("aria-expanded", String(open));
+    if (open) $("more-menu").querySelector("button").focus();
   });
+  document.addEventListener("click", (ev) => {
+    if (!$("more-menu").hidden && !ev.target.closest("#more-menu, #more-btn")) closeMore();
+  });
+  // el encabezado lleva línea abajo solo cuando ya hay contenido debajo
+  const head = $("site-head");
+  addEventListener("scroll", () => head.classList.toggle("scrolled", scrollY > 4), { passive: true });
 
   let searchTimer;
   $("q").addEventListener("input", () => {
@@ -1998,10 +2113,7 @@
     searchTimer = setTimeout(() => { shown = PAGE; renderList(); }, 150);
   });
   $("sort").addEventListener("click", (ev) => {
-    const b = ev.target.closest("button"); if (!b) return;
-    sortMode = b.dataset.sort;
-    $("sort").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
-    renderList();
+    const b = ev.target.closest("button"); if (b) setSort(b.dataset.sort);
   });
 
   $("range").addEventListener("click", (ev) => {
@@ -2024,9 +2136,12 @@
 
   // Teclado: Enter abre filas y tarjetas, Esc cierra el detalle, "/" va al buscador
   document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !$("more-menu").hidden) { closeMore(); $("more-btn").focus(); return; }
     if (e.key === "Escape" && current) { e.preventDefault(); closeDetail(); return; }
     if (e.key === "/" && !e.target.closest("input, select, textarea") && !current) {
-      e.preventDefault(); showView("market"); $("q").focus(); return;
+      e.preventDefault();
+      if (view === "home") $("home-q").focus(); else { showView("market"); $("q").focus(); }
+      return;
     }
     if ((e.key === "Enter" || e.key === " ") && e.target.matches("tr[tabindex], .radar-card[tabindex]")) {
       e.preventDefault(); e.target.click();
@@ -2050,10 +2165,10 @@
       byKey = new Map(all.map((x) => [x.key, x]));
       
       $("hero-count").textContent = fmt(all.length);
-      $("hotel-name").textContent = index.hotel;
+      $("hotel-name").textContent = `Mercadillo de ${index.hotel}`;
       $("hotel-sub").textContent = index.hotel;
       document.title = `Mercado de ${index.hotel} — HabboTracker`;
-      $("market-title").textContent = `Qué conviene comprar y vender ahora en el Mercadillo de ${index.hotel}, y cuánto vale cada furni.`;
+      $("market-title").textContent = `Qué conviene comprar y vender ahora en el Mercadillo de ${index.hotel}, y cuánto vale cada uno de sus ${fmt(all.length)} furnis.`;
       
       renderStats();
       loadPrediction().then(() => { renderStats(); renderMarketIndex(); });
@@ -2071,8 +2186,9 @@
         location.href = url;
       });
 
+      renderCats();
       renderList();
-      renderNow();
+      renderHome();
       route();
 
       if (index.live) {
@@ -2095,9 +2211,10 @@
             renderNow();
             const ind = $("live-indicator");
             ind.classList.remove("offline");
-            ind.querySelector("span:last-child").textContent = "EN VIVO";
+            ind.querySelector("span:last-child").textContent = "En vivo";
             ind.hidden = false;
             if (view === "market") renderList();
+            if (view === "home") renderRails();
             if (view === "live") renderLiveTab();
             if (view === "deals") renderDeals();
             if (current) {
@@ -2126,7 +2243,7 @@
           renderNow();
           const ind = $("live-indicator");
           ind.classList.add("offline");
-          ind.querySelector("span:last-child").textContent = "SIN EN VIVO";
+          ind.querySelector("span:last-child").textContent = "Sin en vivo";
           ind.title = `Precios en vivo no disponibles: ${reason}`;
           ind.hidden = false;
           if (view === "live" && !live) {
@@ -2149,7 +2266,7 @@
     })
     .catch(err => {
         console.error("Error crítico cargando la aplicación:", err);
-        $("market-title").innerHTML = `<span style="color:var(--red)">Error al cargar datos. Reintente en unos minutos.</span>`;
+        $("market-title").innerHTML = `<span style="color:var(--red)">No se pudieron cargar los datos. Intenta de nuevo en unos minutos.</span>`;
     });
 
   // Budget logic simplified for this example
