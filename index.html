@@ -379,6 +379,8 @@
   .intra-legend i { display: inline-block; width: 12px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
   .sell-box { margin-top: 12px; background: var(--green-soft); border-color: rgba(52, 211, 153, 0.3); }
   .sell-box .label { color: var(--green); }
+  .buy-box { margin-top: 12px; background: var(--accent-soft); border-color: rgba(245, 184, 61, 0.3); }
+  .buy-box .label { color: var(--accent); }
 
   /* Pronóstico en el detalle */
   .forecast-box { margin-bottom: 20px; }
@@ -447,11 +449,17 @@
     .market-table th, .market-table td { padding: 10px 12px; }
     .col-spark, .col-hide-sm { display: none; }
     .furni-name, .furni-key { max-width: 18ch; }
+    /* En vivo: la ganancia y el porcentaje van a la derecha y tienen que verse sin desplazar la tabla */
+    #live-view .furni-name, #live-view .furni-key { max-width: 11ch; }
+    #live-view .furni-cell { gap: 8px; }
+    #live-view .market-table th, #live-view .market-table td { padding: 10px 8px; }
     .detail-panel { padding: 20px 16px calc(20px + env(safe-area-inset-bottom)); border-left: none; }
     .section-header { padding: 14px 16px; }
   }
   @media (max-width: 340px) {
     .stats-grid { grid-template-columns: 1fr; }
+    #live-view .furni-icon { display: none; }
+    #live-view .furni-name, #live-view .furni-key { max-width: 10ch; }
   }
   .skip-link { position: fixed; left: 12px; top: -60px; z-index: 1000; padding: 10px 14px; border-radius: 8px; background: var(--accent); color: var(--accent-ink); font-weight: 600; text-decoration: none; }
   .skip-link:focus { top: 12px; }
@@ -610,6 +618,7 @@
         <h1 id="live-h">En vivo</h1>
         <p>Los precios más recientes leídos del Mercadillo.</p>
       </div>
+      <div id="buy-list" class="data-section" style="margin-bottom:24px" hidden></div>
       <div id="sell-list" class="data-section" style="margin-bottom:24px" hidden></div>
       <div id="live-list" class="data-section">
         <div class="table-scroll">
@@ -753,6 +762,7 @@
         <span><i style="background:var(--surface-3);height:8px"></i>Ofertas abiertas</span>
         <span><i style="background:var(--muted);height:1px"></i>Precio justo</span>
       </div>
+      <div id="buy-signal" class="stat-card buy-box" hidden></div>
       <div id="sell-signal" class="stat-card sell-box" hidden></div>
     </div>
 
@@ -1156,7 +1166,7 @@
     bindRows($("deals"));
   }
 
-  // ---- Señal de venta y gráfica de las últimas 48 h ----
+  // ---- Señales de compra y venta y gráfica de las últimas 48 h ----
   // en_vivo.py resume cada 5 min a los más vendidos (oferta más barata y ofertas abiertas) y publica en
   // vivo.json cuántas ofertas había hace ~6 h (offers_6h). Buen momento para vender: lo que recibirías al
   // precio en vivo, ya sin comisión, está al menos 10% arriba de lo normal, y las ofertas abiertas bajaron
@@ -1166,48 +1176,71 @@
   // Lo normal es el mayor entre el precio justo (mediana de 30 días pesada por ventas) y la mediana de los
   // últimos 7 días con ventas: si el precio subió de nivel hace poco, el justo se queda atrás (Astas de Hojas:
   // justo 9 con ventas de 14 toda la semana) y avisaba de vender cuando solo estaba en su nuevo precio.
+  // Buen momento para comprar es el espejo: lo normal se toma por lo bajo, el MENOR entre el justo, la mediana de
+  // 7 días y el promedio del último día con ventas, para no comprar algo que se está desplomando (Pila de
+  // Billetes: 27, 23, 21, 22, 23, 16, 14 en sus últimos 7 días; contra la mediana de 22 parecía barata a 15).
+  // Basta con el precio: si revenderlo a lo normal, ya sin comisión, deja al menos 10% y 5 créditos sobre el
+  // precio en vivo. No se espera la tendencia de las ofertas: una oferta barata se compra en minutos.
   const SELL = { above: 0.10, drop: 0.20, hours: 6, minOffers: 5, minCredits: 5, maxAgeMin: 30, recentDays: 7 };
-  function normalPrice(s) {
-    const last = s.spark.slice(-SELL.recentDays).slice().sort((a, b) => a - b);
-    const recent = last.length ? last[Math.floor(last.length / 2)] : 0;
-    return Math.max(s.fair, recent);
+  const BUY = { gain: 0.10, minCredits: 5 };
+  const feeRate = () => Number(index.fee_pct ?? 1) / 100;
+  function normalPrice(s, pick) {
+    const last = s.spark.slice(-SELL.recentDays).sort((a, b) => a - b);
+    return last.length ? pick(s.fair, last[Math.floor(last.length / 2)]) : s.fair;
+  }
+  // precio en vivo de un furni con precio justo confiable, leído hace menos de 30 min
+  const freshLive = (s) => live && s && s.fairOk && s.price && s.liveAt && Date.now() - s.liveAt <= SELL.maxAgeMin * 60000;
+  function buySignal(s) {
+    if (!freshLive(s)) return null;
+    const ref = Math.min(normalPrice(s, Math.min), s.spark.at(-1) ?? Infinity), resale = Math.round(ref * (1 - feeRate())), gain = resale - s.price;
+    if (gain < BUY.minCredits || gain / s.price < BUY.gain) return null;
+    return { ref, resale, gain, pct: gain / s.price };
   }
   function sellSignal(s) {
-    if (!live || !live.offers_6h || !s || !s.fairOk || !s.price || !s.liveAt || s.offers == null) return null;
+    if (!freshLive(s) || !live.offers_6h || s.offers == null) return null;
     const o6 = live.offers_6h[s.key];
-    if (o6 == null || o6 < SELL.minOffers || Date.now() - s.liveAt > SELL.maxAgeMin * 60000) return null;
-    const fee = Number(index.fee_pct ?? 1) / 100;
-    const net = Math.round(s.price * (1 - fee));
-    const ref = normalPrice(s), above = net / ref - 1, drop = 1 - s.offers / o6;
+    if (o6 == null || o6 < SELL.minOffers) return null;
+    const net = Math.round(s.price * (1 - feeRate()));
+    const ref = normalPrice(s, Math.max), above = net / ref - 1, drop = 1 - s.offers / o6;
     if (above < SELL.above || net - ref < SELL.minCredits || drop < SELL.drop) return null;
     return { net, ref, above, drop, o6 };
   }
 
-  function renderSellList() {
-    const box = $("sell-list");
+  // Lista de En vivo para una señal: solo entre los más vendidos que en_vivo.py lee cada 5 min (offers_6h).
+  // cols: [encabezado, celda(s, sig), oculta en móvil]; en móvil quedan furni, precio y la píldora.
+  function renderSignalList(id, title, signal, score, empty, cols) {
+    const box = $(id);
     if (!live || !live.offers_6h) { box.hidden = true; return; }
     const tracked = Object.keys(live.offers_6h);
     const rows = tracked.map((k) => byKey.get(k)).filter(Boolean)
-      .map((s) => ({ s, sig: sellSignal(s) })).filter((x) => x.sig)
-      .sort((a, b) => b.sig.above - a.sig.above);
+      .map((s) => ({ s, sig: signal(s) })).filter((x) => x.sig)
+      .sort((a, b) => score(b.sig) - score(a.sig));
     box.hidden = false;
-    const head = `<div class="section-header"><h2>Buen momento para vender</h2><span class="note">${rows.length} de ${fmt(tracked.length)} más vendidos</span></div>`;
-    if (!rows.length) {
-      box.innerHTML = head + `<div class="empty" style="padding:28px 24px"><strong>Ninguno ahora mismo</strong>Aparecen aquí cuando lo que recibirías al precio en vivo (ya sin comisión) supera lo normal (el mayor entre el precio justo y lo que se vendió en los últimos ${SELL.recentDays} días) por ${Math.round(SELL.above * 100)}% o más y las ofertas abiertas bajaron ${Math.round(SELL.drop * 100)}% o más en ${SELL.hours} h.</div>`;
-      return;
-    }
+    const head = `<div class="section-header"><h2>${title}</h2><span class="note">${rows.length} de ${fmt(tracked.length)} más vendidos</span></div>`;
+    if (!rows.length) { box.innerHTML = head + `<div class="empty" style="padding:28px 24px"><strong>Ninguno ahora mismo</strong>${empty}</div>`; return; }
+    const hide = (c) => (c[2] ? " col-hide-sm" : "");
     box.innerHTML = head + `<div class="table-scroll"><table class="market-table"><thead><tr>
-        <th scope="col">Furni</th><th scope="col" class="r">Precio en vivo</th><th scope="col" class="r col-hide-sm">Recibes</th>
-        <th scope="col" class="r">Sobre lo normal</th><th scope="col" class="r">Ofertas (hace ${SELL.hours} h → ahora)</th></tr></thead>
+        <th scope="col">Furni</th><th scope="col" class="r">Precio</th>${cols.map((c) => `<th scope="col" class="r${hide(c)}">${c[0]}</th>`).join("")}</tr></thead>
       <tbody>${rows.slice(0, 50).map(({ s, sig }) => `<tr data-key="${s.key}" tabindex="0">
         <td><div class="furni-cell"><div class="furni-icon"><img ${iconAttrs(s)} alt=""></div>
           <div style="min-width:0"><span class="furni-name">${esc(s.name)}</span><span class="furni-key">normal ${fmt(sig.ref)}</span></div></div></td>
         <td class="r"><span class="price-val">${fmt(s.price)}</span></td>
-        <td class="r col-hide-sm"><span class="price-val" style="color:var(--muted)">${fmt(sig.net)}</span></td>
-        <td class="r"><span class="delta-pill down">${pct(sig.above)}</span></td>
-        <td class="r num">${fmt(sig.o6)} → ${fmt(s.offers)} <span style="color:var(--green)">(${pct(-sig.drop)})</span></td>
+        ${cols.map((c) => `<td class="r${hide(c)}">${c[1](s, sig)}</td>`).join("")}
       </tr>`).join("")}</tbody></table></div>`;
     bindRows(box);
+  }
+  const muted = (v) => `<span class="price-val" style="color:var(--muted)">${fmt(v)}</span>`;
+  function renderSignalLists() {
+    renderSignalList("buy-list", "Buen momento para comprar", buySignal, (g) => g.pct,
+      `Aparecen aquí cuando revenderlo a lo normal (el menor entre el precio justo, lo que se vendió en los últimos ${SELL.recentDays} días y lo de su último día con ventas), ya sin comisión, deja ${Math.round(BUY.gain * 100)}% y ${BUY.minCredits} créditos o más sobre el precio en vivo.`,
+      [["Revendes a", (s, g) => muted(g.resale), true],
+       ["Ganancia", (s, g) => `<span class="delta-pill down">+${fmt(g.gain)} (${pct(g.pct)})</span>`],
+       ["Ofertas", (s) => `<span class="num">${fmt(s.offers)}</span>`, true]]);
+    renderSignalList("sell-list", "Buen momento para vender", sellSignal, (g) => g.above,
+      `Aparecen aquí cuando lo que recibirías al precio en vivo (ya sin comisión) supera lo normal (el mayor entre el precio justo y lo que se vendió en los últimos ${SELL.recentDays} días) por ${Math.round(SELL.above * 100)}% o más y las ofertas abiertas bajaron ${Math.round(SELL.drop * 100)}% o más en ${SELL.hours} h.`,
+      [["Recibes", (s, g) => muted(g.net), true],
+       ["Sobre lo normal", (s, g) => `<span class="delta-pill down">${pct(g.above)}</span>`],
+       [`Ofertas (hace ${SELL.hours} h → ahora)`, (s, g) => `<span class="num">${fmt(g.o6)} → ${fmt(s.offers)} <span style="color:var(--green)">(${pct(-g.drop)})</span></span>`, true]]);
   }
 
   let intra = null;   // { key, data, at }: la gráfica del día del furni abierto
@@ -1241,10 +1274,15 @@
     if (priced.length < 2) { box.hidden = true; return; }
     box.hidden = false;
 
-    const sig = sellSignal(s), o6 = live && live.offers_6h ? live.offers_6h[s.key] : null;
+    const sig = sellSignal(s), buy = buySignal(s), o6 = live && live.offers_6h ? live.offers_6h[s.key] : null;
     $("intra-note").textContent = o6 != null && s.offers != null
       ? `Ofertas: ${fmt(o6)} hace ${SELL.hours} h → ${fmt(s.offers)} ahora (${pct(o6 ? s.offers / o6 - 1 : 0)})`
       : `Desde ${fmtTime(pts[0].t)}`;
+    const bb = $("buy-signal");
+    bb.hidden = !buy;
+    if (buy) bb.innerHTML = `<span class="label">Buen momento para comprar</span>
+      <span class="value up">Ganas ${fmt(buy.gain)} (${pct(buy.pct)}) revendiéndolo a ${fmt(buy.ref)}</span>
+      <span class="trend">Está a ${fmt(s.price)}. Lo normal, tomado por lo bajo, es ${fmt(buy.ref)}: si lo publicas a ese precio, te quedan ${fmt(buy.resale)} después de la comisión.</span>`;
     const sb = $("sell-signal");
     sb.hidden = !sig;
     if (sig) sb.innerHTML = `<span class="label">Buen momento para vender</span>
@@ -1314,7 +1352,7 @@
 
   // ---- Live View ----
   function renderLiveTab() {
-    renderSellList();
+    renderSignalLists();
     if (!live || !live.items) {
        $("live-rows").innerHTML = `<tr><td colspan="4" class="empty">Esperando datos en vivo…</td></tr>`;
        return;
