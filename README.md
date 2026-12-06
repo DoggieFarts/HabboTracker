@@ -8,6 +8,7 @@ Rastreador público de precios del Mercadillo de Habbo (por ejemplo `habbo.es` y
 - **Lanzamientos:** furnis nuevos de los últimos 30 días y cuánto han bajado desde su máximo.
 - **Presupuesto:** arma una lista de compras según tus créditos y en cuánto quieres revender.
 - **Gangas (en vivo):** furnis publicados muy por debajo de su precio justo que se venden lo bastante seguido para revenderlos pronto. Cada visitante ajusta sus filtros (descuento, ganancia, días para revender, ventas por día, precio máximo) y se guardan en su navegador; los valores de inicio salen de `vigia` en `avisos.json`. Los raros sin ventas en el último mes no entran: no hay un precio justo confiable con qué compararlos.
+- **Últimas 48 horas y buen momento para vender (en vivo):** en el detalle de cada uno de los 500 más vendidos, la oferta más barata y las ofertas abiertas cada 10 minutos. Marca "buen momento para vender" cuando lo que recibirías al precio en vivo (ya sin comisión) está al menos 10% y 5 créditos arriba del precio justo, y las ofertas abiertas bajaron al menos 20% contra hace 6 horas. La lista completa está en la pestaña En vivo.
 - **Radar:** furnis cuyas señales (menos ofertas, más ventas, tendencia, caídas que se corrigen) solían venir antes de una subida. Compiten tres modelos: señales lineales, XGBoost (~20 señales, incluido el precio en el otro hotel) y la mezcla de ambos. Se prueban en cada actualización contra el último año sin mirar el futuro, comprando en los 3 días *siguientes* a la señal, y solo se recomienda si el mejor le gana al mercado con claridad y además deja ganancia.
 - **Índice del mercado:** cómo se mueve el precio del furni típico contra su propio nivel de los últimos dos años, con su cambio a 7, 30 y 90 días.
 - **Pronóstico por furni:** rango probable del precio dentro de 14 días (XGBoost por cuantiles) y la probabilidad de ganar si compras al precio actual, ya con comisión. Se dibuja en la gráfica del detalle.
@@ -24,7 +25,8 @@ Rastreador público de precios del Mercadillo de Habbo (por ejemplo `habbo.es` y
 | `modelo.py` | Índice del mercado, retador XGBoost y pronóstico por cuantiles. Si `xgboost` no está instalado, el radar sigue solo con las señales lineales. |
 | `publicar.sh` | Publica los datos en la rama `datos`, que es la que muestra Pages. |
 | `avisos.json` | Configuración: hoteles, comisión del Mercadillo y dirección de los precios en vivo. |
-| `en_vivo.py` | Corre sin parar en una máquina virtual de Azure y mantiene los precios en vivo. |
+| `en_vivo.py` | Corre sin parar en una máquina virtual de Azure y mantiene los precios en vivo y la gráfica de 48 horas. |
+| `azure-cloud-init.yml` | Instala todo en una VM nueva: Python, Caddy con HTTPS y CORS, el servicio con reinicio automático y la descarga diaria de `en_vivo.py`. |
 | `.github/workflows/recolectar.yml` | Corre el recolector a las 7 a. m. y 7 p. m. (hora del centro de México). |
 | `.github/workflows/historial-completo.yml` | Carga inicial del historial, a mano y una sola vez. |
 
@@ -44,10 +46,15 @@ La página siempre sigue visible con la última versión publicada mientras una 
 Una máquina virtual de Azure (hoy una **Standard B2ats v2**) corre una instancia de `en_vivo.py` por hotel todo el tiempo:
 
 - Toma la lista de furnis de `indice.json` en la página publicada del hotel correspondiente.
+- Pide hasta 25 furnis de piso y 25 de pared por consulta, lo máximo que acepta Habbo (si algún día rechaza el lote, vuelve sola a 20). `recolector.py` hace lo mismo.
 - Refresca los 500 más vendidos lo más rápido que Habbo permite y rota el resto del mercado. Empieza con una consulta cada 3 s y acelera sola mientras Habbo no se queje (hasta `PAUSA_MIN`, 1 s por defecto); si Habbo responde 429, frena y no vuelve a ese ritmo durante una hora.
 - Escribe `vivo.json` cada 10 segundos, que Caddy entrega por HTTPS con certificado automático. Si `HOTEL` está definido en `/etc/mercadillo.env`, el archivo se llama `vivo-<hotel>.json`; el nombre tiene que coincidir con `en_vivo_url` en `avisos.json`.
 
+- Cada 10 minutos resume a los 500 más vendidos (oferta más barata del intervalo y ofertas abiertas al cierre) y escribe las últimas 48 horas de cada uno en `intradia/<room|wall>/<clase>.json`, junto a `vivo.json`. En `vivo.json` agrega `offers_6h` (ofertas abiertas de hace ~6 h, para la señal de venta) e `intradia` (la carpeta). Al reiniciar, rehace las 48 horas con las lecturas guardadas. Caddy tiene que servir también `intradia/`; si no, la página simplemente no muestra la gráfica.
+
 La página lo consulta cada 15 segundos (solo con la pestaña visible; si el archivo no cambió, el navegador no lo vuelve a descargar) cuando `en_vivo_url` está en `avisos.json`. Si la máquina no responde, la página sigue con los datos publicados por GitHub.
+
+Para una VM nueva, pega `azure-cloud-init.yml` en "Datos personalizados" al crearla (abre los puertos 80 y 443 y revisa el nombre DNS que trae el Caddyfile).
 
 La máquina baja la versión más reciente de `en_vivo.py` desde el repo cada día a las 10:00 UTC, así que para actualizarla basta con cambiar el archivo en GitHub.
 

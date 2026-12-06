@@ -1,0 +1,112 @@
+#cloud-config
+# Deja lista una VM nueva de Azure (Ubuntu 24.04) para los precios en vivo.
+# Pégalo en "Datos personalizados" (Avanzado) al crear la VM. Antes de crearla:
+#   * Abre los puertos 80 y 443 en el grupo de seguridad de red (Caddy saca el certificado HTTPS solo).
+#   * Ponle a la IP pública una etiqueta DNS y escribe ese nombre abajo, en el Caddyfile.
+#   * Si el nombre cambia, actualiza en_vivo_url en avisos.json.
+# Qué instala: Python, Caddy (HTTPS y CORS para habbomarket.live), el servicio mercadillo (en_vivo.py,
+# reinicio automático) y la descarga diaria de en_vivo.py desde GitHub a las 10:00 UTC.
+
+package_update: true
+packages:
+  - python3
+  - caddy
+  - curl
+
+users:
+  - default
+  - name: mercadillo
+    system: true
+    shell: /usr/sbin/nologin
+
+write_files:
+  - path: /etc/mercadillo.env
+    content: |
+      SITE_URL=https://habbomarket.live
+      # HOTEL=habbo.es   (si lo pones, el archivo se llama vivo-habbo.es.json: cambia en_vivo_url)
+
+  - path: /etc/systemd/system/mercadillo.service
+    content: |
+      [Unit]
+      Description=Mercadillo en vivo (en_vivo.py)
+      Wants=network-online.target
+      After=network-online.target
+
+      [Service]
+      User=mercadillo
+      EnvironmentFile=/etc/mercadillo.env
+      ExecStart=/usr/bin/python3 -u /opt/mercadillo/en_vivo.py
+      Restart=always
+      RestartSec=10
+      # crea /var/lib/mercadillo; 0755 para que Caddy pueda leer vivo.json e intradia/
+      StateDirectory=mercadillo
+      StateDirectoryMode=0755
+
+      [Install]
+      WantedBy=multi-user.target
+
+  - path: /usr/local/bin/mercadillo-actualizar
+    permissions: "0755"
+    content: |
+      #!/bin/sh
+      # Baja en_vivo.py del repo; si cambió y compila, lo instala y reinicia el servicio.
+      set -eu
+      url=https://raw.githubusercontent.com/DoggieFarts/HabboTracker/main/en_vivo.py
+      tmp=$(mktemp --suffix=.py)
+      trap 'rm -f "$tmp"' EXIT
+      curl -fsSL --retry 3 "$url" -o "$tmp"
+      python3 -m py_compile "$tmp"
+      mkdir -p /opt/mercadillo
+      if ! cmp -s "$tmp" /opt/mercadillo/en_vivo.py; then
+        install -m 0644 "$tmp" /opt/mercadillo/en_vivo.py
+        systemctl restart mercadillo || true
+        echo "en_vivo.py actualizado"
+      fi
+
+  - path: /etc/systemd/system/mercadillo-actualizar.service
+    content: |
+      [Unit]
+      Description=Baja la versión más reciente de en_vivo.py
+
+      [Service]
+      Type=oneshot
+      ExecStart=/usr/local/bin/mercadillo-actualizar
+
+  - path: /etc/systemd/system/mercadillo-actualizar.timer
+    content: |
+      [Unit]
+      Description=Actualiza en_vivo.py cada día a las 10:00 UTC
+
+      [Timer]
+      OnCalendar=*-*-* 10:00:00 UTC
+      Persistent=true
+
+      [Install]
+      WantedBy=timers.target
+
+  - path: /etc/caddy/Caddyfile
+    content: |
+      # Cambia el nombre si la etiqueta DNS de la IP pública es otra.
+      habbotracker-doggiefarts.mexicocentral.cloudapp.azure.com {
+        encode zstd gzip
+        header {
+          Access-Control-Allow-Origin "https://habbomarket.live"
+          Vary Origin
+          Cache-Control "no-cache"
+        }
+        # solo vivo*.json y la gráfica del día; las lecturas guardadas (historial/) no se publican
+        @publico path /vivo.json /vivo-*.json /intradia/* /intradia-*/*
+        handle @publico {
+          root * /var/lib/mercadillo
+          file_server
+        }
+        handle {
+          respond 404
+        }
+      }
+
+runcmd:
+  - systemctl daemon-reload
+  - /usr/local/bin/mercadillo-actualizar
+  - systemctl enable --now mercadillo.service mercadillo-actualizar.timer
+  - systemctl restart caddy

@@ -44,7 +44,8 @@ HOTELS = {
 }
 KINDS = {"piso": "room", "pared": "wall", "room": "room", "wall": "wall"}
 TZ = ZoneInfo("America/Mexico_City")
-BATCH_SIZE = 20
+PER_KIND = 25                # Habbo acepta hasta 25 de piso y 25 de pared por consulta
+BATCH_FALLBACK = 20          # si Habbo rechaza el lote (400), se vuelve a 20 en total, como antes
 PAUSE = 1.0                  # segundos entre peticiones, para no saturar la API
 SCAN_DAYS = 7                # el catálogo completo se revisa en esta cantidad de días
 CATALOG_MAX_AGE_DAYS = 1     # a diario, para detectar lanzamientos pronto
@@ -134,6 +135,19 @@ def retry_after(e: urllib.error.HTTPError) -> int | None:
         return max(1, min(600, int(value)))
     except (TypeError, ValueError):
         return None
+
+
+def take_batch(keys: list[str], start: int, max_total: int) -> list[str]:
+    """Toma claves en orden desde start: hasta PER_KIND de cada tipo y max_total en total."""
+    count = {"room": 0, "wall": 0}
+    end = start
+    while end < len(keys) and end - start < max_total:
+        kind = keys[end].split(":", 1)[0]
+        if count.get(kind, 0) >= PER_KIND:
+            break
+        count[kind] = count.get(kind, 0) + 1
+        end += 1
+    return keys[start:end]
 
 
 def file_name(classname: str) -> str:
@@ -379,7 +393,7 @@ def run(site: Path, hotel: str, full_scan: bool, config: dict, hotels: list[str]
     last_note = started
     print(f"Consultando {len(queue):,} furnis ({len(priority):,} activos por actualizar, "
           f"{len(fresh_today):,} actualizados hace menos de {FRESH_HOURS} h, {len(queue) - len(priority):,} nuevos del catálogo, "
-          f"{len(targets)} con aviso). Tiempo estimado: {math.ceil(len(queue) / BATCH_SIZE * (float(state.get('pause', PAUSE)) + 0.6) / 60)} min"
+          f"{len(targets)} con aviso). Tiempo estimado: {math.ceil(len(queue) / PER_KIND * (float(state.get('pause', PAUSE)) + 0.6) / 60)} min"
           f" (máximo {TIME_BUDGET_MIN} por corrida).")
 
     base = HOTELS[hotel]
@@ -428,7 +442,8 @@ def run(site: Path, hotel: str, full_scan: bool, config: dict, hotels: list[str]
                         "last_run": datetime.now(timezone.utc).isoformat(timespec="seconds")})
         save_json(site / "estado.json", st_copy)
 
-    for start in range(0, len(queue), BATCH_SIZE):
+    max_total, start = 2 * PER_KIND, 0
+    while start < len(queue):
         if time.monotonic() - started > TIME_BUDGET_MIN * 60:
             print(f"Se alcanzó el límite de {TIME_BUDGET_MIN:g} min; se guarda lo avanzado y la próxima corrida sigue.")
             stopped = True
@@ -437,11 +452,11 @@ def run(site: Path, hotel: str, full_scan: bool, config: dict, hotels: list[str]
             last_note = time.monotonic()
             print(f"  sigo trabajando: {done:,} de {len(queue):,} ({(last_note - started) / 60:.0f} min, "
                   f"pausa {pause:.1f} s)")
-        chunk = queue[start:start + BATCH_SIZE]
+        chunk = take_batch(queue, start, max_total)
         t0 = time.monotonic()
         payload = {"roomItems": [{"item": k[5:]} for k in chunk if k.startswith("room:")],
                    "wallItems": [{"item": k[5:]} for k in chunk if k.startswith("wall:")]}
-        result = None
+        result, smaller = None, False
         for attempt in range(MAX_RETRIES):
             try:
                 result = request(f"{base}/api/public/marketplace/stats/batch", payload)
@@ -450,6 +465,10 @@ def run(site: Path, hotel: str, full_scan: bool, config: dict, hotels: list[str]
                 if e.code == 403 and done == 0:
                     print(f"{hotel} respondió 403: su protección contra bots está bloqueando a GitHub.")
                     return 1
+                if e.code == 400 and max_total > BATCH_FALLBACK:
+                    max_total, smaller = BATCH_FALLBACK, True
+                    print(f"{hotel} rechazó un lote de {len(chunk)} (400); vuelvo a lotes de {BATCH_FALLBACK}.")
+                    break
                 if e.code in (429, 500, 502, 503, 504) and attempt < MAX_RETRIES - 1:
                     wait = retry_after(e) or min(300, 30 * 2 ** attempt)
                     if e.code == 429:
@@ -470,6 +489,8 @@ def run(site: Path, hotel: str, full_scan: bool, config: dict, hotels: list[str]
                     continue
                 print(f"Fallo de conexión ({e}); se guarda lo avanzado y la próxima corrida sigue.")
             break
+        if smaller:
+            continue  # el mismo tramo otra vez, en un lote más chico
         if result is None:
             stopped = True
             break
@@ -507,7 +528,8 @@ def run(site: Path, hotel: str, full_scan: bool, config: dict, hotels: list[str]
         calm += 1
         if calm >= 60 and pause > PAUSE:  # un buen rato sin quejas: se acelera un poco
             pause, calm = max(PAUSE, pause * 0.85), 0
-        if start + BATCH_SIZE < len(queue):
+        start += len(chunk)
+        if start < len(queue):
             time.sleep(pause)
         if done // 1000 > (done - len(chunk)) // 1000:
             mins = (time.monotonic() - started) / 60
