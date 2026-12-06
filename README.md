@@ -41,11 +41,11 @@ La página siempre sigue visible con la última versión publicada mientras una 
 
 ## Precios en vivo
 
-Una máquina virtual B1s de Azure (incluida en Azure for Students) puede correr una instancia de `en_vivo.py` por hotel todo el tiempo:
+Una máquina virtual de Azure (hoy una **Standard B2ats v2**) corre una instancia de `en_vivo.py` por hotel todo el tiempo:
 
 - Toma la lista de furnis de `indice.json` en la página publicada del hotel correspondiente.
 - Refresca los 500 más vendidos lo más rápido que Habbo permite y rota el resto del mercado. Empieza con una consulta cada 3 s y acelera sola mientras Habbo no se queje (hasta `PAUSA_MIN`, 1 s por defecto); si Habbo responde 429, frena y no vuelve a ese ritmo durante una hora.
-- Escribe `vivo-<hotel>.json` cada 10 segundos, que Caddy entrega por HTTPS con certificado automático.
+- Escribe `vivo.json` cada 10 segundos, que Caddy entrega por HTTPS con certificado automático. Si `HOTEL` está definido en `/etc/mercadillo.env`, el archivo se llama `vivo-<hotel>.json`; el nombre tiene que coincidir con `en_vivo_url` en `avisos.json`.
 
 La página lo consulta cada 15 segundos (solo con la pestaña visible; si el archivo no cambió, el navegador no lo vuelve a descargar) cuando `en_vivo_url` está en `avisos.json`. Si la máquina no responde, la página sigue con los datos publicados por GitHub.
 
@@ -53,4 +53,4 @@ La máquina baja la versión más reciente de `en_vivo.py` desde el repo cada d�
 
 ## Lecturas guardadas (para el modelo del mismo día)
 
-`en_vivo.py` guarda cada lectura (hora, furni, oferta más barata, ofertas abiertas) en `/var/lib/mercadillo/historial[-hotel]/AAAA-MM-DD.csv.gz`, unos pocos MB por día, y borra lo que tenga más de `GUARDAR_DIAS` (120 por defecto). Con 4 a 8 semanas de lecturas se podrá entrenar y probar un modelo de reventa el mismo día; antes de eso no hay datos para hacerlo bien.
+`en_vivo.py` guarda cada lectura (hora, furni, oferta más barata, ofertas abiertas) en `/var/lib/mercadillo/historial[-hotel]/AAAA-MM-DD.csv.gz`: de ~4 MB por día (una consulta cada 5 s) a ~21 MB por día (una por segundo), y borra lo que tenga más de `GUARDAR_DIAS` (120 por defecto). Con 4 a 8 semanas de lecturas se podrá entrenar y probar un modelo de reventa el mismo día; antes de eso no hay datos para hacerlo bien.

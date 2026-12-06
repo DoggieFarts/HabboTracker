@@ -8,7 +8,7 @@ Mercadillo lo más frescos que Habbo permite.
     en cuanto pide ir más despacio (error 429), sin volver a bajar de ese ritmo durante una hora.
   * Cada 10 segundos escribe vivo.json, que un servidor web (Caddy) entrega por HTTPS.
   * Guarda cada lectura en disco (un archivo .csv.gz por día) para entrenar más adelante un modelo de
-    reventa el mismo día. Ocupa unos pocos MB por día; borra los archivos más viejos que GUARDAR_DIAS.
+    reventa el mismo día. Ocupa de ~4 a ~21 MB por día según el ritmo; borra los archivos más viejos que GUARDAR_DIAS.
 
 
 Solo usa la biblioteca estándar de Python. La configuración viene de /etc/mercadillo.env:
@@ -24,6 +24,7 @@ Solo usa la biblioteca estándar de Python. La configuración viene de /etc/merc
 from __future__ import annotations
 
 import gzip
+import http.client
 import json
 import os
 import signal
@@ -126,7 +127,8 @@ class Live:
     def load_index(self) -> None:
         try:
             index = http_json(f"{SITE_URL}/indice.json?t={int(time.time())}", timeout=60)
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as e:
+        # OSError y HTTPException: cortes de conexión a media respuesta, que urllib no envuelve en URLError
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, OSError, http.client.HTTPException) as e:
             log(f"No se pudo leer la lista de furnis ({e}); sigo con la anterior.")
             self.index_at = time.time() - INDEX_EVERY + 300  # reintentar en 5 minutos
             return
@@ -175,7 +177,7 @@ class Live:
                 log(f"Habbo respondió {e.code}; espero 60 s.")
                 self.sleep(60)
             return
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as e:
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, OSError, http.client.HTTPException) as e:
             log(f"Sin respuesta de Habbo ({type(e).__name__}); espero 30 s.")
             self.sleep(30)
             return
@@ -229,11 +231,14 @@ class Live:
         body = {"updated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "t": now,
                 "hotel": self.hotel, "pause": round(self.pause, 1), "top": len(self.top), "top_cycle_s": self.top_cycle,
                 "items": fresh}
-        OUT.parent.mkdir(parents=True, exist_ok=True)
-        tmp = OUT.with_suffix(".tmp")
-        tmp.write_text(json.dumps(body, separators=(",", ":")), encoding="utf-8")
-        tmp.replace(OUT)  # reemplazo atómico: nunca se sirve un archivo a medias
         self.written_at = time.time()
+        try:
+            OUT.parent.mkdir(parents=True, exist_ok=True)
+            tmp = OUT.with_suffix(".tmp")
+            tmp.write_text(json.dumps(body, separators=(",", ":")), encoding="utf-8")
+            tmp.replace(OUT)  # reemplazo atómico: nunca se sirve un archivo a medias
+        except OSError as e:  # disco lleno o sin permisos: avisar y seguir, en vez de detener todo
+            log(f"No se pudo escribir {OUT} ({e}).")
 
     def sleep(self, seconds: float) -> None:
         end = time.time() + seconds
@@ -247,19 +252,24 @@ class Live:
         log(f"Iniciando con la página {SITE_URL}. Lecturas en {HIST_DIR}.")
         last_report = time.time()
         while running:
-            if time.time() - self.index_at > INDEX_EVERY:
-                self.load_index()
-            if not (self.top or self.rest):
-                self.sleep(60)
-                continue
             started = time.time()
-            self.query(self.next_batch())
-            if time.time() - self.written_at > WRITE_EVERY:
-                self.write()
-            if time.time() - last_report > 600:
-                last_report = time.time()
-                log(f"En vivo: {len(self.prices):,} precios frescos, pausa {self.pause:.1f} s, "
-                    f"vuelta de los más vendidos: {self.top_cycle or '?'} s, avisos de Habbo: {self.limited}.")
+            try:
+                if time.time() - self.index_at > INDEX_EVERY:
+                    self.load_index()
+                if not (self.top or self.rest):
+                    self.sleep(60)
+                    continue
+                self.query(self.next_batch())
+                if time.time() - self.written_at > WRITE_EVERY:
+                    self.write()
+                if time.time() - last_report > 600:
+                    last_report = time.time()
+                    log(f"En vivo: {len(self.prices):,} precios frescos, pausa {self.pause:.1f} s, "
+                        f"vuelta de los más vendidos: {self.top_cycle or '?'} s, avisos de Habbo: {self.limited}.")
+            except Exception as e:  # cualquier error inesperado: se registra y se sigue, nunca se detiene
+                log(f"Error inesperado ({type(e).__name__}: {e}); sigo en 30 s.")
+                self.sleep(30)
+                continue
             self.sleep(max(0.0, self.pause - (time.time() - started)))
         self.write()
         log("Detenido.")
