@@ -21,7 +21,7 @@
     --border-strong: #2c3a52;
     --text: #e8ecf3;
     --muted: #94a3b8;          /* 6.8:1 sobre --surface */
-    --faint: #64748b;
+    --faint: #7a879c;          /* 5.1:1 sobre --surface (antes #64748b, 3.9:1: no pasaba AA) */
     --accent: #f5b83d;         /* oro de los créditos de Habbo */
     --accent-strong: #ffc857;
     --accent-ink: #1a1203;     /* texto sobre el oro */
@@ -122,6 +122,7 @@
 
   /* ---------- Área principal ---------- */
   .main-content { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .main-content:focus { outline: none; }   /* destino del salto, no un control */
   .top-bar {
     position: sticky; top: 0; z-index: var(--z-sticky);
     height: var(--topbar-height);
@@ -435,7 +436,7 @@
     .logo, .sidebar-footer { display: none; }
     .nav-group { flex-direction: row; width: 100%; justify-content: space-around; }
     .nav-item { flex-direction: column; gap: 2px; padding: 6px 4px; min-height: 52px; font-size: 11px; width: auto; flex: 1; }
-    .nav-item span { display: block; }
+    .nav-item span { display: block; white-space: nowrap; }
     .top-bar { padding: 0 16px; }
     .top-actions #meta, .search-wrapper kbd { display: none; }
     .content-scroll { padding: 20px 16px; }
@@ -452,12 +453,15 @@
   @media (max-width: 340px) {
     .stats-grid { grid-template-columns: 1fr; }
   }
+  .skip-link { position: fixed; left: 12px; top: -60px; z-index: 1000; padding: 10px 14px; border-radius: 8px; background: var(--accent); color: var(--accent-ink); font-weight: 600; text-decoration: none; }
+  .skip-link:focus { top: 12px; }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
   }
 </style>
 </head>
 <body>
+<a class="skip-link" id="skip" href="#contenido">Saltar al contenido</a>
 
 <div id="dashboard-root">
 <aside class="sidebar" aria-label="Navegación">
@@ -500,7 +504,7 @@
   </div>
 </aside>
 
-<main class="main-content">
+<main class="main-content" id="contenido" tabindex="-1">
   <header class="top-bar">
     <div class="search-wrapper" role="search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
@@ -1216,7 +1220,7 @@
       .then((data) => { if (current === s && intra && intra.key === s.key) { intra.data = data || intra.data; drawIntraday(); } });
   }
 
-  const fmtTime = (t) => new Date(t).toLocaleString("es-MX", { weekday: "short", hour: "2-digit", minute: "2-digit" });
+  const fmtTime = (t) => new Date(t).toLocaleString("es-MX", { weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
   function drawIntraday() {
     const box = $("intra-box"), el = $("intra-chart"), s = current;
     const d = s && intra && intra.key === s.key && intra.data;
@@ -1266,8 +1270,9 @@
     const fairLine = fair && fair >= lo && fair <= hi
       ? `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y(fair)}" y2="${y(fair)}" stroke="#94a3b8" stroke-dasharray="3 4" opacity=".7"/>
          <text x="${W - pad.r}" y="${y(fair) - 4}" text-anchor="end" ${mono}>justo</text>` : "";
-    const times = [t0, t0 + tspan / 2, t1].map((t, k) =>
-      `<text x="${x(t)}" y="${H - 5}" text-anchor="${["start", "middle", "end"][k]}" ${mono}>${k === 2 && pts.at(-1).now ? "ahora" : fmtTime(t)}</text>`).join("");
+    const marks = W < 480 ? [[t0, "start"], [t1, "end"]] : [[t0, "start"], [t0 + tspan / 2, "middle"], [t1, "end"]];
+    const times = marks.map(([t, anchor]) =>
+      `<text x="${x(t)}" y="${H - 5}" text-anchor="${anchor}" ${mono}>${t === t1 && pts.at(-1).now ? "ahora" : fmtTime(t)}</text>`).join("");
     const last = pts.at(-1);
     const nowDot = last.now && last.p != null ? `<circle cx="${x(last.t)}" cy="${y(last.p)}" r="3.5" fill="#f5b83d"/>` : "";
     el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Oferta más barata y ofertas abiertas cada 5 minutos en las últimas 48 horas">
@@ -1285,7 +1290,7 @@
       cross.setAttribute("x1", x(q.t)); cross.setAttribute("x2", x(q.t)); cross.setAttribute("visibility", "visible");
       if (q.p != null) { dot.setAttribute("cx", x(q.t)); dot.setAttribute("cy", y(q.p)); dot.setAttribute("visibility", "visible"); }
       else dot.setAttribute("visibility", "hidden");
-      const when = q.now ? "Ahora (en vivo)" : `${fmtTime(q.t)} – ${new Date(q.t + d.step * 1000).toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" })}`;
+      const when = q.now ? "Ahora (en vivo)" : `${fmtTime(q.t)} – ${new Date(q.t + d.step * 1000).toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit", hourCycle: "h23" })}`;
       tip.innerHTML = `<b>${when}</b><br>${q.p != null ? `Más barata <span class="num">${fmt(q.p)}</span>` : "Sin lectura"}` +
         (q.o != null ? `<br><span style="color:var(--muted)">${fmt(q.o)} ofertas abiertas</span>` : "");
       tip.hidden = false;
@@ -1484,7 +1489,7 @@
     for (let k = 0; k <= ticks; k++) {
       const v = t0 + (span * k) / ticks, x = margin.left + (chartW * k) / ticks;
       const label = dated
-        ? new Date(v).toLocaleDateString("es-MX", span > 200 * DAY ? { month: "short", year: "2-digit", timeZone: "UTC" } : { day: "numeric", month: "short", timeZone: "UTC" })
+        ? new Date(v).toLocaleDateString("es-MX", span > 200 * DAY ? { month: "short", year: "numeric", timeZone: "UTC" } : { day: "numeric", month: "short", timeZone: "UTC" })
         : (k === ticks ? "hoy" : "");
       ctx.textAlign = k === 0 ? "left" : k === ticks ? "right" : "center";   // que la primera y la última no se corten
       if (label !== prevLabel) ctx.fillText(label, x, h - 14);
@@ -1750,7 +1755,7 @@
        <text x="${pad.l - 6}" y="${y(val) + 3}" text-anchor="end" fill="#94a3b8" font-size="10" font-family="Fira Code, monospace">${Math.round(val)}</text>`).join("");
     const dates = [0, Math.floor((n - 1) / 2), n - 1].map((i, k) =>
       `<text x="${x(i)}" y="${H - 4}" text-anchor="${["start", "middle", "end"][k]}" fill="#94a3b8" font-size="10" font-family="Fira Code, monospace">${
-        new Date(t0 + i * DAY).toLocaleDateString("es-MX", { month: "short", year: "2-digit", timeZone: "UTC" })}</text>`).join("");
+        new Date(t0 + i * DAY).toLocaleDateString("es-MX", { month: "short", year: "numeric", timeZone: "UTC" })}</text>`).join("");
     const base = 100 >= lo && 100 <= hi ? `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y(100)}" y2="${y(100)}" stroke="#94a3b8" stroke-dasharray="3 4" opacity=".6"/>` : "";
     el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Índice del mercado: ${pct1(m.change90)} en 90 días">
       <defs><linearGradient id="ix-g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f5b83d" stop-opacity=".22"/><stop offset="1" stop-color="#f5b83d" stop-opacity="0"/></linearGradient></defs>
@@ -1868,6 +1873,8 @@
     else location.hash = "dashboard-root";
   }
   $("back").addEventListener("click", closeDetail);
+  // sin tocar la dirección: el # de la página se usa para abrir furnis
+  $("skip").addEventListener("click", (e) => { e.preventDefault(); $("contenido").focus(); });
   $("overlay").addEventListener("click", (e) => { if (e.target === $("overlay")) closeDetail(); });
 
   // Teclado: Enter abre filas y tarjetas, Esc cierra el detalle, "/" va al buscador
