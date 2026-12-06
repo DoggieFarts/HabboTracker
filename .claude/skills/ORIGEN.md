@@ -7,6 +7,13 @@
 - Licencia: GPL-3.0, en `.claude/skills/LICENSE-context-engineering-kit`.
 - Uso: `/reflect` en una sesión nueva de Claude Code abierta en este repo (las skills se leen al arrancar).
 
+## frontend-ui-engineering
+
+- Archivos: `.claude/skills/frontend-ui-engineering/SKILL.md` y `references/shared/accessibility-checklist.md`, copiados sin cambios.
+- Fuente: [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills), carpeta `skills/frontend-ui-engineering`, rama principal al 6 de diciembre de 2026.
+- Licencia: MIT, en `.claude/skills/LICENSE-agent-skills`.
+- Uso: `/frontend-ui-engineering` al mejorar la página (accesibilidad, responsive, estados vacíos y de error, sin "estética de IA").
+
 ## ponytail
 
 No vive en el repo: es un plugin. En claude.ai/customize/plugins agrega el marketplace `DietrichGebert/ponytail` y activa el plugin **ponytail**; en Claude Code de tu PC: `/plugin marketplace add DietrichGebert/ponytail` y `/plugin install ponytail@ponytail`.
