@@ -552,7 +552,7 @@
       </div>
       <div class="feature" aria-live="polite">
         <div class="feature-col"><h3><span class="badge-tag t-gold" style="position:static">Para comprar</span>abajo de lo normal, para revender</h3><div id="now-buy" class="feature-col"></div></div>
-        <div class="feature-col"><h3><span class="badge-tag t-green" style="position:static">Para vender</span>arriba de lo normal y con pocas ofertas</h3><div id="now-sell" class="feature-col"></div></div>
+        <div class="feature-col"><h3><span class="badge-tag t-green" style="position:static">Para vender</span>arriba de lo normal y con pocas ofertas, o recién salidos de la tienda que probablemente bajen</h3><div id="now-sell" class="feature-col"></div></div>
       </div>
     </section>
 
@@ -1006,7 +1006,7 @@
   // La Esquina Anna Verde (a 3 créditos) llegó a mostrar un justo de 780 por una sola venta vieja.
   function fairIssue(s) {
     if (s.fair == null) return null;
-    if (s.exit) return `Es el precio de cuando estaba en la tienda: salió ${exitWhen(s.exit)} y ya no aplica.`;
+    if (s.exit) return `Es el precio de cuando estaba en la tienda: ${s.exit.byPrice ? "parece que salió" : "salió"} ${exitWhen(s.exit)} y ya no aplica.`;
     if (s.mq) return "Las ofertas de la última semana estuvieron muy abajo de este precio: las ventas caras parecen casos raros, no el precio normal.";
     if (s.mw) return "Sin ventas en 30 días: es la mediana del último año.";
     const days = (s.spark || []).length;
@@ -1306,7 +1306,12 @@
   // Billetes: 27, 23, 21, 22, 23, 16, 14 en sus últimos 7 días; contra la mediana de 22 parecía barata a 15).
   // Basta con el precio: si revenderlo a lo normal, ya sin comisión, deja al menos 10% y 5 créditos sobre el
   // precio en vivo. No se espera la tendencia de las ofertas: una oferta barata se compra en minutos.
-  const SELL = { above: 0.10, drop: 0.20, hours: 6, minOffers: 5, minCredits: 5, maxAgeMin: 30, recentDays: 7 };
+  // Respaldo (support): la oferta más barata en vivo puede ser la única que quedó después de que compraron las
+  // baratas (Purpurina Estrella: normal 3, quedó una a 99 y decía "recibirías 98"). Solo cuenta si en el último
+  // mes hubo un día cuyo promedio de venta llegó al menos al 70% del precio en vivo: alguien sí paga cerca de eso.
+  // Recién salidos de la tienda (exitMaxUp): entran si su pronóstico a 7 días dice "probable que baje" (menos de
+  // 40% de seguir en el precio en vivo), con los mismos mínimos de 10% y 5 créditos contra lo más probable.
+  const SELL = { above: 0.10, drop: 0.20, hours: 6, minOffers: 5, minCredits: 5, maxAgeMin: 30, recentDays: 7, support: 0.7, exitMaxUp: 0.4 };
   const BUY = { gain: 0.10, minCredits: 5 };
   const feeRate = () => Number(index.fee_pct ?? 1) / 100;
   function normalPrice(s, pick) {
@@ -1321,20 +1326,34 @@
     if (gain < BUY.minCredits || gain / s.price < BUY.gain) return null;
     return { ref, resale, gain, pct: gain / s.price };
   }
-  function sellSignal(s) {
+  function sellSignal(s) { return exitSellSignal(s) || normalSellSignal(s); }
+  function normalSellSignal(s) {
     if (!freshLive(s) || !live.offers_6h || s.offers == null) return null;
     const o6 = live.offers_6h[s.key];
     if (o6 == null || o6 < SELL.minOffers) return null;
     const net = Math.round(s.price * (1 - feeRate()));
     const ref = normalPrice(s, Math.max), above = net / ref - 1, drop = 1 - s.offers / o6;
     if (above < SELL.above || net - ref < SELL.minCredits || drop < SELL.drop) return null;
+    if (Math.max(0, ...s.spark) < SELL.support * s.price) return null;   // nadie ha pagado cerca de eso
     return { net, ref, above, drop, o6 };
+  }
+  // Recién salido de la tienda: "lo normal" de antes ya no aplica; la referencia es lo más probable en 7 días.
+  function exitSellSignal(s) {
+    if (!s || !s.exit || !exits || !live || !s.price || !s.liveAt || Date.now() - s.liveAt > SELL.maxAgeMin * 60000) return null;
+    const o = exitOutlook(s.exit, s.price, 7);
+    if (!o || o.up == null || o.up >= SELL.exitMaxUp) return null;
+    const net = Math.round(s.price * (1 - feeRate())), ref = o.mid;
+    if (net - ref < SELL.minCredits || net / ref - 1 < SELL.above) return null;
+    const o6 = live.offers_6h ? live.offers_6h[s.key] : null;
+    return { exit: true, net, ref, above: net / ref - 1, up: o.up, o6, drop: o6 && s.offers != null ? 1 - s.offers / o6 : null };
   }
 
   // Furnis con la señal, solo entre los más vendidos que en_vivo.py lee cada 5 min (offers_6h), mejor primero.
   function signalRows(signal, score) {
     const tracked = Object.keys(live.offers_6h);
-    return { tracked, rows: tracked.map((k) => byKey.get(k)).filter(Boolean)
+    const keys = new Set(tracked);
+    all.forEach((s) => { if (s.exit) keys.add(s.key); });
+    return { tracked, rows: [...keys].map((k) => byKey.get(k)).filter(Boolean)
       .map((s) => ({ s, sig: signal(s) })).filter((x) => x.sig)
       .sort((a, b) => score(b.sig) - score(a.sig)) };
   }
@@ -1345,14 +1364,14 @@
     if (!live || !live.offers_6h) { box.hidden = true; return; }
     const { tracked, rows } = signalRows(signal, score);
     box.hidden = false;
-    const head = `<div class="section-header"><h2>${title}</h2><span class="note">${rows.length} de ${fmt(tracked.length)} más vendidos</span></div>`;
+    const head = `<div class="section-header"><h2>${title}</h2><span class="note">${rows.length} entre los ${fmt(tracked.length)} más vendidos${signal === sellSignal ? " y los recién salidos de la tienda" : ""}</span></div>`;
     if (!rows.length) { box.innerHTML = head + `<div class="empty" style="padding:28px 24px"><strong>Ninguno ahora mismo</strong>${empty}</div>`; return; }
     const hide = (c) => (c[2] ? " col-hide-sm" : "");
     box.innerHTML = head + `<div class="table-scroll"><table class="market-table"><thead><tr>
         <th scope="col">Furni</th><th scope="col" class="r">Precio</th>${cols.map((c) => `<th scope="col" class="r${hide(c)}">${c[0]}</th>`).join("")}</tr></thead>
       <tbody>${rows.slice(0, 50).map(({ s, sig }) => `<tr data-key="${s.key}" tabindex="0">
         <td><div class="furni-cell"><div class="furni-icon"><img ${iconAttrs(s)} alt=""></div>
-          <div style="min-width:0"><span class="furni-name">${esc(s.name)}</span><span class="furni-key">normal ${fmt(sig.ref)}</span></div></div></td>
+          <div style="min-width:0"><span class="furni-name">${esc(s.name)}</span><span class="furni-key">${sig.exit ? `salió de la tienda · en 7 días ~${fmt(sig.ref)}` : `normal ${fmt(sig.ref)}`}</span></div></div></td>
         <td class="r"><span class="price-val">${fmt(s.price)}</span></td>
         ${cols.map((c) => `<td class="r${hide(c)}">${c[1](s, sig)}</td>`).join("")}
       </tr>`).join("")}</tbody></table></div>`;
@@ -1424,7 +1443,9 @@
         <span style="min-width:0"><span class="big-name">${esc(s.name)}</span>
           <span class="why">${kind === "buy"
             ? `Lo normal es <b>${fmt(g.ref)}</b>. Si lo revendes ahí ganas <b>${fmt(g.gain)}</b> (${pct(g.pct)}), ya con comisión.`
-            : `Recibirías <b>${fmt(g.net)}</b> ya con comisión: ${pct(g.above)} sobre lo normal (${fmt(g.ref)}). Las ofertas bajaron ${pct(-g.drop)} en ${SELL.hours} h.`}</span>
+            : g.exit
+              ? `${s.exit.byPrice ? "Parece que salió" : "Salió"} de la tienda ${exitWhen(s.exit)}. Recibirías <b>${fmt(g.net)}</b> ya con comisión; en 7 días lo más probable es <b>${fmt(g.ref)}</b> (${Math.round(g.up * 100)}% de seguir en ${fmt(s.price)} o más).`
+              : `Recibirías <b>${fmt(g.net)}</b> ya con comisión: ${pct(g.above)} sobre lo normal (${fmt(g.ref)}). Las ofertas bajaron ${pct(-g.drop)} en ${SELL.hours} h.`}</span>
           <span class="price">${COIN}${fmt(s.price)}</span></span>
       </button>`).join("");
     };
@@ -1476,10 +1497,12 @@
        ["Ganancia", (s, g) => `<span class="delta-pill down">+${fmt(g.gain)} (${pct(g.pct)})</span>`],
        ["Ofertas", (s) => `<span class="num">${fmt(s.offers)}</span>`, true]]);
     renderSignalList("sell-list", "Buen momento para vender", sellSignal, sellScore,
-      `Aparecen aquí cuando lo que recibirías al precio en vivo (ya sin comisión) supera lo normal (el mayor entre el precio justo y lo que se vendió en los últimos ${SELL.recentDays} días) por ${Math.round(SELL.above * 100)}% o más y las ofertas abiertas bajaron ${Math.round(SELL.drop * 100)}% o más en ${SELL.hours} h.`,
+      `Aparecen aquí cuando lo que recibirías al precio en vivo (ya sin comisión) supera lo normal (el mayor entre el precio justo y lo que se vendió en los últimos ${SELL.recentDays} días) por ${Math.round(SELL.above * 100)}% o más, las ofertas abiertas bajaron ${Math.round(SELL.drop * 100)}% o más en ${SELL.hours} h y en el último mes alguien pagó cerca de ese precio. También los recién salidos de la tienda cuyo pronóstico a 7 días dice que lo más probable es que baje.`,
       [["Recibes", (s, g) => muted(g.net), true],
-       ["Sobre lo normal", (s, g) => `<span class="delta-pill down">${pct(g.above)}</span>`],
-       [`Ofertas (hace ${SELL.hours} h → ahora)`, (s, g) => `<span class="num">${fmt(g.o6)} → ${fmt(s.offers)} <span style="color:var(--green)">(${pct(-g.drop)})</span></span>`, true]]);
+       ["Arriba de lo normal", (s, g) => `<span class="delta-pill down"${g.exit ? ` title="Contra lo más probable en 7 días (${fmt(g.ref)}); ${Math.round(g.up * 100)}% de seguir en ${fmt(s.price)} o más"` : ""}>${pct(g.above)}${g.exit ? " vs. 7 d" : ""}</span>`],
+       [`Ofertas (hace ${SELL.hours} h → ahora)`, (s, g) => g.o6 != null && g.drop != null
+         ? `<span class="num">${fmt(g.o6)} → ${fmt(s.offers)} <span style="color:${g.drop >= 0 ? "var(--green)" : "var(--muted)"}">(${pct(-g.drop)})</span></span>`
+         : `<span class="num">${s.offers != null ? fmt(s.offers) : "—"}</span>`, true]]);
   }
 
   let intra = null;   // { key, data, at }: la gráfica del día del furni abierto
@@ -1524,7 +1547,11 @@
       <span class="trend">Está a ${fmt(s.price)}. Lo normal, tomado por lo bajo, es ${fmt(buy.ref)}: si lo publicas a ese precio, te quedan ${fmt(buy.resale)} después de la comisión.</span>`;
     const sb = $("sell-signal");
     sb.hidden = !sig;
-    if (sig) sb.innerHTML = `<span class="label">Buen momento para vender</span>
+    if (sig) sb.innerHTML = sig.exit
+      ? `<span class="label">Buen momento para vender</span>
+      <span class="value up">Recibes ${fmt(sig.net)}; en 7 días lo más probable es ${fmt(sig.ref)}</span>
+      <span class="trend">${s.exit.byPrice ? "Parece que salió" : "Salió"} de la tienda ${exitWhen(s.exit)} y solo ${Math.round(sig.up * 100)}% de los furnis que salieron antes seguían en ${fmt(s.price)} o más a los 7 días.</span>`
+      : `<span class="label">Buen momento para vender</span>
       <span class="value up">Recibes ${fmt(sig.net)} (${pct(sig.above)} sobre lo normal, ${fmt(sig.ref)})</span>
       <span class="trend">Las ofertas abiertas bajaron de ${fmt(sig.o6)} a ${fmt(s.offers)} en ${SELL.hours} h: se están comprando más rápido de lo que se publican.</span>`;
 
@@ -1726,7 +1753,7 @@
     if (!cols.length) { box.hidden = true; return false; }
     const rep = exits.report || {};
     const change = price ? (price - info.p0) / info.p0 : null;
-    box.innerHTML = `<span class="label">Salió de la tienda ${exitWhen(info)}</span>
+    box.innerHTML = `<span class="label">${info.byPrice ? "Parece que salió" : "Salió"} de la tienda ${exitWhen(info)}</span>
       <p class="exit-lead">Se lanzó a <b>${fmt(info.p0)}</b>${price ? ` y ahora está en <b>${fmt(price)}</b> (${pct(change)})` : ""}.
         ¿Se seguirá vendiendo caro?</p>
       <div class="exit-cols">${cols.map((o) => {
@@ -1741,7 +1768,7 @@
       }).join("")}</div>
       <p class="fine">Sale de lo que pasó con ${fmt(cols[0].n)} furnis que salieron de la tienda en los últimos 2 años en este hotel, tomando como base su precio de lanzamiento.
         ${rep["7"] ? `En salidas que no vio, el rango a 7 días contuvo el precio real ${Math.round(rep["7"].coverage80 * 100)}% de las veces${rep["30"] ? ` y el de 30 días, ${Math.round(rep["30"].coverage80 * 100)}%` : ""}.` : ""}
-        ${info.byPrice ? `La salida se dedujo porque la oferta más barata${info.live ? " en vivo" : ""} está 30% o más arriba de su precio de lanzamiento: con el furni a la venta en la tienda nadie pagaría eso.` : "La salida se dedujo por el salto de precio: Habbo no publica cuándo quita un furni de la tienda."}
+        ${info.byPrice ? `Se dedujo porque la oferta más barata${info.live ? " en vivo" : ""} está 30% o más arriba de su precio de lanzamiento; se confirma cuando el promedio de ventas del día también lo esté. A veces la oferta más barata sube así unas horas antes de que lo quiten de la tienda: si sigue a la venta, venderlo 30% arriba de lo que cuesta nuevo también conviene.` : "La salida se dedujo por el salto de precio: Habbo no publica cuándo quita un furni de la tienda."}
         Es una estimación, no una garantía. <a href="#" data-goto="exits">Ver todas las salidas</a></p>`;
     box.hidden = false;
     return true;
@@ -1764,8 +1791,8 @@
           const o = exitOutlook(s.exit, s.price, 7), [text, tone] = exitVerdict(o && o.up);
           const pill = !o ? "—" : `<span class="delta-pill ${tone === "down" ? "fall" : tone === "up" ? "rise" : "flat"}" title="${esc(text)}">${tone === "down" ? "baja" : tone === "up" ? "sube" : "parejo"}${o.up != null ? ` · ${Math.round(o.up * 100)}%` : ""}</span>`;
           return `<tr tabindex="0" data-key="${s.key}">
-            <td><div class="furni-cell"><div class="furni-icon"><img ${iconAttrs(s)} alt=""></div><div style="min-width:0"><span class="furni-name">${esc(s.name)}</span><span class="furni-key col-hide-sm">${esc(s.c)}</span><span class="furni-key only-sm">salió ${exitWhen(s.exit)}</span></div></div></td>
-            <td class="col-hide-sm" style="white-space:nowrap">${exitWhen(s.exit)}${s.exit.byPrice ? ` <span class="note col-hide-sm" title="Se dedujo con la oferta más barata${s.exit.live ? " en vivo" : " de la última actualización"}">por precio${s.exit.live ? " en vivo" : ""}</span>` : ""}</td>
+            <td><div class="furni-cell"><div class="furni-icon"><img ${iconAttrs(s)} alt=""></div><div style="min-width:0"><span class="furni-name">${esc(s.name)}</span><span class="furni-key col-hide-sm">${esc(s.c)}</span><span class="furni-key only-sm">${s.exit.byPrice ? "parece que salió" : "salió"} ${exitWhen(s.exit)}</span></div></div></td>
+            <td class="col-hide-sm" style="white-space:nowrap">${exitWhen(s.exit)}${s.exit.byPrice ? ` <span class="note col-hide-sm" title="Se dedujo con la oferta más barata${s.exit.live ? " en vivo" : " de la última actualización"}; se confirma con el promedio de ventas del día">sin confirmar</span>` : ""}</td>
             <td class="r num col-hide-sm">${fmt(s.exit.p0)}</td>
             <td class="r num" style="white-space:nowrap">${s.price ? `${fmt(s.price)} <span class="note col-hide-sm">${pct((s.price - s.exit.p0) / s.exit.p0)}</span>` : noOfferHtml}</td>
             <td class="r">${pill}</td></tr>`;
