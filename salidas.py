@@ -19,7 +19,13 @@ Se probaron (sin mirar el futuro) separaciones por tipo de furni (raro, de catá
 volumen en la tienda, precio y ventas del día siguiente: ninguna le ganó a usar todas las salidas juntas, así
 que no se usan. Tomar como base el precio de lanzamiento se equivocó menos que tomar el precio del salto.
 
-Salida: sitio/salidas.json. Solo usa la biblioteca estándar de Python.
+La página también marca "parece que salió" a un lanzamiento reciente cuya oferta más barata en vivo ya está
+1.3 × arriba del lanzamiento, sin esperar la confirmación del día siguiente. Esas detecciones no entran al
+backtest, así que se guardan aparte (salidas_en_vivo.json) con el precio en vivo del momento de cada corrida, y
+cuando cumplen 7 y 30 días se mide cómo les fue: cuántas se confirmaron, si el rango 10–90 contuvo el precio y si
+la dirección contra el precio de detección fue la correcta.
+
+Salida: sitio/salidas.json y sitio/salidas_en_vivo.json. Solo usa la biblioteca estándar de Python.
 
 Uso: python salidas.py --sitio sitio
 """
@@ -34,7 +40,7 @@ import sys
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from recolector import KEEP_DAYS, TZ, file_name, load_json, save_json
+from recolector import KEEP_DAYS, TZ, file_name, load_json, request, save_json
 
 JUMP = 1.3            # el salto que marca la salida, contra el precio de lanzamiento
 CONFIRM = 1.2         # el día siguiente tiene que seguir arriba de esto
@@ -133,6 +139,59 @@ def walk_forward(events: list[dict]) -> dict:
     return report
 
 
+def live_prices(index: dict) -> dict:
+    """Precios del servidor en vivo (vivo.json) en este momento; {} si no responde."""
+    url = str(index.get("live") or "").strip()
+    if not url:
+        return {}
+    try:
+        data = request(url, timeout=15) or {}
+        return {k: v[0] for k, v in (data.get("items") or {}).items() if v and v[0]}
+    except Exception as e:  # el servidor en vivo es opcional: sin él se usa el precio de la última actualización
+        print(f"Sin precios en vivo ({e}); se usa el precio de la última actualización.")
+        return {}
+
+
+def log_live_detections(log: dict, candidates: dict, items: dict, live: dict, today: date) -> list[str]:
+    """Guarda la primera vez que un lanzamiento reciente pasa 1.3 × su lanzamiento (la regla "parece que salió"
+    de la página). No se reescribe: la fecha y el precio son los del primer aviso."""
+    new = []
+    for key, (launch, p0, _sold) in candidates.items():
+        price = live.get(key) or (items.get(key) or {}).get("p")
+        if key in log or not price or price < JUMP * p0:
+            continue
+        log[key] = {"fecha": today.isoformat(), "precio": price, "p0": p0, "lanzamiento": launch,
+                    "fuente": "vivo" if key in live else "actualización"}
+        new.append(key)
+    return new
+
+
+def evaluate_live(log: dict, events: list[dict], days_of, today: date) -> dict:
+    """Cómo les fue a las detecciones guardadas, a 7 y 30 días, con las salidas que se conocían ese día."""
+    exits = {e["k"]: e["exit"] for e in events}
+    confirmed = sum(1 for k, v in log.items() if k in exits and
+                    -1 <= (exits[k] - date.fromisoformat(v["fecha"])).days <= 5)
+    out = {"guardadas": len(log), "confirmadas": confirmed}
+    for h in REPORT_HORIZONS:
+        i = HORIZONS.index(h)
+        n = inside = hit = 0
+        for key, v in log.items():
+            start = date.fromisoformat(v["fecha"])
+            r = path_after(days_of(key), start, v["p0"], today)[i]
+            if r is None:
+                continue
+            pool = [e["r"][i] for e in events if e["r"][i] is not None and e["exit"] + timedelta(days=h + FILL_DAYS) < start]
+            if len(pool) < MIN_POOL:
+                continue
+            seen = v["precio"] / v["p0"]
+            n += 1
+            inside += quantile(pool, 0.1) <= r <= quantile(pool, 0.9)
+            hit += (sum(x >= seen for x in pool) / len(pool) >= 0.5) == (r >= seen)
+        if n:
+            out[str(h)] = {"n": n, "coverage80": round(inside / n, 3), "direction": round(hit / n, 3)}
+    return out
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--sitio", default="sitio")
@@ -162,6 +221,13 @@ def main() -> int:
 
     events.sort(key=lambda e: e["exit"])
     report = walk_forward(events)
+
+    log_path = site / "salidas_en_vivo.json"
+    log = load_json(log_path, {}).get("detecciones", {})
+    new = log_live_detections(log, candidates, items, live_prices(index), today)
+    days_of = lambda k: load_json(site / "h" / k.split(":", 1)[0] / f"{file_name(k.split(':', 1)[1])}.json", {}).get("d", {})  # noqa: E731
+    report["en_vivo"] = evaluate_live(log, events, days_of, today)
+    save_json(log_path, {"updated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "detecciones": log})
     save_json(site / "salidas.json", {
         "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "params": {"jump": JUMP, "confirm": CONFIRM, "max_days": MAX_DAYS, "min_sold": MIN_SOLD,
@@ -175,7 +241,11 @@ def main() -> int:
         "report": report,
     })
     print(f"Salidas de tienda: {len(events)} detectadas, {len(candidates)} lanzamientos recientes en observación.")
+    lv = report["en_vivo"]
+    print(f"  detecciones por precio guardadas: {lv['guardadas']} ({len(new)} nuevas), confirmadas después: {lv['confirmadas']}.")
     for h, r in report.items():
+        if h == "en_vivo":
+            continue
         print(f"  a {h} días ({r['n']} salidas no vistas): el rango 10–90 contuvo el precio real {r['coverage80']:.0%} "
               f"de las veces; dirección contra el precio del salto acertada {r['direction']:.0%}; "
               f"Brier {r['brier']:.3f} (moneda al aire: {r['brier_coin']:.3f}).")
