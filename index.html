@@ -353,6 +353,24 @@
   .buy-box .label { color: var(--gold-ink); font-weight: 700; }
 
   .forecast-box { margin-bottom: 20px; }
+  .exit-box { margin-bottom: 24px; }
+  .delta-pill.fall { background: var(--red-soft); color: var(--red); }
+  .delta-pill.rise { background: var(--green-soft); color: var(--green); }
+  .exit-box .label { color: var(--text); font-weight: 700; }
+  .exit-lead { margin: 2px 0 14px; color: var(--muted); }
+  .exit-lead b { color: var(--text); font-variant-numeric: tabular-nums; }
+  .exit-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .exit-col { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; background: var(--surface-2); }
+  .exit-col .h { display: block; font-size: 12px; color: var(--muted); font-weight: 600; }
+  .exit-col .verdict { display: block; font: 700 17px/1.25 var(--font-head); margin: 2px 0 10px; }
+  .exit-col .verdict.down { color: var(--red); }
+  .exit-col .verdict.up { color: var(--green); }
+  .exit-col .verdict.flat { color: var(--gold-ink); }
+  .exit-col dl { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; margin: 0; font-size: 13px; }
+  .exit-col dt { color: var(--muted); }
+  .exit-col dd { margin: 0; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  .exit-col .prob-bar { margin-top: 8px; }
+  @media (max-width: 560px) { .exit-cols { grid-template-columns: 1fr; } }
   .forecast-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 4px; }
   .forecast-grid .k { display: block; font-size: 12px; color: var(--muted); }
   .forecast-grid .v { display: block; font: 700 19px var(--font-head); font-variant-numeric: tabular-nums; }
@@ -497,6 +515,7 @@
       <button class="nav-item" data-view="deals">Gangas</button>
       <button class="nav-item" data-view="radar">Radar</button>
       <button class="nav-item" data-view="launches">Nuevos</button>
+      <button class="nav-item" data-view="exits">Salidas</button>
       <button class="nav-item" data-view="budget">Inversor</button>
     </nav>
     <div class="head-actions">
@@ -687,6 +706,20 @@
     <div id="launches" class="data-section"></div>
   </section>
 
+  <!-- Salidas de tienda -->
+  <section id="exits-view" class="view-content" aria-labelledby="exits-h">
+    <div class="view-header">
+      <p class="eyebrow">Últimos 2 años</p>
+      <h1 id="exits-h">Salidas de tienda</h1>
+      <p>Qué pasa con el precio de un furni cuando lo quitan de la tienda, y cuáles acaban de salir.</p>
+    </div>
+    <div class="panel-heading"><h2>Recién salidos</h2><span class="note" id="exits-recent-note"></span></div>
+    <div id="exits-recent" class="data-section"></div>
+    <div class="panel-heading" style="margin-top:28px"><h2>Cómo les fue a los que ya salieron</h2><span class="note" id="exits-history-note"></span></div>
+    <div id="exits-history" class="data-section"></div>
+    <p class="fine" id="exits-method"></p>
+  </section>
+
   <!-- Gangas en vivo -->
   <section id="deals-view" class="view-content" aria-labelledby="deals-h">
     <div class="view-header">
@@ -780,6 +813,7 @@
 <div class="more-menu nav-group" id="more-menu" hidden>
   <button class="nav-item" data-view="radar">Radar</button>
   <button class="nav-item" data-view="launches">Nuevos</button>
+  <button class="nav-item" data-view="exits">Salidas</button>
   <button class="nav-item" data-view="budget">Inversor</button>
 </div>
 
@@ -810,6 +844,8 @@
         <span class="trend" id="detail-fair-note" hidden></span>
       </div>
     </div>
+
+    <div id="exit-box" class="stat-card exit-box" hidden></div>
 
     <div class="panel-heading">
       <h2>Historial de precios</h2>
@@ -922,14 +958,22 @@
     s.fair = s.m;
     s.spark = s.sp || [];
     s.launched = s.f;
-    s.perDay = s.sold / 30;
     s.hasFair = s.fair != null;
+    s.q = `${s.name || ""} ${k}`.toLowerCase();
+    if (!(index.live && applyLiveTo(s))) refreshExit(s);
+    // ventas por día: un furni con 3 días de vida no se vendió en 30 (el Cachorro Oso Polar vendió 706 en 3 días
+    // y decía ~24 al día). s.sd lo pone el recolector; mientras tanto, la fecha de lanzamiento si se conoce.
+    const born = s.f || exits?.candidates[k]?.[0] || exits?.byKey.get(k)?.launch;
+    s.spanDays = s.sd || (born ? Math.max(1, Math.min(30, daysSince(born) + 1)) : 30);
+    s.perDay = s.sold / s.spanDays;
+    return s;
+  }
+  // salida de tienda, precio justo y diferencia: dependen del precio, que cambia con cada lectura en vivo
+  function refreshExit(s) {
+    s.exit = exitInfo(s);
     s.fairIssue = fairIssue(s);
     s.fairOk = s.hasFair && !s.fairIssue;
     s.delta = s.price && s.fair ? (s.price - s.fair) / s.fair : null;
-    s.q = `${s.name || ""} ${k}`.toLowerCase();
-    if (index.live) applyLiveTo(s);
-    return s;
   }
 
   function applyLiveTo(s) {
@@ -939,8 +983,8 @@
     const [p, o, age] = v;
     s.price = p || null;
     if (o != null) s.offers = o;
-    s.delta = s.price && s.fair ? (s.price - s.fair) / s.fair : null;
     s.liveAt = (live.t - age) * 1000;
+    refreshExit(s);
     return true;
   }
 
@@ -960,6 +1004,7 @@
   // La Esquina Anna Verde (a 3 créditos) llegó a mostrar un justo de 780 por una sola venta vieja.
   function fairIssue(s) {
     if (s.fair == null) return null;
+    if (s.exit) return `Es el precio de cuando estaba en la tienda: salió ${exitWhen(s.exit)} y ya no aplica.`;
     if (s.mq) return "Las ofertas de la última semana estuvieron muy abajo de este precio: las ventas caras parecen casos raros, no el precio normal.";
     if (s.mw) return "Sin ventas en 30 días: es la mediana del último año.";
     const days = (s.spark || []).length;
@@ -967,12 +1012,12 @@
     return null;
   }
   const fairHtml = (s) => s.fair
-    ? `${fmt(s.fair)}${s.fairIssue ? ` <span class="note" title="${esc(s.fairIssue)}">${s.mw && !s.mq ? "1 año" : "dudoso"}</span>` : ""}`
+    ? `${fmt(s.fair)}${s.fairIssue ? ` <span class="note" title="${esc(s.fairIssue)}">${s.exit ? "de tienda" : s.mw && !s.mq ? "1 año" : "dudoso"}</span>` : ""}`
     : "—";
   function rowHtml(s) {
     const deltaClass = !s.delta || !s.fairOk ? "flat" : s.delta < -0.05 ? "down" : s.delta > 0.05 ? "up" : "flat";
     // delta 0 (precio igual al justo) es un dato válido: "0%", no "sin justo"
-    const deltaText = s.fairIssue && !s.mw && s.delta != null ? "dudoso"
+    const deltaText = s.exit ? "salió" : s.fairIssue && !s.mw && s.delta != null ? "dudoso"
       : s.delta != null ? pct(s.delta) : !s.price ? "—" : "sin justo";
     return `<tr data-key="${s.key}" tabindex="0">
       <td>
@@ -1597,6 +1642,160 @@
       }).join("")}</tbody></table></div>`;
   }
 
+  // ---- Salidas de tienda (salidas.json, lo calcula salidas.py) ----
+  // Ni Habbo ni la furnidata dicen cuándo un furni deja de venderse en la tienda: salidas.py lo deduce del salto
+  // de precio (1.3 × su precio de lanzamiento, confirmado al día siguiente) y mide qué pasó después con cada uno.
+  // Un lanzamiento reciente que todavía no salta en los datos diarios (candidates) se marca aquí si su oferta más
+  // barata ya está 1.3 × arriba del lanzamiento: con el furni a la venta en la tienda nadie pagaría eso.
+  // El pronóstico usa todas las salidas juntas y toma como base el precio de lanzamiento: separar por tipo de
+  // furni, tamaño del salto o volumen no le ganó a eso al probarlo sin mirar el futuro (ver salidas.py).
+  let exits = null;
+  const EXIT_DAYS = 30;   // mientras salió hace menos de 30 días, su "último mes" mezcla precios de tienda
+  async function loadExits() {
+    if (exits) return exits;
+    try {
+      const r = await fetch(`salidas.json?t=${Date.now()}`);
+      const d = r.ok ? await r.json() : null;
+      if (d && Array.isArray(d.events)) {
+        const list = d.events.map(([k, launch, exit, p0, peak, sold0, r]) => ({ k, launch, exit, p0, peak, sold0, r }));
+        exits = { ...d, list, byKey: new Map(list.map((e) => [e.k, e])), candidates: d.candidates || {} };
+      }
+    } catch (e) { console.warn("Sin salidas.json:", e); }
+    return exits;
+  }
+  const todayIso = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/Mexico_City" });
+  const daysSince = (iso) => Math.round((Date.parse(todayIso()) - Date.parse(iso)) / 86400000);
+  // ¿Salió de la tienda hace menos de 30 días? {launch, exit, p0, peak, sold0, age, live}
+  function exitInfo(s) {
+    if (!exits || !s) return null;
+    const e = exits.byKey.get(s.key);
+    if (e) {
+      const age = daysSince(e.exit);
+      return age < EXIT_DAYS ? { ...e, age, live: false } : null;
+    }
+    const c = exits.candidates[s.key];
+    if (c && s.price && s.price >= (exits.params?.jump ?? 1.3) * c[1]) {
+      // con precio en vivo, salió hoy; con el de la última actualización, el día de esa actualización
+      const live = !!s.liveAt, day = live || !s.u ? todayIso() : new Date(s.u).toLocaleDateString("en-CA", { timeZone: "America/Mexico_City" });
+      return { k: s.key, launch: c[0], exit: day, p0: c[1], peak: s.price, sold0: c[2], age: Math.max(0, daysSince(day)), live, byPrice: true };
+    }
+    return null;
+  }
+  // precio contra el de lanzamiento t días después de la salida (entre dos plazos medidos, en escala logarítmica)
+  function ratioAt(r, t) {
+    const H = exits.horizons;
+    for (let i = 0; i < H.length; i++) {
+      if (H[i] === t) return r[i];
+      if (H[i] > t) {
+        if (i === 0) return r[0];
+        const a = r[i - 1], b = r[i];
+        if (a == null || b == null) return null;
+        const w = (t - H[i - 1]) / (H[i] - H[i - 1]);
+        return Math.exp(Math.log(a) * (1 - w) + Math.log(b) * w);
+      }
+    }
+    return null;
+  }
+  function quantileOf(sorted, q) {
+    const x = q * (sorted.length - 1), i = Math.floor(x);
+    return i + 1 >= sorted.length ? sorted[i] : sorted[i] + (sorted[i + 1] - sorted[i]) * (x - i);
+  }
+  // Dentro de `days` días: lo más probable, rango 10–90 y probabilidad de que esté en `price` o más.
+  function exitOutlook(info, price, days) {
+    const t = info.age + days;
+    const pool = exits.list.filter((e) => e.k !== info.k).map((e) => ratioAt(e.r, t)).filter((v) => v != null).sort((a, b) => a - b);
+    if (pool.length < (exits.params?.min_pool ?? 30)) return null;
+    const at = (q) => Math.round(quantileOf(pool, q) * info.p0);
+    const up = price ? pool.filter((v) => v * info.p0 >= price).length / pool.length : null;
+    return { days, t, n: pool.length, mid: at(0.5), lo: at(0.1), hi: at(0.9), up };
+  }
+  function exitVerdict(p) {
+    if (p == null) return ["Sin precio actual para comparar", "flat"];
+    return p < 0.4 ? ["Lo más probable es que baje", "down"] : p > 0.6 ? ["Lo más probable es que suba", "up"] : ["Puede ir para cualquier lado", "flat"];
+  }
+  const fmtDay = (iso) => new Date(iso + "T12:00:00Z").toLocaleDateString("es-MX", { day: "numeric", month: "short", timeZone: "UTC" });
+  const exitWhen = (info) => (info.age <= 0 ? "hoy" : info.age === 1 ? "ayer" : `el ${fmtDay(info.exit)}`);
+
+  function renderExit(s) {
+    const box = $("exit-box"), info = s && s.exit;
+    if (!info || !exits) { box.hidden = true; return false; }
+    const price = s.price;
+    const cols = [7, 30].map((d) => exitOutlook(info, price, d)).filter(Boolean);
+    if (!cols.length) { box.hidden = true; return false; }
+    const rep = exits.report || {};
+    const change = price ? (price - info.p0) / info.p0 : null;
+    box.innerHTML = `<span class="label">Salió de la tienda ${exitWhen(info)}</span>
+      <p class="exit-lead">Se lanzó a <b>${fmt(info.p0)}</b>${price ? ` y ahora está en <b>${fmt(price)}</b> (${pct(change)})` : ""}.
+        ¿Se seguirá vendiendo caro?</p>
+      <div class="exit-cols">${cols.map((o) => {
+        const [text, tone] = exitVerdict(o.up), color = tone === "down" ? "var(--red)" : tone === "up" ? "var(--green)" : "var(--accent)";
+        return `<div class="exit-col"><span class="h">En ${o.days} días${info.age ? ` (día ${o.t} desde que salió)` : ""}</span>
+          <span class="verdict ${tone}">${text}</span>
+          <dl><dt>Lo más probable</dt><dd>${fmt(o.mid)}</dd>
+            <dt>Rango probable (80%)</dt><dd>${fmt(o.lo)}–${fmt(o.hi)}</dd>
+            ${o.up != null ? `<dt>Que esté en ${fmt(price)} o más</dt><dd style="color:${color}">${Math.round(o.up * 100)}%</dd>` : ""}</dl>
+          ${o.up != null ? `<div class="prob-bar" aria-hidden="true"><span style="width:${Math.round(o.up * 100)}%;background:${color}"></span></div>` : ""}
+        </div>`;
+      }).join("")}</div>
+      <p class="fine">Sale de lo que pasó con ${fmt(cols[0].n)} furnis que salieron de la tienda en los últimos 2 años en este hotel, tomando como base su precio de lanzamiento.
+        ${rep["7"] ? `En salidas que no vio, el rango a 7 días contuvo el precio real ${Math.round(rep["7"].coverage80 * 100)}% de las veces${rep["30"] ? ` y el de 30 días, ${Math.round(rep["30"].coverage80 * 100)}%` : ""}.` : ""}
+        ${info.byPrice ? `La salida se dedujo porque la oferta más barata${info.live ? " en vivo" : ""} está 30% o más arriba de su precio de lanzamiento: con el furni a la venta en la tienda nadie pagaría eso.` : "La salida se dedujo por el salto de precio: Habbo no publica cuándo quita un furni de la tienda."}
+        Es una estimación, no una garantía. <a href="#" data-goto="exits">Ver todas las salidas</a></p>`;
+    box.hidden = false;
+    return true;
+  }
+
+  function renderExits() {
+    const recentBox = $("exits-recent"), histBox = $("exits-history");
+    if (!exits) {
+      recentBox.innerHTML = `<div class="empty"><strong>Todavía no hay datos de salidas</strong><p>Se calculan en la próxima actualización.</p></div>`;
+      histBox.innerHTML = "";
+      return;
+    }
+    const recent = all.filter((s) => s.exit).sort((a, b) => a.exit.age - b.exit.age || b.sold - a.sold);
+    $("exits-recent-note").textContent = recent.length ? `${recent.length} en los últimos ${EXIT_DAYS} días` : "";
+    recentBox.innerHTML = !recent.length
+      ? `<div class="empty"><strong>Ningún furni salió de la tienda en los últimos ${EXIT_DAYS} días</strong></div>`
+      : `<div class="table-scroll"><table class="market-table"><thead><tr><th scope="col">Furni</th><th scope="col">Salió</th>
+          <th scope="col" class="r col-hide-sm">Lanzamiento</th><th scope="col" class="r">Ahora</th><th scope="col" class="r">En 7 días</th></tr></thead>
+        <tbody>${recent.map((s) => {
+          const o = exitOutlook(s.exit, s.price, 7), [text, tone] = exitVerdict(o && o.up);
+          const pill = !o ? "—" : `<span class="delta-pill ${tone === "down" ? "fall" : tone === "up" ? "rise" : "flat"}" title="${esc(text)}">${tone === "down" ? "baja" : tone === "up" ? "sube" : "parejo"}${o.up != null ? ` · ${Math.round(o.up * 100)}%` : ""}</span>`;
+          return `<tr tabindex="0" data-key="${s.key}">
+            <td><div class="furni-cell"><div class="furni-icon"><img ${iconAttrs(s)} alt=""></div><div style="min-width:0"><span class="furni-name">${esc(s.name)}</span><span class="furni-key">${esc(s.c)}</span></div></div></td>
+            <td style="white-space:nowrap">${exitWhen(s.exit)}${s.exit.byPrice ? ` <span class="note" title="Se dedujo con la oferta más barata${s.exit.live ? " en vivo" : " de la última actualización"}">por precio${s.exit.live ? " en vivo" : ""}</span>` : ""}</td>
+            <td class="r num col-hide-sm">${fmt(s.exit.p0)}</td>
+            <td class="r num">${s.price ? `${fmt(s.price)} <span class="note">${pct((s.price - s.exit.p0) / s.exit.p0)}</span>` : noOfferHtml}</td>
+            <td class="r">${pill}</td></tr>`;
+        }).join("")}</tbody></table></div>`;
+    bindRows(recentBox);
+
+    // cómo les fue: a cada plazo, contra su lanzamiento y contra el precio del día en que salieron
+    const rows = exits.horizons.map((h, i) => {
+      const done = exits.list.filter((e) => e.r[i] != null);
+      if (done.length < 10) return null;
+      const r = done.map((e) => e.r[i]).sort((a, b) => a - b);
+      const abovePeak = done.filter((e) => e.r[i] * e.p0 >= e.peak).length / done.length;
+      const belowLaunch = done.filter((e) => e.r[i] < 1).length / done.length;
+      return `<tr><td>${h} día${h === 1 ? "" : "s"}</td><td class="r num">${fmt(done.length)}</td>
+        <td class="r num">${pct(quantileOf(r, 0.5) - 1)}</td>
+        <td class="r num col-hide-sm">${pct(quantileOf(r, 0.1) - 1)} a ${pct(quantileOf(r, 0.9) - 1)}</td>
+        <td class="r num">${Math.round(abovePeak * 100)}%</td>
+        <td class="r num col-hide-sm">${Math.round(belowLaunch * 100)}%</td></tr>`;
+    }).filter(Boolean);
+    $("exits-history-note").textContent = `${fmt(exits.list.length)} salidas detectadas`;
+    histBox.innerHTML = `<div class="table-scroll"><table class="market-table models-table"><thead><tr><th scope="col">Después de salir</th><th scope="col" class="r">Furnis</th>
+        <th scope="col" class="r">Precio típico vs. lanzamiento</th><th scope="col" class="r col-hide-sm">Rango 80%</th>
+        <th scope="col" class="r">Arriba del día que salió</th><th scope="col" class="r col-hide-sm">Abajo de su lanzamiento</th></tr></thead>
+      <tbody>${rows.join("")}</tbody></table></div>`;
+    const rep = exits.report || {};
+    $("exits-method").innerHTML = `Habbo no publica cuándo quita un furni de la tienda, así que se deduce: mientras está a la venta, su precio en el Mercadillo se queda pegado al de la tienda;
+      cuando el precio promedio del día llega a 1.3 veces su precio de lanzamiento (la mediana de sus primeros 3 días con ventas) y al día siguiente sigue arriba, se cuenta como salida.
+      Solo cuentan furnis que se vendían al menos ${exits.params?.min_sold ?? 20} veces al día al salir.
+      ${rep["7"] ? `Probado sin mirar el futuro, el rango a 7 días contuvo el precio real ${Math.round(rep["7"].coverage80 * 100)}% de las veces y acertó si iba a quedar arriba o abajo del precio del día de la salida ${Math.round(rep["7"].direction * 100)}% de las veces.` : ""}
+      Separar por tipo de furni, tamaño del salto o volumen no mejoró el pronóstico, así que se usan todas las salidas juntas.`;
+  }
+
   // ---- Pronóstico de 14 días (pronostico.json, lo calcula prediccion.py) ----
   let forecast = null;
   async function loadForecast() {
@@ -1622,11 +1821,22 @@
     return 0.05;
   }
 
+  // Por qué no hay pronóstico, con las mismas condiciones que prediccion.py (build_matrices y forecast_universe)
+  function forecastReason(s) {
+    const days = (s.spark || []).length;
+    if (s.spanDays < 30) return `tiene ${s.spanDays} día${s.spanDays === 1 ? "" : "s"} de historial y el modelo necesita al menos 30.`;
+    if (s.sold < 10) return `se vendió ${fmt(s.sold)} ${s.sold === 1 ? "vez" : "veces"} en el último mes y el modelo necesita al menos 10.`;
+    if (s.fair != null && s.fair < 10) return "cuesta menos de 10 créditos: ahí un crédito ya cambia todo.";
+    if (days < 5) return `tuvo ventas en ${days} día${days === 1 ? "" : "s"} del último mes y el modelo necesita al menos 5.`;
+    return "no está en el cálculo de hoy; se vuelve a calcular en cada actualización.";
+  }
+
   function renderForecast(s) {
     const box = $("forecast-box"), q = forecastFor(s);
+    if (s.exit && !$("exit-box").hidden) { box.hidden = true; return; }   // ya lo cubre la tarjeta de salida
     if (!q) {
       box.hidden = !forecast;
-      box.innerHTML = `<span class="label">Pronóstico a 14 días</span><p class="fine" style="margin-top:4px">Sin pronóstico: solo se calcula para furnis que se venden al menos 10 veces al mes.</p>`;
+      box.innerHTML = `<span class="label">Pronóstico a 14 días</span><p class="fine" style="margin-top:4px">Sin pronóstico: ${esc(forecastReason(s))}</p>`;
       return;
     }
     const fee = Number(index.fee_pct ?? forecast.fee_pct ?? 1);
@@ -1868,6 +2078,13 @@
   new ResizeObserver(() => { if (current) drawChart(); }).observe($("chart"));
 
   let lastFocus = null, openedInPage = false;
+  function renderFair(s) {
+    $("detail-fair").innerHTML = fairHtml(s);
+    const fairNote = s.fairIssue || (!s.fair ? "No hay suficientes ventas para calcularlo." : "");
+    $("detail-fair-note").textContent = fairNote;
+    $("detail-fair-note").hidden = !fairNote;
+  }
+
   async function route() {
     const k = location.hash.slice(1);
     if (!k || k === "dashboard-root" || k === "hero") {
@@ -1890,10 +2107,7 @@
     icon.dataset.alt = getIconAlt(s);
     if (iconSrc) { icon.referrerPolicy = "no-referrer"; icon.src = iconSrc; } else icon.removeAttribute("src");
     $("detail-price").textContent = s.price ? fmt(s.price) : "Sin ofertas";
-    $("detail-fair").innerHTML = fairHtml(s);
-    const fairNote = s.fairIssue || (!s.fair ? "No hay suficientes ventas para calcularlo." : "");
-    $("detail-fair-note").textContent = fairNote;
-    $("detail-fair-note").hidden = !fairNote;
+    renderFair(s);
     
     // Extra Decision Info
     const extra = $("detail-extra");
@@ -1907,15 +2121,17 @@
         : `<div class="stat-card"><span class="label">Si lo compras a ${fmt(s.price)} y lo revendes al justo</span><span class="value" style="color:var(--muted);font-size:18px">No confiable</span>
            <span class="trend">${esc(s.fairIssue)}</span></div>`;
     }
-    if (s.fair) {
+    if (s.fair && !s.exit) {
       html += `<div class="stat-card" id="sell-odds"><span class="label">Si lo publicas al precio justo (${fmt(s.fair)})</span><span class="value">…</span>
         <span class="trend">Midiendo con su historial</span></div>`;
     }
     html += `</div>`;
     
-    if (s.offers != null && s.perDay) {
+    if (s.offers != null && (s.perDay || s.exit)) {
+      const pace = s.exit ? `en la tienda se vendían ~${fmt(s.exit.sold0)} al día`
+        : `se venden ~${fmt(Math.round(s.perDay))} al día${s.spanDays < 30 ? ` (${s.spanDays} día${s.spanDays === 1 ? "" : "s"} con datos)` : ""}`;
       html += `<div class="info-row" style="margin-bottom:12px"><span>Ofertas en venta: <b class="num">${fmt(s.offers)}</b></span>
-        <span style="color:var(--muted)">se venden ~${fmt(Math.round(s.perDay))} al día</span></div>`;
+        <span style="color:var(--muted)">${pace}</span></div>`;
     }
     if (s.us) {
       const [d, p] = s.us, age = daysAgo(d);
@@ -1924,8 +2140,8 @@
     }
     if (s.l && s.h) {
       html += `<div class="info-row">
-        <span>Rango normal: <b class="num">${fmt(s.l)}</b> – <b class="num">${fmt(s.h)}</b></span>
-        <span style="color:var(--muted)">Ventas: <b class="num" style="color:var(--text)">${fmt(s.sold)}</b>/mes</span>
+        <span>Rango normal${s.exit ? " (en la tienda)" : ""}: <b class="num">${fmt(s.l)}</b> – <b class="num">${fmt(s.h)}</b></span>
+        <span style="color:var(--muted)">Ventas: <b class="num" style="color:var(--text)">${fmt(s.sold)}</b>${s.spanDays < 30 ? ` en ${s.spanDays} día${s.spanDays === 1 ? "" : "s"}` : "/mes"}</span>
       </div>`;
     }
     extra.innerHTML = html;
@@ -1943,6 +2159,7 @@
     $("intra-box").hidden = true;
     refreshIntraday(s);
     $("forecast-box").hidden = true;
+    renderExit(s);
     loadForecast().then(() => { if (current === s) { renderForecast(s); drawChart(); } });
 
     // Historial largo
@@ -2076,7 +2293,7 @@
     document.querySelectorAll(".view-content").forEach(v => {
       v.classList.toggle("active", v.id === name + "-view");
     });
-    const inMore = ["radar", "launches", "budget"].includes(name);
+    const inMore = ["radar", "launches", "exits", "budget"].includes(name);
     $("more-btn").classList.toggle("active", inMore);
     if (inMore) $("more-btn").setAttribute("aria-current", "page"); else $("more-btn").removeAttribute("aria-current");
     closeMore();
@@ -2085,6 +2302,7 @@
     if (name === "radar") renderRadar();
     if (name === "live") renderLiveTab();
     if (name === "launches") renderLaunches();
+    if (name === "exits") renderExits();
     if (name === "deals") { fillDealForm(); renderDeals(); }
   }
   
@@ -2092,7 +2310,15 @@
     const b = ev.target.closest(".nav-item[data-view]");
     if (b) showView(b.dataset.view);
   }));
-  // "Más" en la barra del celular: Radar, Nuevos e Inversor
+  // enlace "Ver todas las salidas" de la ficha: cierra el detalle y abre la pestaña
+  $("exit-box").addEventListener("click", (ev) => {
+    const go = ev.target.closest("[data-goto]");
+    if (!go) return;
+    ev.preventDefault();
+    closeDetail();
+    showView(go.dataset.goto);
+  });
+  // "Más" en la barra del celular: Radar, Nuevos, Salidas e Inversor
   function closeMore() { $("more-menu").hidden = true; $("more-btn").setAttribute("aria-expanded", "false"); }
   $("more-btn").addEventListener("click", () => {
     const open = $("more-menu").hidden;
@@ -2156,9 +2382,11 @@
 
   // ---- Initial Fetch ----
   console.log("Cargando HabboMarket UI...");
+  const exitsReady = loadExits();
   fetch(`indice.json?t=${Date.now()}`)
     .then(r => r.json())
-    .then(json => {
+    .then(async json => {
+      await exitsReady;
       index = json;
       console.log("Índice cargado:", index.hotel, "Items:", Object.keys(index.items || {}).length, "Actualizado:", index.updated);
       all = Object.entries(index.items || {}).map(([k, e]) => enrich(k, e));
@@ -2217,9 +2445,13 @@
             if (view === "home") renderRails();
             if (view === "live") renderLiveTab();
             if (view === "deals") renderDeals();
+            if (view === "exits") renderExits();
             if (current) {
                 // Si el furni actual tiene precio en vivo, actualizar vista
                 $("detail-price").textContent = current.price ? fmt(current.price) : "Sin ofertas";
+                const exitChanged = !!current.exit !== !$("exit-box").hidden;
+                if (exitChanged) route();   // se acaba de detectar (o dejó de detectarse) la salida: se rehace la ficha
+                else { renderFair(current); renderExit(current); }
                 if (forecast) renderForecast(current);   // la probabilidad de ganar cambia con el precio en vivo
                 refreshIntraday(current);   // el punto "ahora" y la señal de venta cambian con el precio en vivo
                 const pill = $("detail-price").parentElement.querySelector(".delta-pill");

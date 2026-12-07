@@ -258,10 +258,16 @@ def apply_summary(entry: dict, days: dict[str, list], today: date) -> None:
     y su rango, días de inventario, última venta y, si no hubo ventas en 30 días, el justo del último año."""
     sm = summarize(days, today)
     ls = long_summary(days, today)
-    per_day = sm["sold"] / 30
+    # días que cubre el "último mes": un furni que salió hace 3 días no se vendió 30 días (el Cachorro Oso Polar
+    # vendió 706 en 3 días y la página decía ~24 al día)
+    span = min(30, (today - date.fromisoformat(min(days))).days + 1) if days else 30
+    per_day = sm["sold"] / max(1, span)
     offers = entry.get("o")
     entry.update({"s": sm["sold"], "sp": sm["spark"], "m": sm["fair"], "l": sm["low"], "h": sm["high"],
                   "dr": round(offers / per_day, 1) if offers and per_day else None})   # sin ofertas no hay dato
+    entry.pop("sd", None)
+    if span < 30:
+        entry["sd"] = span
     entry.pop("mw", None)
     entry.pop("us", None)
     if ls["last_sale"]:

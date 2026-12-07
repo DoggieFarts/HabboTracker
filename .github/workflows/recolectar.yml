@@ -83,6 +83,17 @@ jobs:
             python -u prediccion.py --sitio "$sitio_dir" $otro
           done
 
+      - name: Medir salidas de tienda
+        continue-on-error: true   # si falla, la página se publica igual
+        timeout-minutes: 5
+        run: |
+          HOTELS=$(python -c "import json; from pathlib import Path; cfg = json.loads(Path('avisos.json').read_text(encoding='utf-8')); hotels = cfg.get('hoteles') or ([cfg.get('hotel')] if cfg.get('hotel') else ['habbo.es']); print(' '.join(h for h in hotels if h))")
+          set -- $HOTELS
+          for hotel in $HOTELS; do
+            if [ "$hotel" = "$1" ]; then sitio_dir="sitio"; else sitio_dir="sitio/$hotel"; fi
+            python -u salidas.py --sitio "$sitio_dir"
+          done
+
       - name: Publicar la página
         if: always()
         env:
