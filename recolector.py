@@ -240,6 +240,17 @@ def weighted_percentile(pairs: list[tuple[int, int]], q: float) -> int | None:
 MIN_SALE_DAYS_YEAR = 3   # días con ventas en el año para calcular un precio justo de 1 año
 
 
+def is_nft(key: str) -> bool:
+    """Furnis NFT (classname con "nft", p. ej. nft_diamond_painting4): no se compran con créditos y no se rastrean."""
+    return "nft" in key.split(":", 1)[-1].lower()
+
+
+def keep_without_sales(days: dict[str, list], today: date) -> bool:
+    """Un furni sin ventas en 30 días y sin ofertas se guarda si alguna vez se vendió (raros como el Huevo
+    Habberge Dragón): la página lo muestra atenuado con su última venta en vez de esconderlo."""
+    return bool(long_summary(days, today)["last_sale"])
+
+
 def long_summary(days: dict[str, list], today: date) -> dict:
     """Para furnis que casi no se venden (raros): última venta y precio justo con el último año.
     Con solo 30 días, un raro que se vendió hace 6 semanas quedaba sin ningún dato en la página."""
@@ -349,6 +360,8 @@ def run(site: Path, hotel: str, full_scan: bool, config: dict, hotels: list[str]
         print(f"Cambiaste de hotel a {hotel}: empieza un historial nuevo.")
         state, index = {}, {}
     items: dict[str, dict] = index.get("items", {})
+    for key in [k for k in items if is_nft(k)]:
+        items.pop(key)
 
     catalog = refresh_catalog(site, hotel)
     names = {f"{k}:{c}": n for n, c, k in catalog}
@@ -364,7 +377,7 @@ def run(site: Path, hotel: str, full_scan: bool, config: dict, hotels: list[str]
             targets[f"{kind}:{cls}"] = price
 
     # qué consultar hoy: avisos + furnis activos + una rebanada del catálogo
-    all_keys = [f"{k}:{c}" for _, c, k in catalog]
+    all_keys = [key for key in (f"{k}:{c}" for _, c, k in catalog) if not is_nft(key)]
     cursor = int(state.get("cursor", 0))
     full_mode = bool(full_scan or not items or state.get("partial"))
     if full_mode:
@@ -512,12 +525,15 @@ def run(site: Path, hotel: str, full_scan: bool, config: dict, hotels: list[str]
                 continue
             has_trades = any(to_int(h.get("totalSoldItems")) for h in stats.get("history") or [])
             current = to_int(stats.get("currentPrice"))
-            if not (has_trades or current or key in targets or key in items or key in launches):
-                continue  # nunca se ha vendido: no vale la pena guardarlo
             kind, cls = key.split(":", 1)
+            # un raro puede no tener ventas en los 30 días que da Habbo pero sí en el historial guardado
+            known = key in items or (site / "h" / kind / f"{file_name(cls)}.json").exists()
+            if not (has_trades or current or key in targets or known or key in launches):
+                continue  # nunca se ha vendido: no vale la pena guardarlo
             days = merge_history(site, kind, cls, stats, today)
             sm = summarize(days, today)
-            if sm["sold"] == 0 and not current and key not in targets and key not in launches:
+            if (sm["sold"] == 0 and not current and key not in targets and key not in launches
+                    and not keep_without_sales(days, today)):
                 items.pop(key, None)
                 continue
             found_total += 1
