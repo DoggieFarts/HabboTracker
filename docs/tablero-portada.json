@@ -4,8 +4,8 @@
   "decision": "Comprar o vender ahora un furni concreto",
   "refresh": "cada 15 s con el precio en vivo",
   "tiles": [
-    {"metric": "Lo normal", "definition": "MIN(precio justo, mediana 7 días, último día con ventas)", "chart_type": "card", "has_target": true, "comparison_period": "vs precio en vivo", "filters": [], "refresh": "15 s"},
-    {"metric": "Lo normal", "definition": "MAX(precio justo, mediana 7 días)", "chart_type": "card", "has_target": true, "comparison_period": "vs precio en vivo", "filters": [], "refresh": "15 s"},
+    {"metric": "Lo normal por lo bajo", "definition": "MIN(precio justo, mediana 7 días, último día con ventas)", "chart_type": "card", "has_target": true, "comparison_period": "vs precio en vivo", "filters": [], "refresh": "15 s"},
+    {"metric": "Lo normal por lo alto", "definition": "MAX(precio justo, mediana 7 días)", "chart_type": "card", "has_target": true, "comparison_period": "vs precio en vivo", "filters": [], "refresh": "15 s"},
     {"metric": "Precio justo", "definition": "mediana de 30 días pesada por ventas", "chart_type": "card", "has_target": false, "comparison_period": "vs precio actual", "filters": ["categoría"], "refresh": "2 veces al día"},
     {"metric": "Lo más vendido", "definition": "ventas de los últimos 30 días", "chart_type": "card", "has_target": false, "comparison_period": "", "filters": [], "refresh": "2 veces al día"}
   ]

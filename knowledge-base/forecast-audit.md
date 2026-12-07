@@ -17,10 +17,12 @@ Solo lectura: calculado con el kit `forecast_checks.py` sobre ese backtest; no s
 
 ## Por verificar (paste-back)
 - Precisión de las detecciones **en vivo sin confirmar**: guardar cada detección en vivo (fecha, furni, precio) y, a 7 y 30 días, correr `interval_coverage` y `mape_vs_naive` solo con ellas. Queda `unverified` hasta tener esos datos.
-- Métrica de error en escala logarítmica para el número "lo más probable" (el kit solo tiene MAPE). `unverified`.
+- ~~Métrica de error en escala logarítmica para el número "lo más probable"~~ → **corrida el 2026-12-07** (mismo backtest, |log(pronóstico/real)|): 7 d: lo más probable 0.288, regresa a lanzamiento 0.359, se queda en el precio de salida 0.328; 30 d: 0.422, 0.431 y 0.479. Sesgo medio: lo más probable −0.01 (7 d) y +0.02 (30 d); regresa a lanzamiento −0.25 y −0.22. El MAPE premiaba al ingenuo de lanzamiento por quedarse bajo. **Resultado: a 7 días el número sí tiene habilidad; a 30 días no.**
 
 ## Veredicto
-**`hold-pending-checks`** — el rango (80%) y la probabilidad de seguir arriba son honestos y le ganan a "se queda en el precio de hoy", que es la decisión de vender o esperar. Pero el número **"lo más probable"** no le gana a "regresa a su precio de lanzamiento" (7 d empate, 30 d peor), y la detección en vivo se aplica a casos que el backtest no incluye.
+**Actualizado 2026-12-07, después de la métrica logarítmica: `trustworthy` a 7 días; a 30 días solo rango y probabilidad.** La página dejó de mostrar "lo más probable" a 30 días. Sigue pendiente medir las detecciones en vivo (se guardan desde ahora en `salidas_en_vivo.json`).
+
+Veredicto original: **`hold-pending-checks`** — el rango (80%) y la probabilidad de seguir arriba son honestos y le ganan a "se queda en el precio de hoy", que es la decisión de vender o esperar. Pero el número **"lo más probable"** no le gana a "regresa a su precio de lanzamiento" (7 d empate, 30 d peor), y la detección en vivo se aplica a casos que el backtest no incluye.
 
 **Volver a auditar cuando:** haya 30 detecciones en vivo con su resultado a 7 días, o cambie la regla de detección (1.3× / 1.2× / 40 días / 20 ventas al día), o pasen 3 meses (2027-03-07).
 

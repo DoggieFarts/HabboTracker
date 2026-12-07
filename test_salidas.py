@@ -49,5 +49,31 @@ class DetectTest(unittest.TestCase):
         self.assertIsNone(r[-1])                         # 90 días todavía no llegan
 
 
+class LiveLogTest(unittest.TestCase):
+    today = date(2026, 12, 7)
+
+    def test_guarda_solo_la_primera_deteccion(self):
+        log = {}
+        cand = {"room:oso": ["2026-12-04", 57, 235], "room:taza": ["2026-12-01", 4, 22]}
+        nuevos = salidas.log_live_detections(log, cand, {"room:taza": {"p": 5}}, {"room:oso": 88}, self.today)
+        self.assertEqual(nuevos, ["room:oso"])            # 5 < 1.3 × 4: la taza no cuenta
+        self.assertEqual(log["room:oso"]["fuente"], "vivo")
+        salidas.log_live_detections(log, cand, {}, {"room:oso": 95}, date(2026, 12, 8))
+        self.assertEqual(log["room:oso"]["precio"], 88)   # no se reescribe
+
+    def test_mide_a_7_dias_sin_mirar_el_futuro(self):
+        start = date(2026, 10, 1)
+        # 40 salidas anteriores que a 7 días quedaron en 1.2 × lanzamiento
+        events = [{"k": f"room:x{i}", "exit": date(2026, 8, 1) + timedelta(days=i), "r": [1.2] * len(salidas.HORIZONS)}
+                  for i in range(40)]
+        days = history(start, [[60, 10]] * 20)            # el detectado quedó en 60 con lanzamiento 50: 1.2
+        log = {"room:nuevo": {"fecha": start.isoformat(), "precio": 70, "p0": 50, "lanzamiento": "2026-09-28"}}
+        out = salidas.evaluate_live(log, events, lambda k: days, self.today)
+        self.assertEqual(out["guardadas"], 1)
+        self.assertEqual(out["confirmadas"], 0)
+        self.assertEqual(out["7"]["n"], 1)
+        self.assertEqual(out["7"]["direction"], 1.0)      # pronosticó que bajaba de 70 y bajó
+
+
 if __name__ == "__main__":
     unittest.main()

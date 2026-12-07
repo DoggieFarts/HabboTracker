@@ -551,8 +551,8 @@
         <button type="button" class="see-all" data-goto="live">Ver todo</button>
       </div>
       <div class="feature" aria-live="polite">
-        <div class="feature-col"><h3><span class="badge-tag t-gold" style="position:static">Para comprar</span>abajo de lo normal, para revender</h3><div id="now-buy" class="feature-col"></div></div>
-        <div class="feature-col"><h3><span class="badge-tag t-green" style="position:static">Para vender</span>arriba de lo normal y con pocas ofertas, o recién salidos de la tienda que probablemente bajen</h3><div id="now-sell" class="feature-col"></div></div>
+        <div class="feature-col"><h3><span class="badge-tag t-gold" style="position:static">Para comprar</span>abajo de lo normal (por lo bajo), para revender</h3><div id="now-buy" class="feature-col"></div></div>
+        <div class="feature-col"><h3><span class="badge-tag t-green" style="position:static">Para vender</span>arriba de lo normal (por lo alto) y con pocas ofertas, o recién salidos de la tienda que probablemente bajen</h3><div id="now-sell" class="feature-col"></div></div>
       </div>
     </section>
 
@@ -1371,7 +1371,7 @@
         <th scope="col">Furni</th><th scope="col" class="r">Precio</th>${cols.map((c) => `<th scope="col" class="r${hide(c)}">${c[0]}</th>`).join("")}</tr></thead>
       <tbody>${rows.slice(0, 50).map(({ s, sig }) => `<tr data-key="${s.key}" tabindex="0">
         <td><div class="furni-cell"><div class="furni-icon"><img ${iconAttrs(s)} alt=""></div>
-          <div style="min-width:0"><span class="furni-name">${esc(s.name)}</span><span class="furni-key">${sig.exit ? `salió de la tienda · en 7 días ~${fmt(sig.ref)}` : `normal ${fmt(sig.ref)}`}</span></div></div></td>
+          <div style="min-width:0"><span class="furni-name">${esc(s.name)}</span><span class="furni-key">${sig.exit ? `salió de la tienda · en 7 días ~${fmt(sig.ref)}` : `normal ${signal === sellSignal ? "por lo alto" : "por lo bajo"} ${fmt(sig.ref)}`}</span></div></div></td>
         <td class="r"><span class="price-val">${fmt(s.price)}</span></td>
         ${cols.map((c) => `<td class="r${hide(c)}">${c[1](s, sig)}</td>`).join("")}
       </tr>`).join("")}</tbody></table></div>`;
@@ -1442,10 +1442,10 @@
         <span class="pic"><span class="badge-tag ${kind === "buy" ? "t-gold" : "t-green"}">${kind === "buy" ? `+${fmt(g.gain)}` : pct(g.above)}</span><img ${iconAttrs(s)} alt="" width="96" height="96"></span>
         <span style="min-width:0"><span class="big-name">${esc(s.name)}</span>
           <span class="why">${kind === "buy"
-            ? `Lo normal es <b>${fmt(g.ref)}</b>. Si lo revendes ahí ganas <b>${fmt(g.gain)}</b> (${pct(g.pct)}), ya con comisión.`
+            ? `Lo normal (por lo bajo) es <b>${fmt(g.ref)}</b>. Si lo revendes ahí ganas <b>${fmt(g.gain)}</b> (${pct(g.pct)}), ya con comisión.`
             : g.exit
               ? `${s.exit.byPrice ? "Parece que salió" : "Salió"} de la tienda ${exitWhen(s.exit)}. Recibirías <b>${fmt(g.net)}</b> ya con comisión; en 7 días lo más probable es <b>${fmt(g.ref)}</b> (${Math.round(g.up * 100)}% de seguir en ${fmt(s.price)} o más).`
-              : `Recibirías <b>${fmt(g.net)}</b> ya con comisión: ${pct(g.above)} sobre lo normal (${fmt(g.ref)}). Las ofertas bajaron ${pct(-g.drop)} en ${SELL.hours} h.`}</span>
+              : `Recibirías <b>${fmt(g.net)}</b> ya con comisión: ${pct(g.above)} sobre lo normal por lo alto (${fmt(g.ref)}). Las ofertas bajaron ${pct(-g.drop)} en ${SELL.hours} h.`}</span>
           <span class="price">${COIN}${fmt(s.price)}</span></span>
       </button>`).join("");
     };
@@ -1492,14 +1492,14 @@
   });
   function renderSignalLists() {
     renderSignalList("buy-list", "Buen momento para comprar", buySignal, buyScore,
-      `Aparecen aquí cuando revenderlo a lo normal (el menor entre el precio justo, lo que se vendió en los últimos ${SELL.recentDays} días y lo de su último día con ventas), ya sin comisión, deja ${Math.round(BUY.gain * 100)}% y ${BUY.minCredits} créditos o más sobre el precio en vivo.`,
+      `Aparecen aquí cuando revenderlo a lo normal por lo bajo (el menor entre el precio justo, lo que se vendió en los últimos ${SELL.recentDays} días y lo de su último día con ventas), ya sin comisión, deja ${Math.round(BUY.gain * 100)}% y ${BUY.minCredits} créditos o más sobre el precio en vivo.`,
       [["Revendes a", (s, g) => muted(g.resale), true],
        ["Ganancia", (s, g) => `<span class="delta-pill down">+${fmt(g.gain)} (${pct(g.pct)})</span>`],
        ["Ofertas", (s) => `<span class="num">${fmt(s.offers)}</span>`, true]]);
     renderSignalList("sell-list", "Buen momento para vender", sellSignal, sellScore,
-      `Aparecen aquí cuando lo que recibirías al precio en vivo (ya sin comisión) supera lo normal (el mayor entre el precio justo y lo que se vendió en los últimos ${SELL.recentDays} días) por ${Math.round(SELL.above * 100)}% o más, las ofertas abiertas bajaron ${Math.round(SELL.drop * 100)}% o más en ${SELL.hours} h y en el último mes alguien pagó cerca de ese precio. También los recién salidos de la tienda cuyo pronóstico a 7 días dice que lo más probable es que baje.`,
+      `Aparecen aquí cuando lo que recibirías al precio en vivo (ya sin comisión) supera lo normal por lo alto (el mayor entre el precio justo y lo que se vendió en los últimos ${SELL.recentDays} días) por ${Math.round(SELL.above * 100)}% o más, las ofertas abiertas bajaron ${Math.round(SELL.drop * 100)}% o más en ${SELL.hours} h y en el último mes alguien pagó cerca de ese precio. También los recién salidos de la tienda cuyo pronóstico a 7 días dice que lo más probable es que baje.`,
       [["Recibes", (s, g) => muted(g.net), true],
-       ["Arriba de lo normal", (s, g) => `<span class="delta-pill down"${g.exit ? ` title="Contra lo más probable en 7 días (${fmt(g.ref)}); ${Math.round(g.up * 100)}% de seguir en ${fmt(s.price)} o más"` : ""}>${pct(g.above)}${g.exit ? " vs. 7 d" : ""}</span>`],
+       ["Arriba de lo normal (por lo alto)", (s, g) => `<span class="delta-pill down"${g.exit ? ` title="Contra lo más probable en 7 días (${fmt(g.ref)}); ${Math.round(g.up * 100)}% de seguir en ${fmt(s.price)} o más"` : ""}>${pct(g.above)}${g.exit ? " vs. 7 d" : ""}</span>`],
        [`Ofertas (hace ${SELL.hours} h → ahora)`, (s, g) => g.o6 != null && g.drop != null
          ? `<span class="num">${fmt(g.o6)} → ${fmt(s.offers)} <span style="color:${g.drop >= 0 ? "var(--green)" : "var(--muted)"}">(${pct(-g.drop)})</span></span>`
          : `<span class="num">${s.offers != null ? fmt(s.offers) : "—"}</span>`, true]]);
@@ -1544,7 +1544,7 @@
     bb.hidden = !buy;
     if (buy) bb.innerHTML = `<span class="label">Buen momento para comprar</span>
       <span class="value up">Ganas ${fmt(buy.gain)} (${pct(buy.pct)}) revendiéndolo a ${fmt(buy.ref)}</span>
-      <span class="trend">Está a ${fmt(s.price)}. Lo normal, tomado por lo bajo, es ${fmt(buy.ref)}: si lo publicas a ese precio, te quedan ${fmt(buy.resale)} después de la comisión.</span>`;
+      <span class="trend">Está a ${fmt(s.price)}. Lo normal por lo bajo es ${fmt(buy.ref)}: si lo publicas a ese precio, te quedan ${fmt(buy.resale)} después de la comisión.</span>`;
     const sb = $("sell-signal");
     sb.hidden = !sig;
     if (sig) sb.innerHTML = sig.exit
@@ -1552,7 +1552,7 @@
       <span class="value up">Recibes ${fmt(sig.net)}; en 7 días lo más probable es ${fmt(sig.ref)}</span>
       <span class="trend">${s.exit.byPrice ? "Parece que salió" : "Salió"} de la tienda ${exitWhen(s.exit)} y solo ${Math.round(sig.up * 100)}% de los furnis que salieron antes seguían en ${fmt(s.price)} o más a los 7 días.</span>`
       : `<span class="label">Buen momento para vender</span>
-      <span class="value up">Recibes ${fmt(sig.net)} (${pct(sig.above)} sobre lo normal, ${fmt(sig.ref)})</span>
+      <span class="value up">Recibes ${fmt(sig.net)} (${pct(sig.above)} sobre lo normal por lo alto, ${fmt(sig.ref)})</span>
       <span class="trend">Las ofertas abiertas bajaron de ${fmt(sig.o6)} a ${fmt(s.offers)} en ${SELL.hours} h: se están comprando más rápido de lo que se publican.</span>`;
 
     const W = Math.max(280, el.clientWidth), H = el.clientHeight || 200;
@@ -1679,7 +1679,10 @@
   // El pronóstico usa todas las salidas juntas y toma como base el precio de lanzamiento: separar por tipo de
   // furni, tamaño del salto o volumen no le ganó a eso al probarlo sin mirar el futuro (ver salidas.py).
   let exits = null;
-  const EXIT_DAYS = 30;   // mientras salió hace menos de 30 días, su "último mes" mezcla precios de tienda
+  const EXIT_DAYS = 30;
+  // "Lo más probable" solo a 7 días: medido sin mirar el futuro (error en escala logarítmica), a 7 días le gana a
+  // "regresa a su lanzamiento" (0.29 contra 0.36) y a 30 días empata (0.42 contra 0.43). Ver knowledge-base/forecast-audit.md.
+  const POINT_MAX_DAYS = 7;   // mientras salió hace menos de 30 días, su "último mes" mezcla precios de tienda
   async function loadExits() {
     if (exits) return exits;
     try {
@@ -1760,13 +1763,13 @@
         const [text, tone] = exitVerdict(o.up), color = tone === "down" ? "var(--red)" : tone === "up" ? "var(--green)" : "var(--accent)";
         return `<div class="exit-col"><span class="h">En ${o.days} días${info.age ? ` (día ${o.t} desde que salió)` : ""}</span>
           <span class="verdict ${tone}">${text}</span>
-          <dl><dt>Lo más probable</dt><dd>${fmt(o.mid)}</dd>
+          <dl>${o.days <= POINT_MAX_DAYS ? `<dt>Lo más probable</dt><dd>${fmt(o.mid)}</dd>` : ""}
             <dt>Rango probable (80%)</dt><dd>${fmt(o.lo)}–${fmt(o.hi)}</dd>
             ${o.up != null ? `<dt>Que esté en ${fmt(price)} o más</dt><dd style="color:${color}">${Math.round(o.up * 100)}%</dd>` : ""}</dl>
           ${o.up != null ? `<div class="prob-bar" aria-hidden="true"><span style="width:${Math.round(o.up * 100)}%;background:${color}"></span></div>` : ""}
         </div>`;
       }).join("")}</div>
-      <p class="fine">Sale de lo que pasó con ${fmt(cols[0].n)} furnis que salieron de la tienda en los últimos 2 años en este hotel, tomando como base su precio de lanzamiento.
+      <p class="fine">${cols.some((o) => o.days > POINT_MAX_DAYS) ? `A ${cols.at(-1).days} días no se da un número: con las salidas anteriores no acertó más que decir "regresa a su precio de lanzamiento"; el rango y la probabilidad sí. ` : ""}Sale de lo que pasó con ${fmt(cols[0].n)} furnis que salieron de la tienda en los últimos 2 años en este hotel, tomando como base su precio de lanzamiento.
         ${rep["7"] ? `En salidas que no vio, el rango a 7 días contuvo el precio real ${Math.round(rep["7"].coverage80 * 100)}% de las veces${rep["30"] ? ` y el de 30 días, ${Math.round(rep["30"].coverage80 * 100)}%` : ""}.` : ""}
         ${info.byPrice ? `Se dedujo porque la oferta más barata${info.live ? " en vivo" : ""} está 30% o más arriba de su precio de lanzamiento; se confirma cuando el promedio de ventas del día también lo esté. A veces la oferta más barata sube así unas horas antes de que lo quiten de la tienda: si sigue a la venta, venderlo 30% arriba de lo que cuesta nuevo también conviene.` : "La salida se dedujo por el salto de precio: Habbo no publica cuándo quita un furni de la tienda."}
         Es una estimación, no una garantía. <a href="#" data-goto="exits">Ver todas las salidas</a></p>`;
@@ -1822,7 +1825,8 @@
       cuando el precio promedio del día llega a 1.3 veces su precio de lanzamiento (la mediana de sus primeros 3 días con ventas) y al día siguiente sigue arriba, se cuenta como salida.
       Solo cuentan furnis que se vendían al menos ${exits.params?.min_sold ?? 20} veces al día al salir.
       ${rep["7"] ? `Probado sin mirar el futuro, el rango a 7 días contuvo el precio real ${Math.round(rep["7"].coverage80 * 100)}% de las veces y acertó si iba a quedar arriba o abajo del precio del día de la salida ${Math.round(rep["7"].direction * 100)}% de las veces.` : ""}
-      Separar por tipo de furni, tamaño del salto o volumen no mejoró el pronóstico, así que se usan todas las salidas juntas.`;
+      Separar por tipo de furni, tamaño del salto o volumen no mejoró el pronóstico, así que se usan todas las salidas juntas.
+      ${rep.en_vivo ? `Las salidas que se marcan antes por el precio en vivo ("parece que salió") se guardan aparte para medirlas: van ${fmt(rep.en_vivo.guardadas)} guardadas y ${fmt(rep.en_vivo.confirmadas)} confirmadas después${rep.en_vivo["7"] ? `; a 7 días el rango contuvo el precio real ${Math.round(rep.en_vivo["7"].coverage80 * 100)}% de las veces (${rep.en_vivo["7"].n} casos)` : ""}.` : ""}`;
   }
 
   // ---- Pronóstico de 14 días (pronostico.json, lo calcula prediccion.py) ----
