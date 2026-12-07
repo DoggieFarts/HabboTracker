@@ -1,11 +1,22 @@
-# Mercadillo
+# Furnómetro
 
-Rastreador público de precios del Mercadillo de Habbo (por ejemplo `habbo.es` y `habbo.com`). Todo corre gratis en GitHub: Actions consulta los precios y GitHub Pages muestra la página.
+Rastreador público de precios del Mercadillo de Habbo (por ejemplo `habbo.es` y `habbo.com`), solo de furnis que se compran con créditos. Todo corre gratis en GitHub: Actions consulta los precios y GitHub Pages muestra la página en habbomarket.live. Antes se llamaba Mercadillo / HabboTracker.
+
+## El veredicto del Furnómetro
+
+Cada furni lleva un sello con la mascota (una moneda de crédito con un medidor; la aguja apunta hacia donde va el precio):
+
+- **COMPRA** (aguja a la derecha): la misma regla que "buen momento para comprar" (ver abajo), con precio en vivo reciente.
+- **VENDE** (aguja a la izquierda): la misma regla que "buen momento para vender", o un recién salido de la tienda cuyo pronóstico a 7 días dice que lo más probable es que baje (menos de 40% de seguir en su precio, con los mínimos de 10% y 5 créditos). Para este segundo caso basta el precio de la última actualización: el cuadro de la salida de tienda ya lo decía con ese precio.
+- **ESPERA** (aguja al centro): todo lo demás: precio cerca de lo normal, precio justo dudoso, sin precio en vivo reciente o sin ventas recientes.
+
+El sello sale en la ficha (grande, con la razón), en Explorar, en Salidas de tienda y en "Buen momento ahora". En el celular, en las tablas, la mascota va en la esquina del icono del furni.
 
 ## Qué tiene
 
-- **Inicio:** estilo app de compras, en claro. Buscador grande, accesos por categoría (Raros, Ropa, Navidad, Halloween, Club, Menos de 50 créditos; salen del código de cada furni) y filas que se deslizan: "Buen momento ahora" (los 2 mejores para comprar y para vender, en vivo), "Abajo de su precio justo", "Lo más vendido" y "Recién llegados"; al final, el índice del mercado y el estado de los datos. En el celular, barra flotante abajo. Es un sitio de fans y lo dice en la página: no está afiliado a Habbo ni a Sulake.
-- **Explorar:** todos los furnis con ventas, con su precio justo (mediana de 30 días), rango normal, minigráfica de 30 días y días para revender. Buscador de los ~18,000 furnis de cada hotel, con filtro por categoría.
+- **Diseño:** oscuro por defecto y claro con el botón del encabezado (se guarda en el navegador). Letra Geist y cifras en Geist Mono; un solo color de marca, el dorado de los créditos. La ficha de un furni es una página completa.
+- **Inicio:** Buscador grande, accesos por categoría (Raros, Ropa, Navidad, Halloween, Club, Menos de 50 créditos; salen del código de cada furni) y filas que se deslizan: "Buen momento ahora" (los 2 mejores para comprar y para vender, en vivo), "Abajo de su precio justo", "Lo más vendido" y "Recién llegados"; al final, el índice del mercado y el estado de los datos. En el celular, barra flotante abajo. Es un sitio de fans y lo dice en la página: no está afiliado a Habbo ni a Sulake.
+- **Explorar:** todos los furnis con ventas (y los que no se han vendido en 30 días ni tienen ofertas pero sí se vendieron alguna vez, atenuados con su última venta, como el Huevo Habberge Dragón; se ocultan quitando "Incluir sin ventas recientes"), con su precio justo (mediana de 30 días), rango normal, minigráfica de 30 días y días para revender. Buscador de los ~18,000 furnis de cada hotel, con filtro por categoría.
 - **Lanzamientos:** furnis nuevos de los últimos 30 días y cuánto han bajado desde su máximo.
 - **Presupuesto:** arma una lista de compras según tus créditos y en cuánto quieres revender.
 - **Gangas (en vivo):** furnis publicados muy por debajo de su precio justo que se venden lo bastante seguido para revenderlos pronto. Cada visitante ajusta sus filtros (descuento, ganancia, días para revender, ventas por día, precio máximo) y se guardan en su navegador; los valores de inicio salen de `vigia` en `avisos.json`. Los raros sin ventas en el último mes no entran: no hay un precio justo confiable con qué compararlos.
@@ -21,7 +32,7 @@ Rastreador público de precios del Mercadillo de Habbo (por ejemplo `habbo.es` y
 | Archivo | Para qué sirve |
 |---|---|
 | `index.html` | La página. |
-| `recolector.py` | Consulta precios en Habbo. |
+| `recolector.py` | Consulta precios en Habbo. No guarda furnis NFT (código con "nft"): no se compran con créditos. Guarda los que no tienen ventas en 30 días si alguna vez se vendieron. Prueba: `python -m unittest test_recolector`. |
 | `historial.py` | Rellena el historial de 2 años desde habboapi.site. |
 | `prediccion.py` | El radar: calcula señales, prueba los modelos contra el último año y publica recomendaciones solo si le ganan al mercado. Escribe `prediccion.json` y `pronostico.json`. |
 | `salidas.py` | Detecta las salidas de tienda y mide qué pasó con el precio después. Escribe `salidas.json` y guarda las detecciones en vivo en `salidas_en_vivo.json`. Prueba: `python -m unittest test_salidas`. |

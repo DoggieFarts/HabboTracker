@@ -3,46 +3,79 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f5f2ec">
+<meta name="theme-color" content="#0B1016">
 <meta name="description" content="Precios del Mercadillo de Habbo: qué conviene comprar y vender ahora, precio justo, historial de 2 años y precios en vivo.">
-<title>Habbo Market — HabboTracker</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 5' shape-rendering='crispEdges'%3E%3Cpath fill='%238C5E06' d='M1 0h3v5H1zM0 1h5v3H0z'/%3E%3Cpath fill='%23D6961A' d='M1 1h3v3H1z'/%3E%3Cpath fill='%23F6D46B' d='M1 1h1v1H1z'/%3E%3C/svg%3E">
+<title>Furnómetro — precios del Mercadillo de Habbo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%233A2A06' d='M5 0h6v1h-6zM3 1h2v1h-2zM11 1h2v1h-2zM2 2h1v1h-1zM13 2h1v1h-1zM1 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM14 4h1v1h-1zM0 5h1v1h-1zM15 5h1v1h-1zM0 6h1v1h-1zM15 6h1v1h-1zM0 7h1v1h-1zM15 7h1v1h-1zM0 8h1v1h-1zM15 8h1v1h-1zM0 9h1v1h-1zM15 9h1v1h-1zM0 10h1v1h-1zM15 10h1v1h-1zM1 11h1v1h-1zM14 11h1v1h-1zM1 12h1v1h-1zM14 12h1v1h-1zM2 13h1v1h-1zM13 13h1v1h-1zM3 14h2v1h-2zM11 14h2v1h-2zM5 15h6v1h-6z'/%3E%3Cpath fill='%23F2B33D' d='M7 2h2v1h-2zM5 3h6v1h-6zM4 4h3v1h-3zM9 4h3v1h-3zM3 5h2v1h-2zM11 5h2v1h-2zM3 6h1v1h-1zM12 6h1v1h-1zM2 7h2v1h-2zM12 7h2v1h-2zM2 8h1v1h-1zM13 8h1v1h-1zM3 9h10v1h-10zM3 10h2v1h-2zM6 10h4v1h-4zM11 10h2v1h-2zM4 11h1v1h-1zM6 11h4v1h-4zM11 11h1v1h-1zM5 12h6v1h-6z'/%3E%3Cpath fill='%23FFD98A' d='M5 1h6v1h-6zM3 2h4v1h-4zM9 2h1v1h-1zM2 3h3v1h-3zM2 4h2v1h-2zM1 5h2v1h-2zM1 6h2v1h-2zM1 7h1v1h-1zM1 8h1v1h-1zM1 9h2v1h-2zM1 10h1v1h-1z'/%3E%3Cpath fill='%23C98A17' d='M10 2h3v1h-3zM11 3h3v1h-3zM12 4h2v1h-2zM13 5h2v1h-2zM13 6h2v1h-2zM14 7h1v1h-1zM14 8h1v1h-1zM13 9h2v1h-2zM2 10h1v1h-1zM13 10h2v1h-2zM2 11h2v1h-2zM12 11h2v1h-2zM2 12h3v1h-3zM11 12h3v1h-3zM3 13h4v1h-4zM9 13h4v1h-4zM5 14h6v1h-6z'/%3E%3Cpath fill='%23FFF0CD' d='M7 4h2v1h-2zM5 5h6v1h-6zM6 6h6v1h-6zM8 7h4v1h-4zM3 8h2v1h-2zM9 8h4v1h-4z'/%3E%3Cpath fill='%231A1206' d='M4 6h2v1h-2zM4 7h4v1h-4zM5 8h4v1h-4zM5 10h1v1h-1zM10 10h1v1h-1zM5 11h1v1h-1zM10 11h1v1h-1zM7 13h2v1h-2z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script>try { if (localStorage.getItem("tema") === "claro") document.documentElement.dataset.theme = "claro"; } catch (e) {}</script>
 <style>
-  /* Diseño "Tienda": claro, como una app de compras. Fondo crema, tarjetas blancas con el furni en grande,
-     títulos en Outfit y texto en DM Sans (cifras tabulares). Un solo color fuerte por significado:
-     verde = conviene / baja de precio, rojo = caro / sube, oro = créditos y "para comprar". */
+  /* Furnómetro: app de finanzas limpia. Oscuro por defecto y claro a elegir (botón del encabezado).
+     Letra Geist y cifras en Geist Mono. Un solo color de marca, el dorado de los créditos; verde y rojo
+     solo dicen sube/baja y el veredicto (COMPRA verde, VENDE rojo, ESPERA gris). Paneles sin borde. */
   :root {
-    --bg: #f5f2ec;
-    --surface: #ffffff;
-    --surface-2: #faf7f1;      /* hover y fondos suaves dentro de tarjetas */
-    --surface-3: #efe9de;
-    --pic: #f1ece2;            /* fondo del recuadro del furni */
-    --border: #e6e0d4;
-    --border-strong: #d3c9b6;
-    --text: #1c1b19;
-    --muted: #6f6a61;          /* 5.3:1 sobre blanco */
-    --faint: #756e62;          /* 4.9:1 sobre blanco */
-    --accent: #a86c00;         /* oro de los créditos, en versión que se lee sobre claro (4.6:1) */
-    --gold: #c98a12;           /* oro para líneas y gráficas */
-    --gold-soft: #fbefd2;
-    --gold-ink: #7d5200;       /* texto sobre --gold-soft */
-    --green: #11795a;
-    --green-soft: #dff2ea;
-    --red: #c2412d;
-    --red-soft: #fbe6e1;
-    --ink: #1c1b19;            /* botones principales */
-    --font-head: Outfit, 'DM Sans', system-ui, sans-serif;
-    --font-body: 'DM Sans', system-ui, sans-serif;
-    --radius: 18px;
-    --radius-sm: 12px;
-    --shadow: 0 1px 2px rgba(60, 45, 20, .05);
-    --shadow-hover: 0 14px 30px -20px rgba(60, 45, 20, .55);
+    --bg: #0B1016;
+    --surface: #121921;
+    --surface-2: #18212B;      /* hover y fondos suaves dentro de paneles */
+    --surface-3: #1F2935;
+    --pic: #18212B;            /* fondo del recuadro del furni */
+    --border: #222D39;
+    --border-strong: #33414F;
+    --text: #EAF0F5;
+    --muted: #8D9BA9;
+    --faint: #8391A0;
+    --accent: #F2B33D;         /* dorado de los créditos */
+    --gold: #F2B33D;           /* líneas y gráficas */
+    --gold-soft: #2A2110;
+    --gold-ink: #F5C463;
+    --green: #3FCF8E;
+    --green-soft: #10291F;
+    --red: #FF6F61;
+    --red-soft: #2B1517;
+    --ink: #F2B33D;            /* botones principales */
+    --on-ink: #1A1206;
+    --grid: #1A232D;           /* líneas de las gráficas */
+    --cross: rgba(234, 240, 245, .3);
+    --bars: rgba(141, 155, 169, .28);
+    --font-head: Geist, system-ui, sans-serif;
+    --font-body: Geist, system-ui, sans-serif;
+    --font-mono: 'Geist Mono', ui-monospace, monospace;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow: none;
+    --shadow-hover: none;
     --wrap: 1240px;
     --ease: cubic-bezier(0.16, 1, 0.3, 1);
     --z-sticky: 10; --z-nav: 20; --z-overlay: 50;
+    color-scheme: dark;
+  }
+  :root[data-theme="claro"] {
+    --bg: #F4F5F2;
+    --surface: #FFFFFF;
+    --surface-2: #F7F8F5;
+    --surface-3: #ECEEE9;
+    --pic: #F0F1EC;
+    --border: #E2E4DD;
+    --border-strong: #CDD1C8;
+    --text: #14181C;
+    --muted: #5E6670;
+    --faint: #626A74;
+    --accent: #9A6500;
+    --gold: #C98A12;
+    --gold-soft: #FBF0D6;
+    --gold-ink: #7D5200;
+    --green: #0E7A4E;
+    --green-soft: #DDF2E7;
+    --red: #C23A2C;
+    --red-soft: #FBE6E2;
+    --ink: #14181C;
+    --on-ink: #FFFFFF;
+    --grid: #ECEEE8;
+    --cross: rgba(20, 24, 28, .28);
+    --bars: rgba(120, 110, 90, .22);
+    color-scheme: light;
   }
 
   * { box-sizing: border-box; }
@@ -67,7 +100,7 @@
   /* ---------- Encabezado ---------- */
   .site-head {
     position: sticky; top: 0; z-index: var(--z-nav);
-    background: rgba(245, 242, 236, 0.9);
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
     backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid transparent;
     transition: border-color .2s;
@@ -97,7 +130,7 @@
   #live-indicator.offline { background: var(--red-soft); color: var(--red); }
   .pulse { width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: pulse-ring 2s ease-out infinite; }
   #live-indicator.offline .pulse { animation: none; }
-  @keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgba(17, 121, 90, 0.45); } 70%, 100% { box-shadow: 0 0 0 7px rgba(17, 121, 90, 0); } }
+  @keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--green) 45%, transparent); } 70%, 100% { box-shadow: 0 0 0 7px transparent; } }
 
   /* ---------- Barra inferior (celular) ---------- */
   .tabbar { display: none; }
@@ -121,10 +154,10 @@
   .sbox {
     position: relative; display: flex; align-items: center; gap: 12px; max-width: 640px;
     background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-    padding: 4px 8px 4px 18px; box-shadow: 0 10px 30px -18px rgba(60, 45, 20, .35);
+    padding: 4px 8px 4px 18px; box-shadow: none;
     transition: border-color .2s, box-shadow .2s;
   }
-  .sbox:focus-within { border-color: var(--border-strong); box-shadow: 0 0 0 4px var(--surface-3), 0 10px 30px -18px rgba(60, 45, 20, .35); }
+  .sbox:focus-within { border-color: var(--border-strong); box-shadow: 0 0 0 4px var(--surface-3); }
   .sbox > svg { color: var(--muted); flex-shrink: 0; }
   .sbox input { flex: 1; min-width: 0; min-height: 50px; border: 0; outline: none; background: none; font-size: 17px; font-weight: 500; }
   .sbox input::placeholder { color: var(--faint); }
@@ -139,7 +172,7 @@
     transition: border-color .2s, background-color .2s, color .2s;
   }
   .chip-btn:hover { border-color: var(--border-strong); }
-  .chip-btn[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .chip-btn[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
 
   .rail { margin: 0 0 38px; }
   .rail-h { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
@@ -236,7 +269,7 @@
     cursor: pointer; transition: color .2s, background-color .2s, box-shadow .2s;
   }
   .btn-filter:hover { color: var(--text); }
-  .btn-filter[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(60, 45, 20, .18); }
+  .btn-filter[aria-pressed="true"] { background: var(--surface-2); color: var(--text); box-shadow: none; }
 
   .explore-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
   .explore-bar .sbox { flex: 1 1 340px; max-width: 520px; box-shadow: none; border-radius: 99px; }
@@ -270,35 +303,36 @@
   .more-btn { display: block; width: 100%; min-height: 50px; background: transparent; border: none; border-top: 1px solid var(--border); color: var(--text); font-weight: 600; cursor: pointer; transition: background-color .2s; }
   .more-btn:hover { background: var(--surface-2); }
 
-  /* ---------- Panel de detalle ---------- */
-  .overlay { position: fixed; inset: 0; z-index: var(--z-overlay); display: flex; justify-content: flex-end; pointer-events: none; background: rgba(28, 27, 25, 0); transition: background-color .25s; }
-  .overlay.active { background: rgba(28, 27, 25, 0.42); pointer-events: auto; }
-  .detail-panel {
-    width: min(660px, 100%); height: 100%;
-    background: var(--bg);
-    padding: 24px 28px 32px;
-    overflow-y: auto; overscroll-behavior: contain;
-    transform: translateX(100%);
-    transition: transform .3s var(--ease);
-  }
-  .overlay.active .detail-panel { transform: translateX(0); box-shadow: -20px 0 50px -30px rgba(28, 27, 25, .5); }
-  .detail-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 20px; }
-  .detail-title { display: flex; align-items: center; gap: 16px; min-width: 0; }
-  .detail-title .furni-icon { width: 88px; height: 88px; border-radius: 18px; background: var(--surface); border: 1px solid var(--border); }
-  .detail-title .furni-icon img { max-width: 64px; max-height: 64px; }
-  #detail-name { margin: 0 0 2px; font-size: 26px; line-height: 1.1; font-weight: 700; }
-  #detail-key { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
-  .close-btn { width: 44px; height: 44px; flex-shrink: 0; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 99px; color: var(--text); cursor: pointer; transition: background-color .2s; }
+  /* ---------- Ficha del furni: página completa ---------- */
+  .overlay { position: fixed; inset: 0; z-index: var(--z-overlay); background: var(--bg); visibility: hidden; opacity: 0; transition: opacity .2s, visibility 0s .2s; }
+  .overlay.active { visibility: visible; opacity: 1; transition: opacity .2s; }
+  .detail-panel { height: 100%; overflow-y: auto; overscroll-behavior: contain; }
+  .detail-wrap { max-width: var(--wrap); margin: 0 auto; padding: 16px 24px 48px; }
+  .detail-top { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; color: var(--muted); font-size: 13px; }
+  .close-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 8px 14px 8px 10px; background: var(--surface); border: 0; border-radius: 10px; color: var(--text); font-weight: 600; cursor: pointer; transition: background-color .2s; }
   .close-btn:hover { background: var(--surface-3); }
-  .detail-panel .stats-grid { grid-template-columns: 1fr 1fr; margin-bottom: 20px; }
+  .detail-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 24px; align-items: stretch; margin-bottom: 20px; }
+  .detail-title { display: flex; align-items: center; gap: 20px; min-width: 0; }
+  .detail-title .furni-icon { width: 128px; height: 128px; border-radius: 18px; background: radial-gradient(circle at 50% 60%, var(--surface-2), var(--surface)); border: 0; }
+  .detail-title .furni-icon img { max-width: 80px; max-height: 80px; }
+  #detail-name { margin: 0 0 4px; font-size: clamp(26px, 3.2vw, 40px); line-height: 1.05; font-weight: 700; letter-spacing: -0.035em; }
+  #detail-key { color: var(--muted); font: 12.5px var(--font-mono); overflow-wrap: anywhere; }
+  .detail-prices { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 28px; margin-top: 12px; }
+  .detail-prices .label { display: block; font-size: 12px; color: var(--muted); }
+  #detail-price { display: block; font: 600 44px/1 var(--font-mono); letter-spacing: -0.03em; }
+  #detail-price.none { font-size: 22px; line-height: 44px; color: var(--muted); }
+  #detail-fair { display: block; font: 600 20px/1.2 var(--font-mono); }
+  .detail-prices .trend { display: block; max-width: 40ch; font-size: 12px; color: var(--muted); }
+  .detail-cols { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 20px; align-items: start; }
+  .detail-main, .detail-side { min-width: 0; }
+  .detail-side > * { margin-top: 0; }
   .panel-heading { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; margin: 8px 0 12px; }
   .panel-heading h2 { font-size: 18px; font-weight: 700; margin: 0; }
   .chart-container { position: relative; width: 100%; height: 260px; margin-bottom: 24px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
   canvas { width: 100% !important; height: 100% !important; display: block; }
   #chart { cursor: crosshair; touch-action: pan-y; }
-  .chart-tip { position: absolute; pointer-events: none; background: var(--ink); color: #fff; border-radius: 10px; padding: 8px 11px; font-size: 12.5px; line-height: 1.6; white-space: nowrap; font-variant-numeric: tabular-nums; box-shadow: 0 10px 28px rgba(28, 27, 25, 0.3); z-index: 2; }
-  .chart-tip [style*="--muted"] { color: #cfc8bb !important; }
-  .radar-box { background: var(--gold-soft); border-color: #f1dca8; margin-bottom: 20px; }
+  .chart-tip { position: absolute; pointer-events: none; background: var(--surface-3); color: var(--text); border: 1px solid var(--border-strong); border-radius: 10px; padding: 8px 11px; font-size: 12.5px; line-height: 1.6; white-space: nowrap; font-variant-numeric: tabular-nums; box-shadow: none; z-index: 2; }
+  .radar-box { background: var(--gold-soft); border-color: transparent; margin-bottom: 20px; }
   .radar-box .label { color: var(--gold-ink); font-weight: 700; }
   .radar-box p { margin: 6px 0 10px; }
   .radar-box ul { margin: 0; padding-left: 18px; color: var(--muted); }
@@ -319,8 +353,8 @@
   .form-label { display: block; margin-bottom: 8px; color: var(--muted); font-weight: 600; font-size: 14px; }
   .form-input { width: 100%; min-height: 46px; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 14px; font-size: 16px; font-variant-numeric: tabular-nums; outline: none; transition: border-color .2s, box-shadow .2s; }
   .form-input:focus { border-color: var(--border-strong); box-shadow: 0 0 0 4px var(--surface-3); }
-  .btn-submit { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 24px; background: var(--ink); color: #fff; border: none; border-radius: 99px; font-weight: 600; text-decoration: none; cursor: pointer; transition: background-color .2s, transform .1s; }
-  .btn-submit:hover { background: #3a3732; }
+  .btn-submit { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 24px; background: var(--ink); color: var(--on-ink); border: none; border-radius: 10px; font-weight: 600; text-decoration: none; cursor: pointer; transition: filter .2s, transform .1s; }
+  .btn-submit:hover { filter: brightness(1.08); }
   .btn-submit:active { transform: translateY(1px); }
 
   .now-empty { margin: 0; }
@@ -347,10 +381,10 @@
   .intra-chart svg { display: block; width: 100%; height: 100%; overflow: visible; cursor: crosshair; touch-action: pan-y; }
   .intra-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 8px 2px 0; font-size: 12px; color: var(--muted); }
   .intra-legend i { display: inline-block; width: 12px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
-  .sell-box { margin-top: 12px; background: var(--green-soft); border-color: #bfe3d3; }
-  .sell-box .label { color: var(--green); font-weight: 700; }
-  .buy-box { margin-top: 12px; background: var(--gold-soft); border-color: #f1dca8; }
-  .buy-box .label { color: var(--gold-ink); font-weight: 700; }
+  .sell-box { margin-top: 12px; background: var(--red-soft); border-color: transparent; }
+  .sell-box .label { color: var(--red); font-weight: 700; }
+  .buy-box { margin-top: 12px; background: var(--green-soft); border-color: transparent; }
+  .buy-box .label { color: var(--green); font-weight: 700; }
 
   .forecast-box { margin-bottom: 20px; }
   .exit-box { margin-bottom: 24px; }
@@ -391,7 +425,7 @@
   .deal-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 0 20px 16px; }
   .btn-ghost { min-height: 40px; padding: 8px 16px; background: transparent; border: 1px solid var(--border-strong); border-radius: 99px; color: var(--text); font-weight: 600; cursor: pointer; transition: background-color .2s; }
   .btn-ghost:hover { background: var(--surface-3); }
-  .callout { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; margin-bottom: 20px; border-radius: var(--radius-sm); background: var(--gold-soft); color: #4a3a17; font-size: 14px; }
+  .callout { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; margin-bottom: 20px; border-radius: var(--radius-sm); background: var(--gold-soft); color: var(--text); font-size: 14px; }
   .callout svg { flex-shrink: 0; color: var(--gold-ink); margin-top: 2px; }
 
   .empty { padding: 44px 24px; text-align: center; color: var(--muted); }
@@ -413,24 +447,23 @@
       display: flex; position: fixed; z-index: var(--z-nav);
       left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom));
       padding: 6px; gap: 2px;
-      background: var(--ink); border-radius: 22px;
-      box-shadow: 0 14px 34px -14px rgba(28, 27, 25, .6);
+      background: var(--surface); border-radius: 18px;
+      box-shadow: 0 14px 34px -14px rgba(0, 0, 0, .45); border: 1px solid var(--border);
     }
     .tabbar .nav-item {
       flex: 1; min-width: 0; min-height: 52px;
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
       background: none; border: 0; border-radius: 16px;
-      color: #b9b2a5; font-size: 11.5px; font-weight: 600; cursor: pointer;
+      color: var(--muted); font-size: 11.5px; font-weight: 600; cursor: pointer;
     }
     .tabbar .nav-item svg { width: 20px; height: 20px; }
-    .tabbar .nav-item.active, .tabbar .nav-item[aria-expanded="true"] { color: #fff; background: rgba(255, 255, 255, .1); }
+    .tabbar .nav-item.active, .tabbar .nav-item[aria-expanded="true"] { color: var(--text); background: var(--surface-3); }
     .tabbar .nav-item span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-    .tabbar :focus-visible { outline-color: #fff; }
     .more-menu {
       display: grid; position: fixed; z-index: var(--z-nav);
       right: 12px; bottom: calc(86px + env(safe-area-inset-bottom)); min-width: 200px;
       padding: 6px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
-      box-shadow: 0 18px 40px -16px rgba(28, 27, 25, .5);
+      box-shadow: 0 18px 40px -16px rgba(0, 0, 0, .45);
     }
     .more-menu[hidden] { display: none !important; }
     .more-menu .nav-item { min-height: 46px; padding: 10px 14px; text-align: left; background: none; border: 0; border-radius: 12px; font-weight: 600; cursor: pointer; }
@@ -476,7 +509,7 @@
     #live-view .furni-name, #live-view .furni-key { max-width: 11ch; }
     #live-view .furni-cell { gap: 8px; }
     #live-view .market-table th, #live-view .market-table td { padding: 10px 8px; }
-    .detail-panel { padding: 18px 16px calc(24px + env(safe-area-inset-bottom)); box-shadow: none; }
+    .detail-wrap { padding: 12px 16px calc(32px + env(safe-area-inset-bottom)); }
     .detail-title .furni-icon { width: 64px; height: 64px; border-radius: 14px; }
     .detail-title .furni-icon img { max-width: 48px; max-height: 48px; }
     #detail-name { font-size: 22px; }
@@ -494,7 +527,110 @@
     .market-table .furni-icon { display: none; }
     #live-view .furni-name, #live-view .furni-key { max-width: 10ch; }
   }
-  .skip-link { position: fixed; left: 12px; top: -60px; z-index: 1000; padding: 10px 14px; border-radius: 99px; background: var(--ink); color: #fff; font-weight: 600; text-decoration: none; }
+  /* ---------- Furnómetro: piezas propias ---------- */
+  .price, .price-val, .value, .num, .mono, .delta-pill, .badge-tag, .stat-card .value, .radar-card .value, .forecast-grid .v, .exit-col dd { font-family: var(--font-mono); }
+  .stat-card .value, .radar-card .value, .forecast-grid .v { font-weight: 600; }
+  /* paneles sin borde ni sombra: el fondo basta para separarlos */
+  .card, .big, .stat-card, .data-section, .radar-card, .budget-form, .info-row, .chart-container, .intra-chart, .empty-card, .exit-col, .sbox { border-color: transparent; box-shadow: none; }
+  .card:hover, .big:hover, .radar-card:hover { transform: translateY(-2px); box-shadow: none; background: var(--surface-2); }
+  .empty-card { border: 1px dashed var(--border-strong); }
+  .badge-tag, .delta-pill, .chip, .tag, .badge, .status-pill { border-radius: 7px; }
+  .chip-btn, .controls, .btn-filter, .btn-ghost, .hotel-select, .see-all { border-radius: 10px; }
+  .chip-btn { border-color: transparent; background: var(--surface); }
+  .controls { background: var(--surface); }
+  .explore-bar .sbox { border-radius: 12px; background: var(--surface); }
+  .market-table th { background: transparent; }
+  .eyebrow { font: 500 12px var(--font-mono); letter-spacing: .02em; color: var(--muted); }
+  .see-all { text-decoration: none; color: var(--accent); font-weight: 500; }
+  .see-all:hover { text-decoration: underline; }
+
+  /* marca: la mascota es una moneda de crédito con un medidor; la aguja dice el veredicto */
+  .mascota { display: block; image-rendering: pixelated; flex-shrink: 0; }
+  .brand { font: 700 21px/1 var(--font-head); letter-spacing: -0.03em; }
+  .brand svg { width: 32px; height: 32px; }
+
+  /* navegación: texto con subrayado dorado en la sección actual */
+  .top-nav { gap: 22px; margin-left: 12px; }
+  .top-nav .nav-item, .nav-more > .nav-item { min-height: 40px; padding: 8px 0; border-radius: 0; background: none; box-shadow: none; border-bottom: 2px solid transparent; }
+  .top-nav .nav-item:hover { background: none; color: var(--text); }
+  .top-nav .nav-item.active { background: none; box-shadow: none; border-bottom-color: var(--gold); color: var(--text); font-weight: 500; }
+  .nav-more { position: relative; }
+  .nav-more-menu { position: absolute; top: calc(100% + 8px); left: -12px; min-width: 170px; display: grid; padding: 6px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 18px 40px -16px rgba(0, 0, 0, .45); }
+  .nav-more-menu .nav-item { min-height: 40px; padding: 8px 12px; text-align: left; border: 0; border-radius: 8px; }
+  .nav-more-menu .nav-item:hover, .nav-more-menu .nav-item.active { background: var(--surface-2); color: var(--text); }
+  .head-actions { margin-left: auto; }
+  .theme-btn { min-height: 36px; padding: 6px 10px; background: none; border: 0; border-radius: 8px; color: var(--muted); font: 500 12px var(--font-mono); cursor: pointer; }
+  .theme-btn:hover { color: var(--text); background: var(--surface); }
+
+  /* sello del veredicto: igual en todo el sitio */
+  .sello { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px 3px 4px; border-radius: 7px; font: 600 11px var(--font-mono); letter-spacing: .05em; white-space: nowrap; vertical-align: middle; }
+  .sello .mascota { width: 18px; height: 18px; }
+  .s-vende { background: var(--red-soft); color: var(--red); }
+  .s-compra { background: var(--green-soft); color: var(--green); }
+  .s-espera { background: var(--surface-3); color: var(--muted); }
+  .sello-note { display: block; margin-top: 4px; font-size: 12px; color: var(--muted); white-space: normal; }
+  .vblock { border-radius: 18px; padding: 20px 22px; display: grid; grid-template-columns: 88px 1fr; gap: 18px; align-items: center; }
+  .vblock.v-vende { background: var(--red-soft); }
+  .vblock.v-compra { background: var(--green-soft); }
+  .vblock.v-espera { background: var(--surface); }
+  .vblock .mascota { width: 88px; height: 88px; }
+  .verdict-word { font: 800 32px/1 var(--font-head); letter-spacing: -0.02em; }
+  .v-vende .verdict-word { color: var(--red); }
+  .v-compra .verdict-word { color: var(--green); }
+  .v-espera .verdict-word { color: var(--muted); }
+  .verdict-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .verdict-tag { font: 500 11px var(--font-mono); padding: 3px 7px; border-radius: 6px; border: 1px solid currentColor; opacity: .85; }
+  .verdict-why { margin: 8px 0 10px; font-size: 15px; line-height: 1.45; }
+  .verdict-why b { font-family: var(--font-mono); }
+  .verdict-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .verdict-bar span { height: 6px; border-radius: 3px; background: var(--border); }
+  .v-vende .verdict-bar span:nth-child(1) { background: var(--red); }
+  .v-espera .verdict-bar span:nth-child(2) { background: var(--muted); }
+  .v-compra .verdict-bar span:nth-child(3) { background: var(--green); }
+  .verdict-scale { display: flex; justify-content: space-between; margin-top: 5px; font: 11px var(--font-mono); color: var(--muted); }
+
+  /* portada: buscador a la izquierda y cómo leer el veredicto a la derecha */
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 32px; align-items: center; }
+  .guide { background: var(--surface); border-radius: var(--radius); padding: 20px; }
+  .guide-h { display: flex; align-items: center; gap: 14px; margin-bottom: 4px; }
+  .guide-h .mascota { width: 56px; height: 56px; }
+  .guide-h b { display: block; font-size: 16px; }
+  .guide-h span { font-size: 13px; color: var(--muted); }
+  .guide-row { display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: center; padding-top: 12px; margin-top: 12px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); line-height: 1.4; }
+  .big-name .sello { margin-left: 8px; vertical-align: 3px; }
+
+  /* Explorar: furnis sin ventas recientes, atenuados */
+  .dormant-toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--muted); cursor: pointer; }
+  .dormant-toggle input { accent-color: var(--gold); width: 16px; height: 16px; }
+  .market-table tr.dormant { opacity: .6; }
+  .furni-icon { position: relative; }
+  .v-dot { display: none; position: absolute; right: -5px; bottom: -5px; width: 18px; height: 18px; border-radius: 5px; padding: 1px; background: var(--surface); }
+  .v-dot .mascota { width: 16px; height: 16px; }
+
+  .detail-side .exit-cols, .detail-side .forecast-grid { grid-template-columns: 1fr 1fr; }
+  .detail-side .stats-grid { grid-template-columns: 1fr !important; }
+  .detail-side .exit-cols { grid-template-columns: 1fr; }
+  @media (max-width: 1100px) { .top-nav { gap: 16px; } }
+  @media (max-width: 960px) {
+    .nav-more { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .detail-hero { grid-template-columns: 1fr; }
+    .detail-cols { display: flex; flex-direction: column; gap: 0; }
+    .detail-main, .detail-side { display: contents; }
+    #exit-box { order: 1; } .detail-main > .panel-heading { order: 2; } .chart-container { order: 3; }
+    #intra-box { order: 4; } #forecast-box { order: 5; } #radar-box { order: 6; } #detail-extra { order: 7; }
+  }
+  @media (max-width: 767px) {
+    .vblock { grid-template-columns: 56px 1fr; padding: 16px; gap: 12px; }
+    .vblock .mascota { width: 56px; height: 56px; }
+    .verdict-word { font-size: 26px; }
+    #detail-price { font-size: 36px; }
+    .detail-title { gap: 14px; }
+    .v-dot { display: block; }
+    #exits-recent .delta-pill { font-size: 11.5px; padding: 3px 6px; }
+    .theme-btn { padding: 6px; }
+  }
+  .skip-link { position: fixed; left: 12px; top: -60px; z-index: 1000; padding: 10px 14px; border-radius: 99px; background: var(--ink); color: var(--on-ink); font-weight: 600; text-decoration: none; }
   .skip-link:focus { top: 12px; }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
@@ -506,25 +642,31 @@
 
 <header class="site-head" id="site-head">
   <div class="head-in">
-    <a href="./" class="brand">
-      <svg viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="#8C5E06" d="M1 0h3v5H1zM0 1h5v3H0z"/><path fill="#D6961A" d="M1 1h3v3H1z"/><path fill="#F6D46B" d="M1 1h1v1H1z"/></svg>
-      <span>HabboTracker</span><small id="hotel-sub">Mercadillo</small>
+    <a href="./" class="brand" aria-label="Furnómetro, inicio">
+      <svg class="mascota" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#3A2A06" d="M5 0h6v1h-6zM3 1h2v1h-2zM11 1h2v1h-2zM2 2h1v1h-1zM13 2h1v1h-1zM1 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM14 4h1v1h-1zM0 5h1v1h-1zM15 5h1v1h-1zM0 6h1v1h-1zM15 6h1v1h-1zM0 7h1v1h-1zM15 7h1v1h-1zM0 8h1v1h-1zM15 8h1v1h-1zM0 9h1v1h-1zM15 9h1v1h-1zM0 10h1v1h-1zM15 10h1v1h-1zM1 11h1v1h-1zM14 11h1v1h-1zM1 12h1v1h-1zM14 12h1v1h-1zM2 13h1v1h-1zM13 13h1v1h-1zM3 14h2v1h-2zM11 14h2v1h-2zM5 15h6v1h-6z"/><path fill="#F2B33D" d="M7 2h2v1h-2zM5 3h6v1h-6zM4 4h3v1h-3zM9 4h3v1h-3zM3 5h2v1h-2zM11 5h2v1h-2zM3 6h1v1h-1zM12 6h1v1h-1zM2 7h2v1h-2zM12 7h2v1h-2zM2 8h1v1h-1zM13 8h1v1h-1zM3 9h10v1h-10zM3 10h2v1h-2zM6 10h4v1h-4zM11 10h2v1h-2zM4 11h1v1h-1zM6 11h4v1h-4zM11 11h1v1h-1zM5 12h6v1h-6z"/><path fill="#FFD98A" d="M5 1h6v1h-6zM3 2h4v1h-4zM9 2h1v1h-1zM2 3h3v1h-3zM2 4h2v1h-2zM1 5h2v1h-2zM1 6h2v1h-2zM1 7h1v1h-1zM1 8h1v1h-1zM1 9h2v1h-2zM1 10h1v1h-1z"/><path fill="#C98A17" d="M10 2h3v1h-3zM11 3h3v1h-3zM12 4h2v1h-2zM13 5h2v1h-2zM13 6h2v1h-2zM14 7h1v1h-1zM14 8h1v1h-1zM13 9h2v1h-2zM2 10h1v1h-1zM13 10h2v1h-2zM2 11h2v1h-2zM12 11h2v1h-2zM2 12h3v1h-3zM11 12h3v1h-3zM3 13h4v1h-4zM9 13h4v1h-4zM5 14h6v1h-6z"/><path fill="#FFF0CD" d="M7 4h2v1h-2zM5 5h6v1h-6zM6 6h6v1h-6zM8 7h4v1h-4zM3 8h2v1h-2zM9 8h4v1h-4z"/><path fill="#1A1206" d="M4 6h2v1h-2zM4 7h4v1h-4zM5 8h4v1h-4zM5 10h1v1h-1zM10 10h1v1h-1zM5 11h1v1h-1zM10 11h1v1h-1zM7 13h2v1h-2z"/></svg>
+      <span>Furnómetro</span><small id="hotel-sub">habbo.es</small>
     </a>
     <nav class="top-nav nav-group" aria-label="Secciones">
       <button class="nav-item active" data-view="home" aria-current="page">Inicio</button>
       <button class="nav-item" data-view="market">Explorar</button>
       <button class="nav-item" data-view="live">En vivo</button>
       <button class="nav-item" data-view="deals">Gangas</button>
-      <button class="nav-item" data-view="radar">Radar</button>
-      <button class="nav-item" data-view="launches">Nuevos</button>
-      <button class="nav-item" data-view="exits">Salidas</button>
+      <button class="nav-item" data-view="exits">Salidas de tienda</button>
       <button class="nav-item" data-view="budget">Inversor</button>
+      <div class="nav-more">
+        <button class="nav-item" id="nav-more-btn" aria-expanded="false" aria-controls="nav-more-menu">Más ▾</button>
+        <div class="nav-more-menu" id="nav-more-menu" hidden>
+          <button class="nav-item" data-view="radar">Radar</button>
+          <button class="nav-item" data-view="launches">Nuevos</button>
+        </div>
+      </div>
     </nav>
     <div class="head-actions">
       <div id="live-indicator" class="status-pill" role="status" hidden>
         <span class="pulse" aria-hidden="true"></span>
         <span>En vivo</span>
       </div>
+      <button type="button" class="theme-btn" id="theme-btn" aria-label="Cambiar a tema claro">Oscuro ▾</button>
     </div>
   </div>
 </header>
@@ -533,8 +675,9 @@
   <!-- Inicio -->
   <section id="home-view" class="view-content active" aria-labelledby="home-h">
     <div class="hero">
+      <div>
       <p class="eyebrow" id="hotel-name">Habbo</p>
-      <h1 id="home-h">¿Qué furni quieres comprar o vender?</h1>
+      <h1 id="home-h">Cuánto vale tu furni y si conviene venderlo</h1>
       <p id="market-title">Cargando el mercado…</p>
       <form class="sbox" role="search" id="home-search" action="#" onsubmit="return false">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-5-5"/></svg>
@@ -543,6 +686,14 @@
         <kbd aria-hidden="true">/</kbd>
       </form>
       <div class="chips" id="home-cats" role="group" aria-label="Categorías"></div>
+      </div>
+      <aside class="guide" aria-labelledby="guide-h">
+        <div class="guide-h"><svg class="mascota" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#3A2A06" d="M5 0h6v1h-6zM3 1h2v1h-2zM11 1h2v1h-2zM2 2h1v1h-1zM13 2h1v1h-1zM1 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM14 4h1v1h-1zM0 5h1v1h-1zM15 5h1v1h-1zM0 6h1v1h-1zM15 6h1v1h-1zM0 7h1v1h-1zM15 7h1v1h-1zM0 8h1v1h-1zM15 8h1v1h-1zM0 9h1v1h-1zM15 9h1v1h-1zM0 10h1v1h-1zM15 10h1v1h-1zM1 11h1v1h-1zM14 11h1v1h-1zM1 12h1v1h-1zM14 12h1v1h-1zM2 13h1v1h-1zM13 13h1v1h-1zM3 14h2v1h-2zM11 14h2v1h-2zM5 15h6v1h-6z"/><path fill="#F2B33D" d="M7 2h2v1h-2zM5 3h6v1h-6zM4 4h3v1h-3zM9 4h3v1h-3zM3 5h2v1h-2zM11 5h2v1h-2zM3 6h1v1h-1zM12 6h1v1h-1zM2 7h2v1h-2zM12 7h2v1h-2zM2 8h1v1h-1zM13 8h1v1h-1zM3 9h10v1h-10zM3 10h2v1h-2zM6 10h4v1h-4zM11 10h2v1h-2zM4 11h1v1h-1zM6 11h4v1h-4zM11 11h1v1h-1zM5 12h6v1h-6z"/><path fill="#FFD98A" d="M5 1h6v1h-6zM3 2h4v1h-4zM9 2h1v1h-1zM2 3h3v1h-3zM2 4h2v1h-2zM1 5h2v1h-2zM1 6h2v1h-2zM1 7h1v1h-1zM1 8h1v1h-1zM1 9h2v1h-2zM1 10h1v1h-1z"/><path fill="#C98A17" d="M10 2h3v1h-3zM11 3h3v1h-3zM12 4h2v1h-2zM13 5h2v1h-2zM13 6h2v1h-2zM14 7h1v1h-1zM14 8h1v1h-1zM13 9h2v1h-2zM2 10h1v1h-1zM13 10h2v1h-2zM2 11h2v1h-2zM12 11h2v1h-2zM2 12h3v1h-3zM11 12h3v1h-3zM3 13h4v1h-4zM9 13h4v1h-4zM5 14h6v1h-6z"/><path fill="#FFF0CD" d="M5 5h2v1h-2zM9 5h2v1h-2zM4 6h3v1h-3zM9 6h3v1h-3zM4 7h3v1h-3zM9 7h3v1h-3zM3 8h4v1h-4zM9 8h4v1h-4z"/><path fill="#1A1206" d="M7 4h2v1h-2zM7 5h2v1h-2zM7 6h2v1h-2zM7 7h2v1h-2zM7 8h2v1h-2zM5 10h1v1h-1zM10 10h1v1h-1zM5 11h1v1h-1zM10 11h1v1h-1zM7 13h2v1h-2z"/></svg>
+          <div><b id="guide-h">Así lee el Furnómetro</b><span>La aguja apunta hacia donde va el precio.</span></div></div>
+        <div class="guide-row"><span id="guide-compra"></span><span>Está abajo de lo normal y alcanza para revender con ganancia, ya con la comisión.</span></div>
+        <div class="guide-row"><span id="guide-vende"></span><span>Está arriba de lo normal, o salió de la tienda y lo más probable es que baje.</span></div>
+        <div class="guide-row"><span id="guide-espera"></span><span>Precio normal, o no hay precio en vivo reciente para decidir. Mejor esperar.</span></div>
+      </aside>
     </div>
 
     <section class="rail" aria-labelledby="now-h">
@@ -551,8 +702,8 @@
         <button type="button" class="see-all" data-goto="live">Ver todo</button>
       </div>
       <div class="feature" aria-live="polite">
-        <div class="feature-col"><h3><span class="badge-tag t-gold" style="position:static">Para comprar</span>abajo de lo normal (por lo bajo), para revender</h3><div id="now-buy" class="feature-col"></div></div>
-        <div class="feature-col"><h3><span class="badge-tag t-green" style="position:static">Para vender</span>arriba de lo normal (por lo alto) y con pocas ofertas, o recién salidos de la tienda que probablemente bajen</h3><div id="now-sell" class="feature-col"></div></div>
+        <div class="feature-col"><h3><span class="badge-tag t-green" style="position:static">Para comprar</span>abajo de lo normal (por lo bajo), para revender</h3><div id="now-buy" class="feature-col"></div></div>
+        <div class="feature-col"><h3><span class="badge-tag t-red" style="position:static">Para vender</span>arriba de lo normal (por lo alto) y con pocas ofertas, o recién salidos de la tienda que probablemente bajen</h3><div id="now-sell" class="feature-col"></div></div>
       </div>
     </section>
 
@@ -638,7 +789,8 @@
         <button class="btn-filter" data-sort="price">Precio</button>
       </div>
     </div>
-    <div class="explore-bar"><div class="chips" id="cats" role="group" aria-label="Categorías"></div></div>
+    <div class="explore-bar"><div class="chips" id="cats" role="group" aria-label="Categorías"></div>
+      <label class="dormant-toggle"><input type="checkbox" id="dormant" checked> Incluir sin ventas recientes</label></div>
     <p class="result-note" id="result-note" aria-live="polite"></p>
     <div class="data-section">
       <div class="table-scroll">
@@ -651,6 +803,7 @@
               <th scope="col" class="col-spark">30 días</th>
               <th scope="col" class="r">vs justo</th>
               <th scope="col" class="r col-hide-sm">Ventas/mes</th>
+              <th scope="col" class="col-hide-sm">Veredicto</th>
             </tr>
           </thead>
           <tbody id="list"></tbody>
@@ -815,80 +968,83 @@
 <div class="more-menu nav-group" id="more-menu" hidden>
   <button class="nav-item" data-view="radar">Radar</button>
   <button class="nav-item" data-view="launches">Nuevos</button>
-  <button class="nav-item" data-view="exits">Salidas</button>
+  <button class="nav-item" data-view="exits">Salidas de tienda</button>
   <button class="nav-item" data-view="budget">Inversor</button>
 </div>
 
-<!-- Detalle de un furni -->
+<!-- Ficha de un furni (página completa) -->
 <div class="overlay" id="overlay" inert>
   <div class="detail-panel" role="dialog" aria-modal="true" aria-labelledby="detail-name">
-    <div class="detail-header">
+   <div class="detail-wrap">
+    <div class="detail-top">
+      <button class="close-btn" id="back" aria-label="Volver">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Volver
+      </button>
+      <span id="detail-crumb"></span>
+    </div>
+
+    <div class="detail-hero">
       <div class="detail-title">
         <div class="furni-icon"><img id="detail-icon" alt="" style="visibility:hidden"></div>
         <div style="min-width:0">
           <h2 id="detail-name">Furni</h2>
           <span id="detail-key">—</span>
+          <div class="detail-prices">
+            <div><span class="label">Oferta más barata</span><span id="detail-price">—</span></div>
+            <div><span class="label">Precio justo</span><span id="detail-fair">—</span></div>
+          </div>
+          <span class="trend" id="detail-fair-note" hidden></span>
         </div>
       </div>
-      <button class="close-btn" id="back" aria-label="Cerrar detalle">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-      </button>
+      <div id="detail-verdict"></div>
     </div>
 
-    <div class="stats-grid">
-      <div class="stat-card">
-        <span class="label">Precio actual</span>
-        <span class="value" id="detail-price">—</span>
+    <div class="detail-cols">
+      <div class="detail-main">
+        <div class="panel-heading">
+          <h2>Historial de precios</h2>
+          <div class="controls" id="range" role="group" aria-label="Periodo">
+            <button class="btn-filter" data-days="7" aria-pressed="true">7d</button>
+            <button class="btn-filter" data-days="30">30d</button>
+            <button class="btn-filter" data-days="90">90d</button>
+            <button class="btn-filter" data-days="365">1a</button>
+            <button class="btn-filter" data-days="0">Todo</button>
+          </div>
+        </div>
+
+        <div class="chart-container">
+          <canvas id="chart" role="img" aria-label="Gráfica del precio medio por día"></canvas>
+          <div id="chart-tip" class="chart-tip" hidden></div>
+        </div>
+
+        <div id="intra-box" class="intra-box" hidden>
+          <div class="panel-heading">
+            <h2>Últimas 48 horas</h2>
+            <span class="note" id="intra-note"></span>
+          </div>
+          <div id="intra-chart" class="intra-chart"></div>
+          <div class="intra-legend">
+            <span><i style="background:var(--gold)"></i>Oferta más barata cada 5 min</span>
+            <span><i style="background:var(--bars);height:8px"></i>Ofertas abiertas</span>
+            <span><i style="background:var(--muted);height:1px"></i>Precio justo</span>
+          </div>
+          <div id="buy-signal" class="stat-card buy-box" hidden></div>
+          <div id="sell-signal" class="stat-card sell-box" hidden></div>
+        </div>
       </div>
-      <div class="stat-card">
-        <span class="label">Precio justo</span>
-        <span class="value" id="detail-fair">—</span>
-        <span class="trend" id="detail-fair-note" hidden></span>
-      </div>
+
+      <aside class="detail-side">
+        <div id="exit-box" class="stat-card exit-box" hidden></div>
+        <div id="forecast-box" class="stat-card forecast-box" hidden></div>
+        <div id="radar-box" class="stat-card radar-box" hidden>
+          <span class="label">Radar</span>
+          <p><strong></strong></p>
+          <ul></ul>
+        </div>
+        <div id="detail-extra"></div>
+      </aside>
     </div>
-
-    <div id="exit-box" class="stat-card exit-box" hidden></div>
-
-    <div class="panel-heading">
-      <h2>Historial de precios</h2>
-      <div class="controls" id="range" role="group" aria-label="Periodo">
-        <button class="btn-filter" data-days="7" aria-pressed="true">7d</button>
-        <button class="btn-filter" data-days="30">30d</button>
-        <button class="btn-filter" data-days="90">90d</button>
-        <button class="btn-filter" data-days="365">1a</button>
-        <button class="btn-filter" data-days="0">Todo</button>
-      </div>
-    </div>
-
-    <div class="chart-container">
-      <canvas id="chart" role="img" aria-label="Gráfica del precio medio por día"></canvas>
-      <div id="chart-tip" class="chart-tip" hidden></div>
-    </div>
-
-    <div id="intra-box" class="intra-box" hidden>
-      <div class="panel-heading">
-        <h2>Últimas 48 horas</h2>
-        <span class="note" id="intra-note"></span>
-      </div>
-      <div id="intra-chart" class="intra-chart"></div>
-      <div class="intra-legend">
-        <span><i style="background:var(--gold)"></i>Oferta más barata cada 5 min</span>
-        <span><i style="background:var(--surface-3);height:8px"></i>Ofertas abiertas</span>
-        <span><i style="background:var(--muted);height:1px"></i>Precio justo</span>
-      </div>
-      <div id="buy-signal" class="stat-card buy-box" hidden></div>
-      <div id="sell-signal" class="stat-card sell-box" hidden></div>
-    </div>
-
-    <div id="forecast-box" class="stat-card forecast-box" hidden></div>
-
-    <div id="radar-box" class="stat-card radar-box" hidden>
-      <span class="label">Radar</span>
-      <p><strong></strong></p>
-      <ul></ul>
-    </div>
-
-    <div id="detail-extra" style="margin-top:20px;"></div>
+   </div>
   </div>
 </div>
 
@@ -1021,10 +1177,11 @@
     // delta 0 (precio igual al justo) es un dato válido: "0%", no "sin justo"
     const deltaText = s.exit ? "salió" : s.fairIssue && !s.mw && s.delta != null ? "dudoso"
       : s.delta != null ? pct(s.delta) : !s.price ? "—" : "sin justo";
-    return `<tr data-key="${s.key}" tabindex="0">
+    const v = verdictOf(s);
+    return `<tr data-key="${s.key}" tabindex="0"${isDormant(s) ? ' class="dormant"' : ""}>
       <td>
         <div class="furni-cell">
-          <div class="furni-icon"><img ${iconAttrs(s)} alt="" loading="lazy" width="32" height="32"></div>
+          <div class="furni-icon"><img ${iconAttrs(s)} alt="" loading="lazy" width="32" height="32"><span class="v-dot" title="${VWORD[v.k]}">${mascotSvg(v.k)}</span></div>
           <div style="min-width:0"><span class="furni-name">${esc(s.name)}</span><span class="furni-key">${esc(s.c)}</span></div>
         </div>
       </td>
@@ -1033,13 +1190,15 @@
       <td class="col-spark">${sparkSvg(s.spark)}</td>
       <td class="r"><span class="delta-pill ${deltaClass}"${s.fairIssue ? ` title="${esc(s.fairIssue)}"` : ""}>${deltaText}</span></td>
       <td class="r col-hide-sm"><span class="num">${fmt(s.sold)}</span></td>
+      <td class="col-hide-sm">${selloHtml(v.k, verdictNote(s, v))}</td>
     </tr>`;
   }
 
   function renderList() {
     const q = $("q").value.trim().toLowerCase();
     const cat = CATS.find((c) => c[0] === catMode);
-    let rows = all.filter((s) => (!q || s.q.includes(q)) && (!cat || !cat[2] || cat[2](s)));
+    const dormant = $("dormant").checked;
+    let rows = all.filter((s) => (!q || s.q.includes(q)) && (!cat || !cat[2] || cat[2](s)) && (dormant || !isDormant(s)));
     if (sortMode === "sold") rows.sort((a, b) => b.sold - a.sold);
     if (sortMode === "price") rows.sort((a, b) => (b.price || 0) - (a.price || 0));
     // los de precio justo dudoso van al final: si no, un justo inventado (−99%) encabezaba la lista
@@ -1050,7 +1209,7 @@
     $("more").hidden = shown >= rows.length;
     $("result-note").textContent = `${fmt(rows.length)} ${rows.length === 1 ? "furni" : "furnis"}` +
       (cat && cat[0] ? ` en ${cat[1]}` : "") + (q ? ` con “${$("q").value.trim()}”` : "");
-    if (!rows.length) $("list").innerHTML = `<tr><td colspan="6" class="empty"><strong>Nada por aquí</strong>Prueba con otra palabra o quita la categoría.</td></tr>`;
+    if (!rows.length) $("list").innerHTML = `<tr><td colspan="7" class="empty"><strong>Nada por aquí</strong>Prueba con otra palabra o quita la categoría.</td></tr>`;
     
     const opportunities = all.filter(s => s.fairOk && s.delta && s.delta < -0.15).length;
     $("opportunity-count").textContent = opportunities;
@@ -1338,13 +1497,14 @@
     return { net, ref, above, drop, o6 };
   }
   // Recién salido de la tienda: "lo normal" de antes ya no aplica; la referencia es lo más probable en 7 días.
-  function exitSellSignal(s) {
-    if (!s || !s.exit || !exits || !live || !s.price || !s.liveAt || Date.now() - s.liveAt > SELL.maxAgeMin * 60000) return null;
+  function exitSellSignal(s, fresh = true) {
+    if (!s || !s.exit || !exits || !s.price) return null;
+    if (fresh && (!live || !s.liveAt || Date.now() - s.liveAt > SELL.maxAgeMin * 60000)) return null;
     const o = exitOutlook(s.exit, s.price, 7);
     if (!o || o.up == null || o.up >= SELL.exitMaxUp) return null;
     const net = Math.round(s.price * (1 - feeRate())), ref = o.mid;
     if (net - ref < SELL.minCredits || net / ref - 1 < SELL.above) return null;
-    const o6 = live.offers_6h ? live.offers_6h[s.key] : null;
+    const o6 = live && live.offers_6h ? live.offers_6h[s.key] : null;
     return { exit: true, net, ref, above: net / ref - 1, up: o.up, o6, drop: o6 && s.offers != null ? 1 - s.offers / o6 : null };
   }
 
@@ -1382,6 +1542,60 @@
 
   // ---- Portada (Inicio) ----
   const COIN = '<svg class="coin" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="#8C5E06" d="M1 0h3v5H1zM0 1h5v3H0z"/><path fill="#D6961A" d="M1 1h3v3H1z"/><path fill="#F6D46B" d="M1 1h1v1H1z"/></svg>';
+  // ---- Furnómetro: mascota, sello del veredicto y colores de las gráficas ----
+  // La mascota es una moneda de crédito con un medidor: la aguja apunta a la izquierda (baja), arriba o a la derecha (sube).
+  const MASC = {"vende": "<path fill=\"#3A2A06\" d=\"M5 0h6v1h-6zM3 1h2v1h-2zM11 1h2v1h-2zM2 2h1v1h-1zM13 2h1v1h-1zM1 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM14 4h1v1h-1zM0 5h1v1h-1zM15 5h1v1h-1zM0 6h1v1h-1zM15 6h1v1h-1zM0 7h1v1h-1zM15 7h1v1h-1zM0 8h1v1h-1zM15 8h1v1h-1zM0 9h1v1h-1zM15 9h1v1h-1zM0 10h1v1h-1zM15 10h1v1h-1zM1 11h1v1h-1zM14 11h1v1h-1zM1 12h1v1h-1zM14 12h1v1h-1zM2 13h1v1h-1zM13 13h1v1h-1zM3 14h2v1h-2zM11 14h2v1h-2zM5 15h6v1h-6z\"/><path fill=\"#F2B33D\" d=\"M7 2h2v1h-2zM5 3h6v1h-6zM4 4h3v1h-3zM9 4h3v1h-3zM3 5h2v1h-2zM11 5h2v1h-2zM3 6h1v1h-1zM12 6h1v1h-1zM2 7h2v1h-2zM12 7h2v1h-2zM2 8h1v1h-1zM13 8h1v1h-1zM3 9h10v1h-10zM3 10h2v1h-2zM6 10h4v1h-4zM11 10h2v1h-2zM4 11h1v1h-1zM6 11h4v1h-4zM11 11h1v1h-1zM5 12h6v1h-6z\"/><path fill=\"#FFD98A\" d=\"M5 1h6v1h-6zM3 2h4v1h-4zM9 2h1v1h-1zM2 3h3v1h-3zM2 4h2v1h-2zM1 5h2v1h-2zM1 6h2v1h-2zM1 7h1v1h-1zM1 8h1v1h-1zM1 9h2v1h-2zM1 10h1v1h-1z\"/><path fill=\"#C98A17\" d=\"M10 2h3v1h-3zM11 3h3v1h-3zM12 4h2v1h-2zM13 5h2v1h-2zM13 6h2v1h-2zM14 7h1v1h-1zM14 8h1v1h-1zM13 9h2v1h-2zM2 10h1v1h-1zM13 10h2v1h-2zM2 11h2v1h-2zM12 11h2v1h-2zM2 12h3v1h-3zM11 12h3v1h-3zM3 13h4v1h-4zM9 13h4v1h-4zM5 14h6v1h-6z\"/><path fill=\"#FFF0CD\" d=\"M7 4h2v1h-2zM5 5h6v1h-6zM6 6h6v1h-6zM8 7h4v1h-4zM3 8h2v1h-2zM9 8h4v1h-4z\"/><path fill=\"#1A1206\" d=\"M4 6h2v1h-2zM4 7h4v1h-4zM5 8h4v1h-4zM5 10h1v1h-1zM10 10h1v1h-1zM5 11h1v1h-1zM10 11h1v1h-1zM7 13h2v1h-2z\"/>", "espera": "<path fill=\"#3A2A06\" d=\"M5 0h6v1h-6zM3 1h2v1h-2zM11 1h2v1h-2zM2 2h1v1h-1zM13 2h1v1h-1zM1 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM14 4h1v1h-1zM0 5h1v1h-1zM15 5h1v1h-1zM0 6h1v1h-1zM15 6h1v1h-1zM0 7h1v1h-1zM15 7h1v1h-1zM0 8h1v1h-1zM15 8h1v1h-1zM0 9h1v1h-1zM15 9h1v1h-1zM0 10h1v1h-1zM15 10h1v1h-1zM1 11h1v1h-1zM14 11h1v1h-1zM1 12h1v1h-1zM14 12h1v1h-1zM2 13h1v1h-1zM13 13h1v1h-1zM3 14h2v1h-2zM11 14h2v1h-2zM5 15h6v1h-6z\"/><path fill=\"#F2B33D\" d=\"M7 2h2v1h-2zM5 3h6v1h-6zM4 4h3v1h-3zM9 4h3v1h-3zM3 5h2v1h-2zM11 5h2v1h-2zM3 6h1v1h-1zM12 6h1v1h-1zM2 7h2v1h-2zM12 7h2v1h-2zM2 8h1v1h-1zM13 8h1v1h-1zM3 9h10v1h-10zM3 10h2v1h-2zM6 10h4v1h-4zM11 10h2v1h-2zM4 11h1v1h-1zM6 11h4v1h-4zM11 11h1v1h-1zM5 12h6v1h-6z\"/><path fill=\"#FFD98A\" d=\"M5 1h6v1h-6zM3 2h4v1h-4zM9 2h1v1h-1zM2 3h3v1h-3zM2 4h2v1h-2zM1 5h2v1h-2zM1 6h2v1h-2zM1 7h1v1h-1zM1 8h1v1h-1zM1 9h2v1h-2zM1 10h1v1h-1z\"/><path fill=\"#C98A17\" d=\"M10 2h3v1h-3zM11 3h3v1h-3zM12 4h2v1h-2zM13 5h2v1h-2zM13 6h2v1h-2zM14 7h1v1h-1zM14 8h1v1h-1zM13 9h2v1h-2zM2 10h1v1h-1zM13 10h2v1h-2zM2 11h2v1h-2zM12 11h2v1h-2zM2 12h3v1h-3zM11 12h3v1h-3zM3 13h4v1h-4zM9 13h4v1h-4zM5 14h6v1h-6z\"/><path fill=\"#FFF0CD\" d=\"M5 5h2v1h-2zM9 5h2v1h-2zM4 6h3v1h-3zM9 6h3v1h-3zM4 7h3v1h-3zM9 7h3v1h-3zM3 8h4v1h-4zM9 8h4v1h-4z\"/><path fill=\"#1A1206\" d=\"M7 4h2v1h-2zM7 5h2v1h-2zM7 6h2v1h-2zM7 7h2v1h-2zM7 8h2v1h-2zM5 10h1v1h-1zM10 10h1v1h-1zM5 11h1v1h-1zM10 11h1v1h-1zM7 13h2v1h-2z\"/>", "compra": "<path fill=\"#3A2A06\" d=\"M5 0h6v1h-6zM3 1h2v1h-2zM11 1h2v1h-2zM2 2h1v1h-1zM13 2h1v1h-1zM1 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM14 4h1v1h-1zM0 5h1v1h-1zM15 5h1v1h-1zM0 6h1v1h-1zM15 6h1v1h-1zM0 7h1v1h-1zM15 7h1v1h-1zM0 8h1v1h-1zM15 8h1v1h-1zM0 9h1v1h-1zM15 9h1v1h-1zM0 10h1v1h-1zM15 10h1v1h-1zM1 11h1v1h-1zM14 11h1v1h-1zM1 12h1v1h-1zM14 12h1v1h-1zM2 13h1v1h-1zM13 13h1v1h-1zM3 14h2v1h-2zM11 14h2v1h-2zM5 15h6v1h-6z\"/><path fill=\"#F2B33D\" d=\"M7 2h2v1h-2zM5 3h6v1h-6zM4 4h3v1h-3zM9 4h3v1h-3zM3 5h2v1h-2zM11 5h2v1h-2zM3 6h1v1h-1zM12 6h1v1h-1zM2 7h2v1h-2zM12 7h2v1h-2zM2 8h1v1h-1zM13 8h1v1h-1zM3 9h10v1h-10zM3 10h2v1h-2zM6 10h4v1h-4zM11 10h2v1h-2zM4 11h1v1h-1zM6 11h4v1h-4zM11 11h1v1h-1zM5 12h6v1h-6z\"/><path fill=\"#FFD98A\" d=\"M5 1h6v1h-6zM3 2h4v1h-4zM9 2h1v1h-1zM2 3h3v1h-3zM2 4h2v1h-2zM1 5h2v1h-2zM1 6h2v1h-2zM1 7h1v1h-1zM1 8h1v1h-1zM1 9h2v1h-2zM1 10h1v1h-1z\"/><path fill=\"#C98A17\" d=\"M10 2h3v1h-3zM11 3h3v1h-3zM12 4h2v1h-2zM13 5h2v1h-2zM13 6h2v1h-2zM14 7h1v1h-1zM14 8h1v1h-1zM13 9h2v1h-2zM2 10h1v1h-1zM13 10h2v1h-2zM2 11h2v1h-2zM12 11h2v1h-2zM2 12h3v1h-3zM11 12h3v1h-3zM3 13h4v1h-4zM9 13h4v1h-4zM5 14h6v1h-6z\"/><path fill=\"#FFF0CD\" d=\"M7 4h2v1h-2zM5 5h6v1h-6zM4 6h6v1h-6zM4 7h4v1h-4zM3 8h4v1h-4zM11 8h2v1h-2z\"/><path fill=\"#1A1206\" d=\"M10 6h2v1h-2zM8 7h4v1h-4zM7 8h4v1h-4zM5 10h1v1h-1zM10 10h1v1h-1zM5 11h1v1h-1zM10 11h1v1h-1zM7 13h2v1h-2z\"/>"};
+  const mascotSvg = (k) => `<svg class="mascota" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">${MASC[k]}</svg>`;
+  const VWORD = { compra: "COMPRA", vende: "VENDE", espera: "ESPERA" };
+  const selloHtml = (k, note) => `<span class="sello s-${k}">${mascotSvg(k)}<b>${VWORD[k]}</b></span>${note ? `<span class="sello-note">${note}</span>` : ""}`;
+  // sin ventas en 30 días y sin ofertas: raros como el Huevo Habberge Dragón, se muestran atenuados
+  const isDormant = (s) => !s.price && !s.sold;
+  // Veredicto: COMPRA y VENDE salen de las mismas señales que "Buen momento ahora" (precio en vivo reciente);
+  // un recién salido de la tienda que probablemente baje es VENDE aunque su precio sea el de la última actualización.
+  function verdictOf(s) {
+    const buy = s && buySignal(s);
+    if (buy) return { k: "compra", sig: buy };
+    const sell = s && (sellSignal(s) || exitSellSignal(s, false));
+    if (sell) return { k: "vende", sig: sell };
+    return { k: "espera" };
+  }
+  const lastSaleText = (s) => (s.us ? `Última venta: ${fmtDay(s.us[0])} a ${fmt(s.us[1])}` : "Sin ventas registradas");
+  function verdictNote(s, v) {
+    if (v.k === "compra") return "Abajo de lo normal";
+    if (v.k === "vende") return v.sig.exit ? `${s.exit.byPrice ? "Parece que salió" : "Salió"} de la tienda ${exitWhen(s.exit)}` : "Arriba de lo normal";
+    return isDormant(s) ? lastSaleText(s) : "";
+  }
+  function verdictWhy(s, v) {
+    const g = v.sig;
+    if (v.k === "compra") return `Está a <b>${fmt(s.price)}</b> y lo normal por lo bajo es <b>${fmt(g.ref)}</b>: revendiéndolo ahí ganas <b>${fmt(g.gain)}</b> (${pct(g.pct)}) ya con la comisión.`;
+    if (v.k === "vende" && g.exit) return `${s.exit.byPrice ? "Parece que salió" : "Salió"} de la tienda ${exitWhen(s.exit)}. Lo más probable es que <b>baje a ~${fmt(g.ref)}</b> en 7 días: solo <b>${Math.round(g.up * 100)}%</b> de los que salieron antes seguían en ${fmt(s.price)} o más.`;
+    if (v.k === "vende") return `Recibirías <b>${fmt(g.net)}</b> ya con la comisión, ${pct(g.above)} sobre lo normal por lo alto (${fmt(g.ref)}), y las ofertas abiertas están bajando.`;
+    if (isDormant(s)) return `Nadie lo está vendiendo ahora y no se ha vendido en 30 días. ${s.us ? `Su última venta registrada fue el ${fmtDay(s.us[0])} a <b>${fmt(s.us[1])}</b>.` : ""}`;
+    if (s.exit && exits) {
+      const o = exitOutlook(s.exit, s.price, 7);
+      if (o) return `Salió de la tienda ${exitWhen(s.exit)}; en 7 días lo más probable es <b>~${fmt(o.mid)}</b>${o.up != null ? ` (${Math.round(o.up * 100)}% de seguir en ${fmt(s.price)} o más)` : ""}. No alcanza para decir que conviene vender.`;
+    }
+    if (!s.fairOk) return s.fairIssue ? `Su precio justo no es confiable: ${esc(s.fairIssue)}` : "No hay suficientes ventas para saber cuál es su precio normal.";
+    if (!freshLive(s)) return "No hay precio en vivo reciente. El veredicto sale de los precios en vivo, que se leen seguido en los furnis más vendidos.";
+    return "Está cerca de lo normal: comprar o vender ahora no deja ganancia después de la comisión.";
+  }
+  function renderVerdict(s) {
+    const v = verdictOf(s), box = $("detail-verdict");
+    box.className = `vblock v-${v.k}`;
+    box.innerHTML = `${mascotSvg(v.k)}<div><div class="verdict-head"><span class="verdict-word">${VWORD[v.k]}</span><span class="verdict-tag">veredicto del Furnómetro</span></div>
+      <p class="verdict-why">${verdictWhy(s, v)}</p>
+      <div class="verdict-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="verdict-scale" aria-hidden="true"><span>vende</span><span>espera</span><span>compra</span></div></div>`;
+  }
+  function chartColors() {
+    const g = getComputedStyle(document.documentElement), v = (n) => g.getPropertyValue(n).trim();
+    return { gold: v("--gold"), green: v("--green"), muted: v("--muted"), grid: v("--grid"), cross: v("--cross"), bars: v("--bars"), surface: v("--surface") };
+  }
+  function withA(hex, a) {   // "#F2B33D" + 0.2 → rgba
+    const h = hex.replace("#", ""), n = parseInt(h.length === 3 ? h.replace(/./g, "$&$&") : h, 16);
+    return `rgba(${n >> 16 & 255}, ${n >> 8 & 255}, ${n & 255}, ${a})`;
+  }
+
   // Categorías: salen del código de cada furni (no hay otra fuente en los datos)
   const CATS = [
     ["", "Todos"],
@@ -1439,8 +1653,8 @@
       const { rows } = signalRows(signal, score);
       if (!rows.length) { box.innerHTML = emptyCard("Ninguno ahora mismo", emptyText); return; }
       box.innerHTML = rows.slice(0, NOW).map(({ s, sig: g }) => `<button type="button" class="big" data-key="${s.key}">
-        <span class="pic"><span class="badge-tag ${kind === "buy" ? "t-gold" : "t-green"}">${kind === "buy" ? `+${fmt(g.gain)}` : pct(g.above)}</span><img ${iconAttrs(s)} alt="" width="96" height="96"></span>
-        <span style="min-width:0"><span class="big-name">${esc(s.name)}</span>
+        <span class="pic"><span class="badge-tag ${kind === "buy" ? "t-green" : "t-red"}">${kind === "buy" ? `+${fmt(g.gain)}` : pct(g.above)}</span><img ${iconAttrs(s)} alt="" width="96" height="96"></span>
+        <span style="min-width:0"><span class="big-name">${esc(s.name)}${selloHtml(kind === "buy" ? "compra" : "vende")}</span>
           <span class="why">${kind === "buy"
             ? `Lo normal (por lo bajo) es <b>${fmt(g.ref)}</b>. Si lo revendes ahí ganas <b>${fmt(g.gain)}</b> (${pct(g.pct)}), ya con comisión.`
             : g.exit
@@ -1525,6 +1739,7 @@
 
   const fmtTime = (t) => new Date(t).toLocaleString("es-MX", { weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
   function drawIntraday() {
+    const K = chartColors();
     const box = $("intra-box"), el = $("intra-chart"), s = current;
     const d = s && intra && intra.key === s.key && intra.data;
     if (!d || !Array.isArray(d.p) || !d.step) { box.hidden = true; return; }
@@ -1574,25 +1789,25 @@
     });
     const maxO = Math.max(1, ...pts.map((q) => q.o || 0));
     const bw = Math.max(1, (W - pad.l - pad.r) / pts.length - 1);
-    const bars = pts.map((q) => q.o ? `<rect x="${(x(q.t) - bw / 2).toFixed(1)}" y="${(offTop + offH * (1 - q.o / maxO)).toFixed(1)}" width="${bw.toFixed(1)}" height="${(offH * q.o / maxO).toFixed(1)}" fill="${q.now ? "#b5aa95" : "#ebe4d6"}"/>` : "").join("");
-    const mono = `font-size="10" font-family="DM Sans, sans-serif" fill="#6f6a61"`;
+    const bars = pts.map((q) => q.o ? `<rect x="${(x(q.t) - bw / 2).toFixed(1)}" y="${(offTop + offH * (1 - q.o / maxO)).toFixed(1)}" width="${bw.toFixed(1)}" height="${(offH * q.o / maxO).toFixed(1)}" fill="${q.now ? K.muted : K.bars}"/>` : "").join("");
+    const mono = `font-size="10" font-family="Geist Mono, monospace" fill="${K.muted}"`;
     // valores enteros sin repetir, y la línea a la altura del valor redondeado (antes salía 49, 49, 48)
     const tickVals = [...new Set([lo + span * 0.08, (lo + hi) / 2, hi - span * 0.08].map(Math.round))].filter((v) => v >= lo && v <= hi);
     const ticks = tickVals.map((v) =>
-      `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y(v)}" y2="${y(v)}" stroke="#efe9de"/>
+      `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y(v)}" y2="${y(v)}" stroke="${K.grid}"/>
        <text x="${pad.l - 6}" y="${y(v) + 3}" text-anchor="end" ${mono}>${fmt(Math.round(v))}</text>`).join("");
     const fairLine = fair && fair >= lo && fair <= hi
-      ? `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y(fair)}" y2="${y(fair)}" stroke="#6f6a61" stroke-dasharray="3 4" opacity=".7"/>
+      ? `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y(fair)}" y2="${y(fair)}" stroke="${K.muted}" stroke-dasharray="3 4" opacity=".7"/>
          <text x="${W - pad.r}" y="${y(fair) - 4}" text-anchor="end" ${mono}>justo</text>` : "";
     const marks = W < 480 ? [[t0, "start"], [t1, "end"]] : [[t0, "start"], [t0 + tspan / 2, "middle"], [t1, "end"]];
     const times = marks.map(([t, anchor]) =>
       `<text x="${x(t)}" y="${H - 5}" text-anchor="${anchor}" ${mono}>${t === t1 && pts.at(-1).now ? "ahora" : fmtTime(t)}</text>`).join("");
     const last = pts.at(-1);
-    const nowDot = last.now && last.p != null ? `<circle cx="${x(last.t)}" cy="${y(last.p)}" r="3.5" fill="#c98a12"/>` : "";
+    const nowDot = last.now && last.p != null ? `<circle cx="${x(last.t)}" cy="${y(last.p)}" r="3.5" fill="${K.gold}"/>` : "";
     el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Oferta más barata y ofertas abiertas cada 5 minutos en las últimas 48 horas">
-      ${ticks}${bars}${fairLine}<path d="${path}" fill="none" stroke="#c98a12" stroke-width="1.8" stroke-linejoin="round"/>${nowDot}
-      ${times}<line id="intra-cross" y1="${pad.t}" y2="${H - pad.b}" stroke="rgba(28,27,25,.28)" visibility="hidden"/>
-      <circle id="intra-dot" r="4" fill="#c98a12" stroke="#ffffff" stroke-width="2" visibility="hidden"/></svg>
+      ${ticks}${bars}${fairLine}<path d="${path}" fill="none" stroke="${K.gold}" stroke-width="1.8" stroke-linejoin="round"/>${nowDot}
+      ${times}<line id="intra-cross" y1="${pad.t}" y2="${H - pad.b}" stroke="${K.cross}" visibility="hidden"/>
+      <circle id="intra-dot" r="4" fill="${K.gold}" stroke="${K.surface}" stroke-width="2" visibility="hidden"/></svg>
       <div id="intra-tip" class="chart-tip" hidden></div>`;
     const svg = el.querySelector("svg"), cross = el.querySelector("#intra-cross"), dot = el.querySelector("#intra-dot"), tip = el.querySelector("#intra-tip");
     const move = (ev) => {
@@ -1789,16 +2004,16 @@
     recentBox.innerHTML = !recent.length
       ? `<div class="empty"><strong>Ningún furni salió de la tienda en los últimos ${EXIT_DAYS} días</strong></div>`
       : `<div class="table-scroll"><table class="market-table"><thead><tr><th scope="col">Furni</th><th scope="col" class="col-hide-sm">Salió</th>
-          <th scope="col" class="r col-hide-sm">Lanzamiento</th><th scope="col" class="r">Ahora</th><th scope="col" class="r">En 7 días</th></tr></thead>
+          <th scope="col" class="r col-hide-sm">Lanzamiento</th><th scope="col" class="r">Ahora</th><th scope="col" class="r">En 7 días</th><th scope="col" class="col-hide-sm">Veredicto</th></tr></thead>
         <tbody>${recent.map((s) => {
           const o = exitOutlook(s.exit, s.price, 7), [text, tone] = exitVerdict(o && o.up);
           const pill = !o ? "—" : `<span class="delta-pill ${tone === "down" ? "fall" : tone === "up" ? "rise" : "flat"}" title="${esc(text)}">${tone === "down" ? "baja" : tone === "up" ? "sube" : "parejo"}${o.up != null ? ` · ${Math.round(o.up * 100)}%` : ""}</span>`;
           return `<tr tabindex="0" data-key="${s.key}">
-            <td><div class="furni-cell"><div class="furni-icon"><img ${iconAttrs(s)} alt=""></div><div style="min-width:0"><span class="furni-name">${esc(s.name)}</span><span class="furni-key col-hide-sm">${esc(s.c)}</span><span class="furni-key only-sm">${s.exit.byPrice ? "parece que salió" : "salió"} ${exitWhen(s.exit)}</span></div></div></td>
+            <td><div class="furni-cell"><div class="furni-icon"><img ${iconAttrs(s)} alt=""><span class="v-dot" title="${VWORD[verdictOf(s).k]}">${mascotSvg(verdictOf(s).k)}</span></div><div style="min-width:0"><span class="furni-name">${esc(s.name)}</span><span class="furni-key col-hide-sm">${esc(s.c)}</span><span class="furni-key only-sm">${s.exit.byPrice ? "parece que salió" : "salió"} ${exitWhen(s.exit)}</span></div></div></td>
             <td class="col-hide-sm" style="white-space:nowrap">${exitWhen(s.exit)}${s.exit.byPrice ? ` <span class="note col-hide-sm" title="Se dedujo con la oferta más barata${s.exit.live ? " en vivo" : " de la última actualización"}; se confirma con el promedio de ventas del día">sin confirmar</span>` : ""}</td>
             <td class="r num col-hide-sm">${fmt(s.exit.p0)}</td>
             <td class="r num" style="white-space:nowrap">${s.price ? `${fmt(s.price)} <span class="note col-hide-sm">${pct((s.price - s.exit.p0) / s.exit.p0)}</span>` : noOfferHtml}</td>
-            <td class="r">${pill}</td></tr>`;
+            <td class="r">${pill}</td><td class="col-hide-sm">${selloHtml(verdictOf(s).k)}</td></tr>`;
         }).join("")}</tbody></table></div>`;
     bindRows(recentBox);
 
@@ -1910,6 +2125,7 @@
   }
 
   function drawChart() {
+    const K = chartColors();
     const canvas = $("chart"), ctx = canvas.getContext("2d");
     const dpr = window.devicePixelRatio || 1;
     const rect = canvas.getBoundingClientRect();
@@ -1923,7 +2139,7 @@
     if (!current) return;
     const data = chartData();
     if (data.length < 2) {
-      ctx.fillStyle = "#6f6a61"; ctx.textAlign = "center"; ctx.font = "13px 'DM Sans', sans-serif";
+      ctx.fillStyle = K.muted; ctx.textAlign = "center"; ctx.font = "13px Geist, sans-serif";
       ctx.fillText(currentHistory ? "Sin ventas suficientes en este periodo" : "Cargando historial…", w / 2, h / 2);
       return;
     }
@@ -1951,20 +2167,20 @@
     const getY = (p) => margin.top + chartH - ((p - minP) / (maxP - minP)) * chartH;
 
     // Rejilla y precios
-    ctx.font = "11px 'DM Sans', sans-serif";
+    ctx.font = "11px 'Geist Mono', monospace";
     ctx.lineWidth = 1;
     ctx.textAlign = "right";
     [0, 0.25, 0.5, 0.75, 1].forEach((f) => {
       const p = minP + f * (maxP - minP), y = getY(p);
-      ctx.strokeStyle = "#efe9de";
+      ctx.strokeStyle = K.grid;
       ctx.beginPath(); ctx.moveTo(margin.left, y); ctx.lineTo(w - margin.right, y); ctx.stroke();
-      ctx.fillStyle = "#6f6a61";
+      ctx.fillStyle = K.muted;
       ctx.fillText(fmt(Math.round(p)), margin.left - 8, y + 3);
     });
 
     // Fechas: marcas repartidas por tiempo, no por número de puntos
     ctx.textAlign = "center";
-    ctx.fillStyle = "#6f6a61";
+    ctx.fillStyle = K.muted;
     const span = t1 - t0;
     // con pocos días, una marca por día como mucho: si no, salía "13 oct, 13 oct, 13 oct"
     const ticks = Math.max(1, Math.min(5, Math.floor(chartW / 90), dated ? Math.round(span / DAY) : 5));
@@ -1983,7 +2199,7 @@
     const maxO = Math.max(0, ...data.map((x) => x.offers || 0));
     if (maxO) {
       const bw = Math.max(1, Math.min(10, (chartW / data.length) * 0.6));
-      ctx.fillStyle = "rgba(150,135,110,0.22)";
+      ctx.fillStyle = K.bars;
       data.forEach((d) => {
         if (!d.offers) return;
         const bh = (d.offers / maxO) * chartH * 0.3;
@@ -1995,7 +2211,7 @@
     if (current.fair && current.fair >= minP && current.fair <= maxP) {
       const y = getY(current.fair);
       ctx.save();
-      ctx.setLineDash([4, 4]); ctx.strokeStyle = "rgba(111,106,97,0.7)";
+      ctx.setLineDash([4, 4]); ctx.strokeStyle = withA(K.muted, .7);
       ctx.beginPath(); ctx.moveTo(margin.left, y); ctx.lineTo(w - margin.right, y); ctx.stroke();
       ctx.restore();
     }
@@ -2010,12 +2226,12 @@
       segs.at(-1).push(i);
     }
     const grad = ctx.createLinearGradient(0, margin.top, 0, margin.top + chartH);
-    grad.addColorStop(0, "rgba(201, 138, 18, 0.22)"); grad.addColorStop(1, "rgba(201, 138, 18, 0)");
-    ctx.strokeStyle = "#c98a12"; ctx.lineWidth = 2; ctx.lineJoin = "round";
+    grad.addColorStop(0, withA(K.gold, .22)); grad.addColorStop(1, withA(K.gold, 0));
+    ctx.strokeStyle = K.gold; ctx.lineWidth = 2; ctx.lineJoin = "round";
     segs.forEach((seg) => {
       const sp = seg.map((i) => pts[i]);
       if (sp.length === 1) {
-        ctx.fillStyle = "#c98a12";
+        ctx.fillStyle = K.gold;
         ctx.beginPath(); ctx.arc(sp[0][0], sp[0][1], 3, 0, Math.PI * 2); ctx.fill();
         return;
       }
@@ -2036,47 +2252,48 @@
         ctx.beginPath(); ctx.moveTo(lx0, ly0); ctx.lineTo(fx, getY(hi)); ctx.lineTo(fx, getY(lo)); ctx.closePath();
         ctx.fillStyle = color; ctx.fill();
       };
-      fan(fq[0], fq[4], "rgba(201, 138, 18, 0.10)");
-      fan(fq[1], fq[3], "rgba(201, 138, 18, 0.18)");
+      fan(fq[0], fq[4], withA(K.gold, .10));
+      fan(fq[1], fq[3], withA(K.gold, .18));
       ctx.save();
-      ctx.setLineDash([5, 4]); ctx.strokeStyle = "#c98a12"; ctx.lineWidth = 1.5;
+      ctx.setLineDash([5, 4]); ctx.strokeStyle = K.gold; ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.moveTo(lx0, ly0); ctx.lineTo(fx, getY(fq[2])); ctx.stroke();
       ctx.restore();
-      ctx.fillStyle = "#c98a12";
+      ctx.fillStyle = K.gold;
       ctx.beginPath(); ctx.arc(fx, getY(fq[2]), 3, 0, Math.PI * 2); ctx.fill();
     }
 
     // Precio más bajo visto ese día
-    ctx.fillStyle = "#11795a";
+    ctx.fillStyle = K.green;
     data.forEach((d) => {
       if (d.low) { ctx.beginPath(); ctx.arc(getX(d), getY(d.low), 2.5, 0, Math.PI * 2); ctx.fill(); }
     });
 
     // Leyenda
-    ctx.textAlign = "left"; ctx.font = "12px 'DM Sans', sans-serif";
+    ctx.textAlign = "left"; ctx.font = "12px Geist, sans-serif";
     let lx = margin.left;
     const legend = (color, text) => { ctx.fillStyle = color; ctx.fillText(text, lx, 12); lx += ctx.measureText(text).width + 14; };
     const narrow = w < 520;   // en celular, etiquetas cortas para que quepan
-    legend("#c98a12", narrow ? "● Medio" : "● Precio medio");
-    if (data.some((x) => x.low)) legend("#11795a", narrow ? "● Baja" : "● Más baja");
-    if (current.fair) legend("#6f6a61", narrow ? "┄ Justo" : "┄ Precio justo");
-    if (maxO) legend("#b5aa95", "▮ Ofertas");
-    if (fq) legend("rgba(201,138,18,0.8)", narrow ? "◢ 14 d" : "◢ Pronóstico 14 d");
+    legend(K.gold, narrow ? "● Medio" : "● Precio medio");
+    if (data.some((x) => x.low)) legend(K.green, narrow ? "● Baja" : "● Más baja");
+    if (current.fair) legend(K.muted, narrow ? "┄ Justo" : "┄ Precio justo");
+    if (maxO) legend(K.muted, "▮ Ofertas");
+    if (fq) legend(withA(K.gold, .8), narrow ? "◢ 14 d" : "◢ Pronóstico 14 d");
 
     chartState = { data, pts, margin, chartH, w, h, getY };
     if (hoverIdx != null && hoverIdx < data.length) drawHover(ctx, hoverIdx);
   }
 
   function drawHover(ctx, i) {
+    const K = chartColors();
     const { data, pts, margin, chartH, w } = chartState;
     const d = data[i], [x, y] = pts[i];
     ctx.save();
-    ctx.strokeStyle = "rgba(28,27,25,0.28)"; ctx.lineWidth = 1;
+    ctx.strokeStyle = K.cross; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(x, margin.top); ctx.lineTo(x, margin.top + chartH); ctx.stroke();
-    ctx.fillStyle = "#c98a12"; ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2;
+    ctx.fillStyle = K.gold; ctx.strokeStyle = K.surface; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.arc(x, y, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     if (d.low) {
-      ctx.fillStyle = "#11795a";
+      ctx.fillStyle = K.green;
       ctx.beginPath(); ctx.arc(x, chartState.getY(d.low), 4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     }
     ctx.restore();
@@ -2140,7 +2357,11 @@
     icon.dataset.alt = getIconAlt(s);
     if (iconSrc) { icon.referrerPolicy = "no-referrer"; icon.src = iconSrc; } else icon.removeAttribute("src");
     $("detail-price").textContent = s.price ? fmt(s.price) : "Sin ofertas";
+    $("detail-price").classList.toggle("none", !s.price);
+    $("detail-crumb").textContent = `${index.hotel} · ${s.exit ? "salió de la tienda" : isDormant(s) ? "sin ventas recientes" : s.sold ? `${fmt(s.sold)} vendidos en ${s.spanDays < 30 ? `${s.spanDays} días` : "30 días"}` : "sin ventas en 30 días"}`;
     renderFair(s);
+    renderExit(s);   // antes del veredicto: s.exit ya está calculado, el cuadro se llena aquí
+    renderVerdict(s);
     
     // Extra Decision Info
     const extra = $("detail-extra");
@@ -2192,7 +2413,6 @@
     $("intra-box").hidden = true;
     refreshIntraday(s);
     $("forecast-box").hidden = true;
-    renderExit(s);
     loadForecast().then(() => { if (current === s) { renderForecast(s); drawChart(); } });
 
     // Historial largo
@@ -2230,6 +2450,7 @@
   }
 
   function drawMarketIndex() {
+    const K = chartColors();
     const m = prediction && prediction.market, el = $("index-chart");
     if (!m || !m.values || el.offsetParent === null) return;
     const W = Math.max(280, el.clientWidth - 24), H = el.clientHeight - 12;
@@ -2241,17 +2462,17 @@
     const path = v.map((val, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(val).toFixed(1)}`).join("");
     const area = `${path}L${x(n - 1).toFixed(1)},${H - pad.b}L${x(0).toFixed(1)},${H - pad.b}Z`;
     const ticks = [lo, (lo + hi) / 2, hi].map((val) =>
-      `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y(val)}" y2="${y(val)}" stroke="#efe9de"/>
-       <text x="${pad.l - 6}" y="${y(val) + 3}" text-anchor="end" fill="#6f6a61" font-size="10" font-family="DM Sans, sans-serif">${Math.round(val)}</text>`).join("");
+      `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y(val)}" y2="${y(val)}" stroke="${K.grid}"/>
+       <text x="${pad.l - 6}" y="${y(val) + 3}" text-anchor="end" fill="${K.muted}" font-size="10" font-family="Geist Mono, monospace">${Math.round(val)}</text>`).join("");
     const dates = [0, Math.floor((n - 1) / 2), n - 1].map((i, k) =>
-      `<text x="${x(i)}" y="${H - 4}" text-anchor="${["start", "middle", "end"][k]}" fill="#6f6a61" font-size="10" font-family="DM Sans, sans-serif">${
+      `<text x="${x(i)}" y="${H - 4}" text-anchor="${["start", "middle", "end"][k]}" fill="${K.muted}" font-size="10" font-family="Geist Mono, monospace">${
         new Date(t0 + i * DAY).toLocaleDateString("es-MX", { month: "short", year: "numeric", timeZone: "UTC" })}</text>`).join("");
-    const base = 100 >= lo && 100 <= hi ? `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y(100)}" y2="${y(100)}" stroke="#6f6a61" stroke-dasharray="3 4" opacity=".6"/>` : "";
+    const base = 100 >= lo && 100 <= hi ? `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y(100)}" y2="${y(100)}" stroke="${K.muted}" stroke-dasharray="3 4" opacity=".6"/>` : "";
     el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Índice del mercado: ${pct1(m.change90)} en 90 días">
-      <defs><linearGradient id="ix-g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c98a12" stop-opacity=".22"/><stop offset="1" stop-color="#c98a12" stop-opacity="0"/></linearGradient></defs>
-      ${ticks}${base}<path d="${area}" fill="url(#ix-g)"/><path d="${path}" fill="none" stroke="#c98a12" stroke-width="1.8" stroke-linejoin="round"/>
-      ${dates}<line id="ix-cross" y1="${pad.t}" y2="${H - pad.b}" stroke="rgba(28,27,25,.28)" visibility="hidden"/>
-      <circle id="ix-dot" r="4" fill="#c98a12" stroke="#ffffff" stroke-width="2" visibility="hidden"/></svg>
+      <defs><linearGradient id="ix-g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${K.gold}" stop-opacity=".22"/><stop offset="1" stop-color="${K.gold}" stop-opacity="0"/></linearGradient></defs>
+      ${ticks}${base}<path d="${area}" fill="url(#ix-g)"/><path d="${path}" fill="none" stroke="${K.gold}" stroke-width="1.8" stroke-linejoin="round"/>
+      ${dates}<line id="ix-cross" y1="${pad.t}" y2="${H - pad.b}" stroke="${K.cross}" visibility="hidden"/>
+      <circle id="ix-dot" r="4" fill="${K.gold}" stroke="${K.surface}" stroke-width="2" visibility="hidden"/></svg>
       <div id="ix-tip" class="chart-tip" hidden></div>`;
     const svg = el.querySelector("svg"), cross = el.querySelector("#ix-cross"), dot = el.querySelector("#ix-dot"), tip = el.querySelector("#ix-tip");
     const move = (ev) => {
@@ -2329,7 +2550,8 @@
     const inMore = ["radar", "launches", "exits", "budget"].includes(name);
     $("more-btn").classList.toggle("active", inMore);
     if (inMore) $("more-btn").setAttribute("aria-current", "page"); else $("more-btn").removeAttribute("aria-current");
-    closeMore();
+    closeMore(); closeNavMore();
+    $("nav-more-btn").classList.toggle("active", ["radar", "launches"].includes(name));
     window.scrollTo(0, 0);
     if (name === "home") renderHome();
     if (name === "radar") renderRadar();
@@ -2362,6 +2584,27 @@
   document.addEventListener("click", (ev) => {
     if (!$("more-menu").hidden && !ev.target.closest("#more-menu, #more-btn")) closeMore();
   });
+  // Tema oscuro (de inicio) o claro; se guarda en este navegador
+  function applyTheme(t) {
+    if (t === "claro") document.documentElement.dataset.theme = "claro"; else delete document.documentElement.dataset.theme;
+    $("theme-btn").textContent = t === "claro" ? "Claro ▾" : "Oscuro ▾";
+    $("theme-btn").setAttribute("aria-label", t === "claro" ? "Cambiar a tema oscuro" : "Cambiar a tema claro");
+    document.querySelector('meta[name="theme-color"]').content = t === "claro" ? "#F4F5F2" : "#0B1016";
+    try { localStorage.setItem("tema", t); } catch (e) {}
+    if (current) { drawChart(); if (!$("intra-box").hidden) drawIntraday(); }
+    drawMarketIndex();
+  }
+  $("theme-btn").addEventListener("click", () => applyTheme(document.documentElement.dataset.theme === "claro" ? "oscuro" : "claro"));
+  applyTheme(document.documentElement.dataset.theme === "claro" ? "claro" : "oscuro");
+  // "Más" del encabezado: Radar y Nuevos
+  function closeNavMore() { $("nav-more-menu").hidden = true; $("nav-more-btn").setAttribute("aria-expanded", "false"); }
+  $("nav-more-btn").addEventListener("click", () => {
+    const open = $("nav-more-menu").hidden;
+    $("nav-more-menu").hidden = !open;
+    $("nav-more-btn").setAttribute("aria-expanded", String(open));
+  });
+  document.addEventListener("click", (ev) => { if (!ev.target.closest(".nav-more")) closeNavMore(); });
+
   // el encabezado lleva línea abajo solo cuando ya hay contenido debajo
   const head = $("site-head");
   addEventListener("scroll", () => head.classList.toggle("scrolled", scrollY > 4), { passive: true });
@@ -2371,6 +2614,7 @@
     clearTimeout(searchTimer);
     searchTimer = setTimeout(() => { shown = PAGE; renderList(); }, 150);
   });
+  $("dormant").addEventListener("change", () => { shown = PAGE; renderList(); });
   $("sort").addEventListener("click", (ev) => {
     const b = ev.target.closest("button"); if (b) setSort(b.dataset.sort);
   });
@@ -2396,6 +2640,7 @@
   // Teclado: Enter abre filas y tarjetas, Esc cierra el detalle, "/" va al buscador
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !$("more-menu").hidden) { closeMore(); $("more-btn").focus(); return; }
+    if (e.key === "Escape" && !$("nav-more-menu").hidden) { closeNavMore(); $("nav-more-btn").focus(); return; }
     if (e.key === "Escape" && current) { e.preventDefault(); closeDetail(); return; }
     if (e.key === "/" && !e.target.closest("input, select, textarea") && !current) {
       e.preventDefault();
@@ -2422,13 +2667,15 @@
       await exitsReady;
       index = json;
       console.log("Índice cargado:", index.hotel, "Items:", Object.keys(index.items || {}).length, "Actualizado:", index.updated);
-      all = Object.entries(index.items || {}).map(([k, e]) => enrich(k, e));
+      // solo furnis de créditos: los NFT (código con "nft") no se compran con créditos
+      all = Object.entries(index.items || {}).filter(([k]) => !/nft/i.test(k.split(":")[1] || "")).map(([k, e]) => enrich(k, e));
       byKey = new Map(all.map((x) => [x.key, x]));
       
       $("hero-count").textContent = fmt(all.length);
       $("hotel-name").textContent = `Mercadillo de ${index.hotel}`;
       $("hotel-sub").textContent = index.hotel;
-      document.title = `Mercado de ${index.hotel} — HabboTracker`;
+      ["compra", "vende", "espera"].forEach((k) => { $(`guide-${k}`).innerHTML = selloHtml(k); });
+      document.title = `Furnómetro — Mercadillo de ${index.hotel}`;
       $("market-title").textContent = `Qué conviene comprar y vender ahora en el Mercadillo de ${index.hotel}, y cuánto vale cada uno de sus ${fmt(all.length)} furnis.`;
       
       renderStats();
@@ -2482,9 +2729,10 @@
             if (current) {
                 // Si el furni actual tiene precio en vivo, actualizar vista
                 $("detail-price").textContent = current.price ? fmt(current.price) : "Sin ofertas";
+                $("detail-price").classList.toggle("none", !current.price);
                 const exitChanged = !!current.exit !== !$("exit-box").hidden;
                 if (exitChanged) route();   // se acaba de detectar (o dejó de detectarse) la salida: se rehace la ficha
-                else { renderFair(current); renderExit(current); }
+                else { renderFair(current); renderExit(current); renderVerdict(current); }
                 if (forecast) renderForecast(current);   // la probabilidad de ganar cambia con el precio en vivo
                 refreshIntraday(current);   // el punto "ahora" y la señal de venta cambian con el precio en vivo
                 const pill = $("detail-price").parentElement.querySelector(".delta-pill");
