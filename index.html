@@ -354,6 +354,7 @@
 
   .forecast-box { margin-bottom: 20px; }
   .exit-box { margin-bottom: 24px; }
+  .only-sm { display: none; }
   .delta-pill.fall { background: var(--red-soft); color: var(--red); }
   .delta-pill.rise { background: var(--green-soft); color: var(--green); }
   .exit-box .label { color: var(--text); font-weight: 700; }
@@ -468,6 +469,7 @@
     .market-table th:last-child, .market-table td:last-child { padding-right: 12px; }
     .delta-pill { font-size: 12px; padding: 3px 7px; }
     .col-spark, .col-hide-sm { display: none; }
+    .only-sm { display: block; }
     .furni-icon { width: 40px; height: 40px; }
     .furni-name, .furni-key { max-width: 12ch; }
     /* En vivo: la ganancia y el porcentaje van a la derecha y tienen que verse sin desplazar la tabla */
@@ -1756,16 +1758,16 @@
     $("exits-recent-note").textContent = recent.length ? `${recent.length} en los últimos ${EXIT_DAYS} días` : "";
     recentBox.innerHTML = !recent.length
       ? `<div class="empty"><strong>Ningún furni salió de la tienda en los últimos ${EXIT_DAYS} días</strong></div>`
-      : `<div class="table-scroll"><table class="market-table"><thead><tr><th scope="col">Furni</th><th scope="col">Salió</th>
+      : `<div class="table-scroll"><table class="market-table"><thead><tr><th scope="col">Furni</th><th scope="col" class="col-hide-sm">Salió</th>
           <th scope="col" class="r col-hide-sm">Lanzamiento</th><th scope="col" class="r">Ahora</th><th scope="col" class="r">En 7 días</th></tr></thead>
         <tbody>${recent.map((s) => {
           const o = exitOutlook(s.exit, s.price, 7), [text, tone] = exitVerdict(o && o.up);
           const pill = !o ? "—" : `<span class="delta-pill ${tone === "down" ? "fall" : tone === "up" ? "rise" : "flat"}" title="${esc(text)}">${tone === "down" ? "baja" : tone === "up" ? "sube" : "parejo"}${o.up != null ? ` · ${Math.round(o.up * 100)}%` : ""}</span>`;
           return `<tr tabindex="0" data-key="${s.key}">
-            <td><div class="furni-cell"><div class="furni-icon"><img ${iconAttrs(s)} alt=""></div><div style="min-width:0"><span class="furni-name">${esc(s.name)}</span><span class="furni-key">${esc(s.c)}</span></div></div></td>
-            <td style="white-space:nowrap">${exitWhen(s.exit)}${s.exit.byPrice ? ` <span class="note" title="Se dedujo con la oferta más barata${s.exit.live ? " en vivo" : " de la última actualización"}">por precio${s.exit.live ? " en vivo" : ""}</span>` : ""}</td>
+            <td><div class="furni-cell"><div class="furni-icon"><img ${iconAttrs(s)} alt=""></div><div style="min-width:0"><span class="furni-name">${esc(s.name)}</span><span class="furni-key col-hide-sm">${esc(s.c)}</span><span class="furni-key only-sm">salió ${exitWhen(s.exit)}</span></div></div></td>
+            <td class="col-hide-sm" style="white-space:nowrap">${exitWhen(s.exit)}${s.exit.byPrice ? ` <span class="note col-hide-sm" title="Se dedujo con la oferta más barata${s.exit.live ? " en vivo" : " de la última actualización"}">por precio${s.exit.live ? " en vivo" : ""}</span>` : ""}</td>
             <td class="r num col-hide-sm">${fmt(s.exit.p0)}</td>
-            <td class="r num">${s.price ? `${fmt(s.price)} <span class="note">${pct((s.price - s.exit.p0) / s.exit.p0)}</span>` : noOfferHtml}</td>
+            <td class="r num" style="white-space:nowrap">${s.price ? `${fmt(s.price)} <span class="note col-hide-sm">${pct((s.price - s.exit.p0) / s.exit.p0)}</span>` : noOfferHtml}</td>
             <td class="r">${pill}</td></tr>`;
         }).join("")}</tbody></table></div>`;
     bindRows(recentBox);
