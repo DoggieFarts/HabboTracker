@@ -192,7 +192,7 @@ def refresh_catalog(site: Path, hotel: str) -> list[list[str]]:
     for key in new_keys:
         launches.setdefault(key, today)
     cutoff = (date.today() - timedelta(days=LAUNCH_DAYS * 2)).isoformat()
-    save_json(site / "lanzamientos.json", {k: d for k, d in launches.items() if d >= cutoff})
+    save_json(site / "lanzamientos.json", {k: d for k, d in launches.items() if d >= cutoff and not is_nft(k)})
     save_json(path, {"hotel": hotel, "updated": today, "furnis": furnis, "revisions": revisions})
     print(f"Catálogo actualizado: {len(furnis):,} furnis" + (f", {len(new_keys)} nuevos." if new_keys else "."))
     return furnis
@@ -367,13 +367,13 @@ def run(site: Path, hotel: str, full_scan: bool, config: dict, hotels: list[str]
     names = {f"{k}:{c}": n for n, c, k in catalog}
     revisions = load_json(site / "catalogo.json", {}).get("revisions", {})
     launch_cut = (date.today() - timedelta(days=LAUNCH_DAYS)).isoformat()
-    launches = {k: d for k, d in load_json(site / "lanzamientos.json", {}).items() if d >= launch_cut}
+    launches = {k: d for k, d in load_json(site / "lanzamientos.json", {}).items() if d >= launch_cut and not is_nft(k)}
 
     targets: dict[str, int] = {}
     for a in config.get("avisos", []):
         kind = KINDS.get(str(a.get("tipo", "piso")).lower())
         cls, price = str(a.get("classname", "")).strip(), to_int(a.get("precio"))
-        if kind and cls and price:
+        if kind and cls and price and not is_nft(f"{kind}:{cls}"):
             targets[f"{kind}:{cls}"] = price
 
     # qué consultar hoy: avisos + furnis activos + una rebanada del catálogo
@@ -520,6 +520,9 @@ def run(site: Path, hotel: str, full_scan: bool, config: dict, hotels: list[str]
         found = {f"room:{d.get('item')}": d for d in result.get("roomItemData") or []}
         found.update({f"wall:{d.get('item')}": d for d in result.get("wallItemData") or []})
         for key in chunk:
+            if is_nft(key):   # un aviso de avisos.json también podría ser NFT
+                items.pop(key, None)
+                continue
             stats = found.get(key)
             if not stats or not stats.get("statsDate"):
                 continue
