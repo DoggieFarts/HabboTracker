@@ -328,7 +328,7 @@
   .detail-side > * { margin-top: 0; }
   .panel-heading { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; margin: 8px 0 12px; }
   .panel-heading h2 { font-size: 18px; font-weight: 700; margin: 0; }
-  .chart-container { position: relative; width: 100%; height: 260px; margin-bottom: 24px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+  .chart-container { position: relative; width: 100%; height: 340px; margin-bottom: 24px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
   canvas { width: 100% !important; height: 100% !important; display: block; }
   #chart { cursor: crosshair; touch-action: pan-y; }
   .chart-tip { position: absolute; pointer-events: none; background: var(--surface-3); color: var(--text); border: 1px solid var(--border-strong); border-radius: 10px; padding: 8px 11px; font-size: 12.5px; line-height: 1.6; white-space: nowrap; font-variant-numeric: tabular-nums; box-shadow: none; z-index: 2; }
@@ -621,6 +621,7 @@
     #intra-box { order: 4; } #forecast-box { order: 5; } #radar-box { order: 6; } #detail-extra { order: 7; }
   }
   @media (max-width: 767px) {
+    .chart-container { height: 300px; }
     .vblock { grid-template-columns: 56px 1fr; padding: 16px; gap: 12px; }
     .vblock .mascota { width: 56px; height: 56px; }
     .verdict-word { font-size: 26px; }
@@ -1589,7 +1590,7 @@
   }
   function chartColors() {
     const g = getComputedStyle(document.documentElement), v = (n) => g.getPropertyValue(n).trim();
-    return { gold: v("--gold"), green: v("--green"), muted: v("--muted"), grid: v("--grid"), cross: v("--cross"), bars: v("--bars"), surface: v("--surface") };
+    return { gold: v("--gold"), green: v("--green"), muted: v("--muted"), grid: v("--grid"), cross: v("--cross"), bars: v("--bars"), surface: v("--surface"), text: v("--text") };
   }
   function withA(hex, a) {   // "#F2B33D" + 0.2 → rgba
     const h = hex.replace("#", ""), n = parseInt(h.length === 3 ? h.replace(/./g, "$&$&") : h, 16);
@@ -2110,11 +2111,14 @@
   const fmtDate = (t) => new Date(t).toLocaleDateString("es-MX", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
   // Puntos del periodo elegido: con fecha si ya llegó el historial, si no la minigráfica de 30 días.
+  // Datos de la gráfica: un renglón por día con la oferta más barata que vimos (low), el precio medio de
+  // venta (avg), las piezas vendidas y las ofertas abiertas. Entran los días sin ventas si tienen oferta:
+  // así la línea de la oferta más barata sale continua aunque nadie compre (como en SecureHabbo).
   function chartData() {
     if (currentHistory && currentHistory.d) {
       const rows = Object.entries(currentHistory.d)
         .map(([date, v]) => ({ t: Date.parse(date + "T00:00:00Z"), avg: v[0], sold: v[1], offers: v[2], low: v[3] }))
-        .filter((x) => x.avg)
+        .filter((x) => x.avg || x.low)
         .sort((a, b) => a.t - b.t);
       if (!rows.length || !rangeDays) return rows;
       const from = rows[rows.length - 1].t - (rangeDays - 1) * DAY;
@@ -2122,6 +2126,15 @@
     }
     const sp = (current.spark || []).filter(Boolean);
     return sp.slice(-rangeDays || undefined).map((avg, i) => ({ t: null, i, avg }));
+  }
+
+  // Tope del eje: si un día raro (una venta a 214 cuando lo normal es 60) pasa de 1.5 veces el percentil 90,
+  // el eje se corta arriba y ese pico se marca con una flecha; el valor real sale al pasar el dedo.
+  function chartCap(values) {
+    const v = values.filter((x) => x > 0).sort((a, b) => a - b);
+    if (v.length < 5) return null;
+    const p90 = v[Math.floor(0.9 * (v.length - 1))];
+    return v.at(-1) > 1.5 * p90 ? Math.round(p90 * 1.3) : null;
   }
 
   function drawChart() {
@@ -2140,31 +2153,39 @@
     const data = chartData();
     if (data.length < 2) {
       ctx.fillStyle = K.muted; ctx.textAlign = "center"; ctx.font = "13px Geist, sans-serif";
-      ctx.fillText(currentHistory ? "Sin ventas suficientes en este periodo" : "Cargando historial…", w / 2, h / 2);
+      ctx.fillText(currentHistory ? "Sin precios suficientes en este periodo" : "Cargando historial…", w / 2, h / 2);
       return;
     }
 
     const dated = data[0].t != null;
+    const hasLow = data.some((d) => d.low);
+    const main = (d) => d.low || d.avg;   // la línea principal: la oferta más barata (o el precio medio si no hay)
     // el pronóstico se dibuja a la derecha, 14 días después del último dato (no en el rango de 7 días: lo aplastaría)
     const fq = dated && rangeDays !== 7 ? forecastFor(current) : null;
     const fcT = fq ? data[data.length - 1].t + (forecast.horizon_days || 14) * DAY : null;
-    const prices = data.map((x) => x.avg);
-    data.forEach((d) => { if (d.low) prices.push(d.low); });
-    if (current.fair) prices.push(current.fair);
-    if (fq) prices.push(fq[0], fq[4]);
-    let minP = Math.min(...prices), maxP = Math.max(...prices);
+    const prices = [];
+    data.forEach((d) => { if (d.low) prices.push(d.low); if (d.avg) prices.push(d.avg); });
+    const cap = chartCap(prices);
+    const shown = cap ? prices.filter((p) => p <= cap) : prices.slice();
+    if (current.fair && (!cap || current.fair <= cap)) shown.push(current.fair);
+    if (fq) shown.push(fq[0], cap ? Math.min(fq[4], cap) : fq[4]);
+    let minP = Math.min(...shown), maxP = cap || Math.max(...shown);
     // un precio plano (7, 7, 7…) dejaba el eje en 6.7–7.3 y las cinco marcas decían "7": se abre al menos 4 créditos
     const minSpan = Math.max(4, maxP * 0.06);
     if (maxP - minP < minSpan) { const mid = (maxP + minP) / 2; minP = mid - minSpan / 2; maxP = mid + minSpan / 2; }
     const pad = (maxP - minP) * 0.08;
-    minP = Math.max(0, minP - pad); maxP += pad;
+    minP = Math.max(0, minP - pad); if (!cap) maxP += pad;
 
-    const margin = { top: 24, right: 16, bottom: 36, left: 52 };
+    // Dos franjas: precios arriba y piezas vendidas abajo, con la misma escala de tiempo
+    const vol = dated && data.some((d) => d.sold != null);
+    const margin = { top: 26, right: 16, bottom: 30, left: 52 };
     const chartW = w - margin.left - margin.right;
-    const chartH = h - margin.top - margin.bottom;
+    const volH = vol ? Math.round((h - margin.top - margin.bottom) * 0.2) : 0, gap = vol ? 14 : 0;
+    const chartH = h - margin.top - margin.bottom - volH - gap;
+    const volTop = margin.top + chartH + gap;
     const t0 = dated ? data[0].t : 0, t1 = fcT || (dated ? data[data.length - 1].t : data.length - 1);
     const getX = (d) => margin.left + (((dated ? d.t : d.i) - t0) / (t1 - t0 || 1)) * chartW;
-    const getY = (p) => margin.top + chartH - ((p - minP) / (maxP - minP)) * chartH;
+    const getY = (p) => margin.top + chartH - ((Math.min(p, maxP) - minP) / (maxP - minP)) * chartH;
 
     // Rejilla y precios
     ctx.font = "11px 'Geist Mono', monospace";
@@ -2177,9 +2198,13 @@
       ctx.fillStyle = K.muted;
       ctx.fillText(fmt(Math.round(p)), margin.left - 8, y + 3);
     });
+    if (cap) {   // corte del eje: dos rayitas sobre la línea de arriba
+      ctx.strokeStyle = K.muted; ctx.lineWidth = 1.5;
+      [0, 5].forEach((dx) => { ctx.beginPath(); ctx.moveTo(margin.left - 5 + dx, margin.top + 4); ctx.lineTo(margin.left - 1 + dx, margin.top - 4); ctx.stroke(); });
+      ctx.lineWidth = 1;
+    }
 
     // Fechas: marcas repartidas por tiempo, no por número de puntos
-    ctx.textAlign = "center";
     ctx.fillStyle = K.muted;
     const span = t1 - t0;
     // con pocos días, una marca por día como mucho: si no, salía "13 oct, 13 oct, 13 oct"
@@ -2191,59 +2216,101 @@
         ? new Date(v).toLocaleDateString("es-MX", span > 200 * DAY ? { month: "short", year: "numeric", timeZone: "UTC" } : { day: "numeric", month: "short", timeZone: "UTC" })
         : (k === ticks ? "hoy" : "");
       ctx.textAlign = k === 0 ? "left" : k === ticks ? "right" : "center";   // que la primera y la última no se corten
-      if (label !== prevLabel) ctx.fillText(label, x, h - 14);
+      if (label !== prevLabel) ctx.fillText(label, x, h - 10);
       prevLabel = label;
     }
 
-    // Ofertas abiertas (barras al fondo)
-    const maxO = Math.max(0, ...data.map((x) => x.offers || 0));
-    if (maxO) {
-      const bw = Math.max(1, Math.min(10, (chartW / data.length) * 0.6));
-      ctx.fillStyle = K.bars;
-      data.forEach((d) => {
-        if (!d.offers) return;
-        const bh = (d.offers / maxO) * chartH * 0.3;
-        ctx.fillRect(getX(d) - bw / 2, margin.top + chartH - bh, bw, bh);
-      });
+    // Franja de abajo: piezas vendidas por día
+    const maxS = Math.max(0, ...data.map((x) => x.sold || 0));
+    if (vol) {
+      ctx.strokeStyle = K.grid;
+      ctx.beginPath(); ctx.moveTo(margin.left, volTop + volH); ctx.lineTo(w - margin.right, volTop + volH); ctx.stroke();
+      ctx.textAlign = "right"; ctx.fillStyle = K.muted;
+      if (maxS) {
+        const dayW = dated ? (chartW / Math.max(1, span / DAY)) : chartW / data.length;
+        const bw = Math.max(1.5, Math.min(12, dayW * 0.7));
+        ctx.fillText(fmt(maxS), margin.left - 8, volTop + 8);
+        ctx.fillStyle = K.bars;
+        data.forEach((d) => {
+          if (!d.sold) return;
+          const bh = Math.max(2, (d.sold / maxS) * volH);
+          ctx.fillRect(getX(d) - bw / 2, volTop + volH - bh, bw, bh);
+        });
+      } else {
+        ctx.textAlign = "center";
+        ctx.fillText("Sin ventas en este periodo", margin.left + chartW / 2, volTop + volH / 2 + 4);
+      }
     }
 
     // Precio justo (referencia)
     if (current.fair && current.fair >= minP && current.fair <= maxP) {
       const y = getY(current.fair);
       ctx.save();
-      ctx.setLineDash([4, 4]); ctx.strokeStyle = withA(K.muted, .7);
+      ctx.setLineDash([2, 4]); ctx.strokeStyle = withA(K.muted, .8);
       ctx.beginPath(); ctx.moveTo(margin.left, y); ctx.lineTo(w - margin.right, y); ctx.stroke();
       ctx.restore();
     }
 
-    // Área y línea del precio medio
-    // Tramos: dos ventas separadas por más de 14 días sin ventas no se unen (antes una línea recta "subía"
-    // de 180 a 780 a lo largo de un año en que no se vendió nada). Un tramo de un solo día queda como punto.
-    const pts = data.map((d) => [getX(d), getY(d.avg)]);
-    const GAP = 14 * DAY, segs = [[0]];
-    for (let i = 1; i < data.length; i++) {
-      if (dated && data[i].t - data[i - 1].t > GAP) segs.push([]);
-      segs.at(-1).push(i);
-    }
-    const grad = ctx.createLinearGradient(0, margin.top, 0, margin.top + chartH);
-    grad.addColorStop(0, withA(K.gold, .22)); grad.addColorStop(1, withA(K.gold, 0));
-    ctx.strokeStyle = K.gold; ctx.lineWidth = 2; ctx.lineJoin = "round";
-    segs.forEach((seg) => {
-      const sp = seg.map((i) => pts[i]);
-      if (sp.length === 1) {
-        ctx.fillStyle = K.gold;
-        ctx.beginPath(); ctx.arc(sp[0][0], sp[0][1], 3, 0, Math.PI * 2); ctx.fill();
-        return;
-      }
-      ctx.beginPath();
-      sp.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
-      ctx.lineTo(sp.at(-1)[0], margin.top + chartH);
-      ctx.lineTo(sp[0][0], margin.top + chartH);
-      ctx.fillStyle = grad; ctx.fill();
-      ctx.beginPath();
-      sp.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
-      ctx.stroke();
+    // Precio medio de venta: línea punteada con un punto por cada día con ventas.
+    // Dos ventas separadas por más de 14 días no se unen (antes una línea "subía" a lo largo de un año sin ventas).
+    const sales = data.filter((d) => d.avg);
+    ctx.save();
+    ctx.beginPath(); ctx.rect(margin.left, margin.top - 1, chartW, chartH + 2); ctx.clip();
+    ctx.strokeStyle = withA(K.text, hasLow ? .45 : .75); ctx.lineWidth = 1.5; ctx.setLineDash(hasLow ? [5, 4] : []);
+    ctx.beginPath();
+    sales.forEach((d, i) => {
+      const x = getX(d), y = getY(d.avg);
+      if (i && (!dated || d.t - sales[i - 1].t <= 14 * DAY)) ctx.lineTo(x, y); else ctx.moveTo(x, y);
     });
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = withA(K.text, hasLow ? .6 : .85);
+    sales.forEach((d) => { ctx.beginPath(); ctx.arc(getX(d), getY(d.avg), hasLow ? 2.5 : 3, 0, Math.PI * 2); ctx.fill(); });
+
+    // Oferta más barata: escalones con relleno; se corta si faltan más de 2 días (sin ofertas o sin datos)
+    if (hasLow) {
+      const lows = data.filter((d) => d.low);
+      const segs = [[lows[0]]];
+      for (let i = 1; i < lows.length; i++) {
+        if (dated && lows[i].t - lows[i - 1].t > 2 * DAY) segs.push([]);
+        segs.at(-1).push(lows[i]);
+      }
+      const grad = ctx.createLinearGradient(0, margin.top, 0, margin.top + chartH);
+      grad.addColorStop(0, withA(K.gold, .24)); grad.addColorStop(1, withA(K.gold, 0));
+      ctx.lineWidth = 2; ctx.lineJoin = "miter"; ctx.strokeStyle = K.gold;
+      segs.forEach((seg) => {
+        if (seg.length === 1) {
+          ctx.fillStyle = K.gold;
+          ctx.beginPath(); ctx.arc(getX(seg[0]), getY(seg[0].low), 3, 0, Math.PI * 2); ctx.fill();
+          return;
+        }
+        // cada día ocupa su tramo, con el cambio a medio camino entre un día y el siguiente:
+        // así también el primer y el último día se ven como escalón y no como una rayita en la orilla
+        const xs = seg.map(getX), x0 = xs[0] - (xs[1] - xs[0]) / 2, xn = xs.at(-1) + (xs.at(-1) - xs.at(-2)) / 2;
+        const path = () => {
+          ctx.moveTo(x0, getY(seg[0].low));
+          for (let i = 1; i < seg.length; i++) { const m = (xs[i - 1] + xs[i]) / 2; ctx.lineTo(m, getY(seg[i - 1].low)); ctx.lineTo(m, getY(seg[i].low)); }
+          ctx.lineTo(xn, getY(seg.at(-1).low));
+        };
+        ctx.beginPath(); path();
+        ctx.lineTo(xn, margin.top + chartH); ctx.lineTo(x0, margin.top + chartH);
+        ctx.fillStyle = grad; ctx.fill();
+        ctx.beginPath(); path(); ctx.stroke();
+      });
+    }
+    ctx.restore();
+
+    // Picos por encima del corte: una flechita arriba
+    if (cap) {
+      ctx.fillStyle = K.muted;
+      data.forEach((d) => {
+        if (Math.max(d.low || 0, d.avg || 0) <= cap) return;
+        const x = getX(d);
+        ctx.beginPath(); ctx.moveTo(x, margin.top - 7); ctx.lineTo(x - 4, margin.top - 1); ctx.lineTo(x + 4, margin.top - 1); ctx.closePath(); ctx.fill();
+      });
+    }
+
+    const pts = data.map((d) => [getX(d), getY(main(d))]);
 
     // Pronóstico: abanico desde el último precio hasta el rango a 14 días
     if (fq) {
@@ -2262,49 +2329,47 @@
       ctx.beginPath(); ctx.arc(fx, getY(fq[2]), 3, 0, Math.PI * 2); ctx.fill();
     }
 
-    // Precio más bajo visto ese día
-    ctx.fillStyle = K.green;
-    data.forEach((d) => {
-      if (d.low) { ctx.beginPath(); ctx.arc(getX(d), getY(d.low), 2.5, 0, Math.PI * 2); ctx.fill(); }
-    });
-
     // Leyenda
     ctx.textAlign = "left"; ctx.font = "12px Geist, sans-serif";
     let lx = margin.left;
-    const legend = (color, text) => { ctx.fillStyle = color; ctx.fillText(text, lx, 12); lx += ctx.measureText(text).width + 14; };
+    const legend = (color, text) => { ctx.fillStyle = color; ctx.fillText(text, lx, 13); lx += ctx.measureText(text).width + 14; };
     const narrow = w < 520;   // en celular, etiquetas cortas para que quepan
-    legend(K.gold, narrow ? "● Medio" : "● Precio medio");
-    if (data.some((x) => x.low)) legend(K.green, narrow ? "● Baja" : "● Más baja");
-    if (current.fair) legend(K.muted, narrow ? "┄ Justo" : "┄ Precio justo");
-    if (maxO) legend(K.muted, "▮ Ofertas");
-    if (fq) legend(withA(K.gold, .8), narrow ? "◢ 14 d" : "◢ Pronóstico 14 d");
+    if (hasLow) legend(K.gold, narrow ? "▬ Más barata" : "▬ Oferta más barata");
+    legend(withA(K.text, .75), narrow ? "┄● Venta" : "┄● Precio medio de venta");
+    if (current.fair && !narrow) legend(K.muted, "┈ Precio justo");
+    if (vol && maxS) legend(K.muted, narrow ? "▮ Vendidos" : "▮ Vendidos por día");
+    if (fq && !narrow) legend(withA(K.gold, .8), "◢ Pronóstico 14 d");
 
-    chartState = { data, pts, margin, chartH, w, h, getY };
+    chartState = { data, pts, margin, chartH, volTop, volH, w, h, getY };
     if (hoverIdx != null && hoverIdx < data.length) drawHover(ctx, hoverIdx);
   }
 
   function drawHover(ctx, i) {
     const K = chartColors();
-    const { data, pts, margin, chartH, w } = chartState;
-    const d = data[i], [x, y] = pts[i];
+    const { data, pts, margin, volTop, volH, w } = chartState;
+    const d = data[i], [x] = pts[i];
     ctx.save();
     ctx.strokeStyle = K.cross; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(x, margin.top); ctx.lineTo(x, margin.top + chartH); ctx.stroke();
-    ctx.fillStyle = K.gold; ctx.strokeStyle = K.surface; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.arc(x, y, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x, margin.top); ctx.lineTo(x, (volH ? volTop + volH : margin.top + chartState.chartH)); ctx.stroke();
+    ctx.strokeStyle = K.surface; ctx.lineWidth = 2;
+    if (d.avg) {
+      ctx.fillStyle = K.text;
+      ctx.beginPath(); ctx.arc(x, chartState.getY(d.avg), 4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    }
     if (d.low) {
-      ctx.fillStyle = K.green;
-      ctx.beginPath(); ctx.arc(x, chartState.getY(d.low), 4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = K.gold;
+      ctx.beginPath(); ctx.arc(x, chartState.getY(d.low), 4.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     }
     ctx.restore();
 
     const tip = $("chart-tip");
-    const rows = [`<b>${d.t != null ? fmtDate(d.t) : `hace ${data.length - 1 - i} días con ventas`}</b>`,
-      `<span style="color:var(--accent)">Precio medio</span> <span class="num">${fmt(d.avg)}</span>`];
-    if (d.low) rows.push(`<span style="color:var(--green)">Más baja</span> <span class="num">${fmt(d.low)}</span>`);
-    if (d.sold != null) rows.push(`Vendidos ${fmt(d.sold)}`);
-    if (d.offers != null) rows.push(`Ofertas ${fmt(d.offers)}`);
-    if (current.fair) rows.push(`<span style="color:var(--muted)">vs justo ${pct((d.avg - current.fair) / current.fair)}</span>`);
+    const ref = d.low || d.avg;
+    const rows = [`<b>${d.t != null ? fmtDate(d.t) : `hace ${data.length - 1 - i} días con ventas`}</b>`];
+    if (d.low) rows.push(`<span style="color:var(--gold)">Oferta más barata</span> <span class="num">${fmt(d.low)}</span>`);
+    rows.push(d.avg ? `Precio medio de venta <span class="num">${fmt(d.avg)}</span>` : `<span style="color:var(--muted)">Sin ventas ese día</span>`);
+    if (d.sold) rows.push(`Vendidos ${fmt(d.sold)}`);
+    if (d.offers != null) rows.push(`Ofertas abiertas ${fmt(d.offers)}`);
+    if (current.fair && ref) rows.push(`<span style="color:var(--muted)">vs justo ${pct((ref - current.fair) / current.fair)}</span>`);
     tip.innerHTML = rows.join("<br>");
     tip.hidden = false;
     const tw = tip.offsetWidth;
