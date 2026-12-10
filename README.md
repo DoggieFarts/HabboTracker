@@ -26,6 +26,7 @@ El sello sale en la ficha (grande, con la razón), en Explorar, en Salidas de ti
 - **Índice del mercado:** cómo se mueve el precio del furni típico contra su propio nivel de los últimos dos años, con su cambio a 7, 30 y 90 días.
 - **Pronóstico por furni:** rango probable del precio dentro de 14 días (XGBoost por cuantiles) y la probabilidad de ganar si compras al precio actual, ya con comisión. Se dibuja en la gráfica del detalle.
 - **Historial de 2 años** por furni, traído de habboapi.site. La gráfica muestra los datos de cada día al pasar el mouse y tiene rangos de 7 días a todo el historial.
+- **Gráfica del historial:** la línea principal (dorada, en escalones) es la oferta más barata de cada día, también los días sin ventas; se guarda desde el 30 sep 2026, antes solo hay precio medio de venta. El precio medio de venta va punteado, con un punto por día con ventas. Abajo, en su propia franja, las piezas vendidas por día. Si un día raro pasa de 1.5 veces el percentil 90 de los precios del periodo, el eje se corta en 1.3 veces ese percentil (marcado con dos rayitas) y los picos llevan una flechita arriba; el valor real sale al pasar el mouse.
 
 ## Archivos
 
