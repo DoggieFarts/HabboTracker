@@ -1,0 +1,2920 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1016">
+<meta name="description" content="Precios del Mercadillo de Habbo: qué conviene comprar y vender ahora, precio justo, historial de 2 años y precios en vivo.">
+<title>Furnómetro — precios del Mercadillo de Habbo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%233A2A06' d='M5 0h6v1h-6zM3 1h2v1h-2zM11 1h2v1h-2zM2 2h1v1h-1zM13 2h1v1h-1zM1 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM14 4h1v1h-1zM0 5h1v1h-1zM15 5h1v1h-1zM0 6h1v1h-1zM15 6h1v1h-1zM0 7h1v1h-1zM15 7h1v1h-1zM0 8h1v1h-1zM15 8h1v1h-1zM0 9h1v1h-1zM15 9h1v1h-1zM0 10h1v1h-1zM15 10h1v1h-1zM1 11h1v1h-1zM14 11h1v1h-1zM1 12h1v1h-1zM14 12h1v1h-1zM2 13h1v1h-1zM13 13h1v1h-1zM3 14h2v1h-2zM11 14h2v1h-2zM5 15h6v1h-6z'/%3E%3Cpath fill='%23F2B33D' d='M7 2h2v1h-2zM5 3h6v1h-6zM4 4h3v1h-3zM9 4h3v1h-3zM3 5h2v1h-2zM11 5h2v1h-2zM3 6h1v1h-1zM12 6h1v1h-1zM2 7h2v1h-2zM12 7h2v1h-2zM2 8h1v1h-1zM13 8h1v1h-1zM3 9h10v1h-10zM3 10h2v1h-2zM6 10h4v1h-4zM11 10h2v1h-2zM4 11h1v1h-1zM6 11h4v1h-4zM11 11h1v1h-1zM5 12h6v1h-6z'/%3E%3Cpath fill='%23FFD98A' d='M5 1h6v1h-6zM3 2h4v1h-4zM9 2h1v1h-1zM2 3h3v1h-3zM2 4h2v1h-2zM1 5h2v1h-2zM1 6h2v1h-2zM1 7h1v1h-1zM1 8h1v1h-1zM1 9h2v1h-2zM1 10h1v1h-1z'/%3E%3Cpath fill='%23C98A17' d='M10 2h3v1h-3zM11 3h3v1h-3zM12 4h2v1h-2zM13 5h2v1h-2zM13 6h2v1h-2zM14 7h1v1h-1zM14 8h1v1h-1zM13 9h2v1h-2zM2 10h1v1h-1zM13 10h2v1h-2zM2 11h2v1h-2zM12 11h2v1h-2zM2 12h3v1h-3zM11 12h3v1h-3zM3 13h4v1h-4zM9 13h4v1h-4zM5 14h6v1h-6z'/%3E%3Cpath fill='%23FFF0CD' d='M7 4h2v1h-2zM5 5h6v1h-6zM6 6h6v1h-6zM8 7h4v1h-4zM3 8h2v1h-2zM9 8h4v1h-4z'/%3E%3Cpath fill='%231A1206' d='M4 6h2v1h-2zM4 7h4v1h-4zM5 8h4v1h-4zM5 10h1v1h-1zM10 10h1v1h-1zM5 11h1v1h-1zM10 11h1v1h-1zM7 13h2v1h-2z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script>try { if (localStorage.getItem("tema") === "claro") document.documentElement.dataset.theme = "claro"; } catch (e) {}</script>
+<style>
+  /* Furnómetro: app de finanzas limpia. Oscuro por defecto y claro a elegir (botón del encabezado).
+     Letra Geist y cifras en Geist Mono. Un solo color de marca, el dorado de los créditos; verde y rojo
+     solo dicen sube/baja y el veredicto (COMPRA verde, VENDE rojo, ESPERA gris). Paneles sin borde. */
+  :root {
+    --bg: #0B1016;
+    --surface: #121921;
+    --surface-2: #18212B;      /* hover y fondos suaves dentro de paneles */
+    --surface-3: #1F2935;
+    --pic: #18212B;            /* fondo del recuadro del furni */
+    --border: #222D39;
+    --border-strong: #33414F;
+    --text: #EAF0F5;
+    --muted: #8D9BA9;
+    --faint: #8391A0;
+    --accent: #F2B33D;         /* dorado de los créditos */
+    --gold: #F2B33D;           /* líneas y gráficas */
+    --gold-soft: #2A2110;
+    --gold-ink: #F5C463;
+    --green: #3FCF8E;
+    --green-soft: #10291F;
+    --red: #FF6F61;
+    --red-soft: #2B1517;
+    --ink: #F2B33D;            /* botones principales */
+    --on-ink: #1A1206;
+    --grid: #1A232D;           /* líneas de las gráficas */
+    --cross: rgba(234, 240, 245, .3);
+    --bars: rgba(141, 155, 169, .28);
+    --font-head: Geist, system-ui, sans-serif;
+    --font-body: Geist, system-ui, sans-serif;
+    --font-mono: 'Geist Mono', ui-monospace, monospace;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow: none;
+    --shadow-hover: none;
+    --wrap: 1240px;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --z-sticky: 10; --z-nav: 20; --z-overlay: 50;
+    color-scheme: dark;
+  }
+  :root[data-theme="claro"] {
+    --bg: #F4F5F2;
+    --surface: #FFFFFF;
+    --surface-2: #F7F8F5;
+    --surface-3: #ECEEE9;
+    --pic: #F0F1EC;
+    --border: #E2E4DD;
+    --border-strong: #CDD1C8;
+    --text: #14181C;
+    --muted: #5E6670;
+    --faint: #626A74;
+    --accent: #9A6500;
+    --gold: #C98A12;
+    --gold-soft: #FBF0D6;
+    --gold-ink: #7D5200;
+    --green: #0E7A4E;
+    --green-soft: #DDF2E7;
+    --red: #C23A2C;
+    --red-soft: #FBE6E2;
+    --ink: #14181C;
+    --on-ink: #FFFFFF;
+    --grid: #ECEEE8;
+    --cross: rgba(20, 24, 28, .28);
+    --bars: rgba(120, 110, 90, .22);
+    color-scheme: light;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+  button, input, select { font: inherit; color: inherit; }
+  a { color: var(--text); }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 6px; }
+  h1, h2, h3, .brand { font-family: var(--font-head); letter-spacing: -0.02em; text-wrap: balance; }
+  .num, .price-val, .value, .mono { font-variant-numeric: tabular-nums; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .coin { width: 14px; height: 14px; flex-shrink: 0; image-rendering: pixelated; }
+
+  /* ---------- Encabezado ---------- */
+  .site-head {
+    position: sticky; top: 0; z-index: var(--z-nav);
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .2s;
+  }
+  .site-head.scrolled { border-bottom-color: var(--border); }
+  .head-in { display: flex; align-items: center; gap: 24px; max-width: var(--wrap); margin: 0 auto; padding: 14px 24px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; color: var(--text); text-decoration: none; flex-shrink: 0; }
+  .brand svg { width: 28px; height: 28px; image-rendering: pixelated; }
+  .brand small { font-family: var(--font-body); font-weight: 500; font-size: 13px; color: var(--muted); letter-spacing: 0; }
+  .top-nav { display: flex; gap: 2px; margin-left: auto; }
+  .top-nav .nav-item {
+    min-height: 40px; padding: 8px 12px;
+    background: none; border: 0; border-radius: 99px;
+    color: var(--muted); font-weight: 500; cursor: pointer;
+    transition: color .2s, background-color .2s;
+  }
+  .top-nav .nav-item:hover { color: var(--text); background: var(--surface-3); }
+  .top-nav .nav-item.active { color: var(--text); background: var(--surface); font-weight: 600; box-shadow: 0 0 0 1px var(--border); }
+  .head-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .status-pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 6px 12px; border-radius: 99px;
+    background: var(--surface-3); color: var(--muted);
+    font-size: 13px; font-weight: 600; white-space: nowrap;
+  }
+  #live-indicator { background: var(--green-soft); color: var(--green); }
+  #live-indicator.offline { background: var(--red-soft); color: var(--red); }
+  .pulse { width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: pulse-ring 2s ease-out infinite; }
+  #live-indicator.offline .pulse { animation: none; }
+  @keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--green) 45%, transparent); } 70%, 100% { box-shadow: 0 0 0 7px transparent; } }
+
+  /* ---------- Barra inferior (celular) ---------- */
+  .tabbar { display: none; }
+  .more-menu { display: none; }
+
+  /* ---------- Contenido ---------- */
+  main { display: block; max-width: var(--wrap); margin: 0 auto; padding: 8px 24px 40px; }
+  main:focus { outline: none; }
+  .view-content { display: none; }
+  .view-content.active { display: block; animation: view-in .25s ease-out; }
+  @keyframes view-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .view-header { margin: 18px 0 22px; }
+  .eyebrow { font-size: 13px; font-weight: 600; color: var(--accent); margin: 0 0 4px; }
+  .view-header h1 { font-size: clamp(30px, 4vw, 42px); line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 8px; }
+  .view-header p { color: var(--muted); margin: 0; max-width: 68ch; }
+
+  /* ---------- Portada ---------- */
+  .hero { margin: 22px 0 34px; }
+  .hero h1 { font-size: clamp(34px, 5vw, 56px); line-height: 1.02; letter-spacing: -0.035em; margin: 0 0 10px; max-width: 15ch; font-weight: 700; }
+  .hero > p { color: var(--muted); margin: 0 0 20px; max-width: 60ch; }
+  .sbox {
+    position: relative; display: flex; align-items: center; gap: 12px; max-width: 640px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 4px 8px 4px 18px; box-shadow: none;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .sbox:focus-within { border-color: var(--border-strong); box-shadow: 0 0 0 4px var(--surface-3); }
+  .sbox > svg { color: var(--muted); flex-shrink: 0; }
+  .sbox input { flex: 1; min-width: 0; min-height: 50px; border: 0; outline: none; background: none; font-size: 17px; font-weight: 500; }
+  .sbox input::placeholder { color: var(--faint); }
+  .sbox:focus-within { outline: none; }
+  .sbox input:focus-visible { outline: none; }
+  .sbox kbd { font: 600 12px var(--font-body); color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 1px 7px; }
+  .chips { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+  .chip-btn {
+    min-height: 40px; padding: 8px 14px; border-radius: 99px;
+    background: var(--surface); border: 1px solid var(--border);
+    color: var(--text); font-weight: 500; font-size: 14px; cursor: pointer;
+    transition: border-color .2s, background-color .2s, color .2s;
+  }
+  .chip-btn:hover { border-color: var(--border-strong); }
+  .chip-btn[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
+
+  .rail { margin: 0 0 38px; }
+  .rail-h { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+  .rail-h h2 { margin: 0; font-size: 24px; font-weight: 700; }
+  .rail-h p { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+  .see-all {
+    flex-shrink: 0; min-height: 40px; padding: 8px 4px;
+    background: none; border: 0; color: var(--text); font-weight: 600; font-size: 14px;
+    cursor: pointer; text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 4px;
+  }
+  .see-all:hover { text-decoration-color: currentColor; }
+
+  .track {
+    display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 5 * 14px) / 6);
+    gap: 14px; overflow-x: auto; padding: 2px 2px 10px; margin: 0 -2px;
+    scroll-snap-type: x mandatory; scrollbar-width: thin; overscroll-behavior-x: contain;
+  }
+  .card {
+    position: relative; scroll-snap-align: start;
+    display: flex; flex-direction: column; text-align: left;
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 12px; color: var(--text); cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: transform .2s var(--ease), box-shadow .2s;
+  }
+  .card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+  .card:active { transform: translateY(0); }
+  .pic { position: relative; height: 136px; border-radius: 12px; display: grid; place-items: center; background: var(--pic); }
+  .pic img { width: 76px; height: 76px; object-fit: contain; image-rendering: pixelated; }
+  .badge-tag { white-space: nowrap; position: absolute; top: 8px; left: 8px; padding: 3px 9px; border-radius: 99px; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .t-green { background: var(--green-soft); color: var(--green); }
+  .t-red { background: var(--red-soft); color: var(--red); }
+  .t-gold { background: var(--gold-soft); color: var(--gold-ink); }
+  .t-grey { background: var(--surface-3); color: var(--muted); }
+  .card-name { display: block; margin: 10px 2px 2px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0 2px; }
+  .price { display: inline-flex; align-items: center; gap: 5px; font: 700 18px var(--font-head); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .no-offer { font-size: 14px; font-weight: 600; color: var(--muted); line-height: 27px; }
+  .card-row small { color: var(--muted); font-size: 12.5px; white-space: nowrap; }
+  .track > .empty-card { grid-column: 1 / -1; }
+
+  .feature { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .feature-col { display: grid; gap: 14px; align-content: start; min-width: 0; }
+  .feature-col > h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0; font-size: 15px; font-weight: 600; font-family: var(--font-body); letter-spacing: 0; color: var(--muted); }
+  .big {
+    display: grid; grid-template-columns: 150px 1fr; gap: 18px; align-items: center;
+    width: 100%; text-align: left; color: var(--text);
+    background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+    padding: 14px; cursor: pointer; box-shadow: var(--shadow);
+    transition: transform .2s var(--ease), box-shadow .2s;
+  }
+  .big:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+  .big .pic { height: 150px; }
+  .big .pic img { width: 96px; height: 96px; }
+  .big .big-name { display: block; margin: 0 0 4px; font: 700 21px/1.15 var(--font-head); letter-spacing: -0.02em; overflow-wrap: anywhere; }
+  .big .why { display: block; color: var(--muted); font-size: 14px; }
+  .big .why b { color: var(--text); font-weight: 600; }
+  .big .price { font-size: 26px; margin-top: 10px; }
+  .big .price .coin { width: 18px; height: 18px; }
+  .empty-card { background: var(--surface); border: 1px dashed var(--border-strong); border-radius: 22px; padding: 22px; color: var(--muted); font-size: 14px; }
+  .empty-card strong { display: block; color: var(--text); font-size: 15px; margin-bottom: 2px; }
+
+  .pulse-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+
+  /* ---------- Tarjetas y secciones ---------- */
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 24px; }
+  .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; min-width: 0; box-shadow: var(--shadow); }
+  .stat-card .label { display: block; color: var(--muted); font-size: 13px; font-weight: 500; margin-bottom: 6px; }
+  .stat-card .value { display: block; font: 700 26px/1.15 var(--font-head); margin-bottom: 4px; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+  .stat-card .value.up { color: var(--green); }
+  .stat-card .value.down { color: var(--red); }
+  .stat-card .trend { display: block; font-size: 12.5px; color: var(--muted); }
+  .trend.up { color: var(--green); }
+  .trend.down { color: var(--red); }
+  /* las 4 cifras de estado de la portada, en una lista */
+  #home-view .stats-grid { grid-template-columns: 1fr; gap: 0; margin: 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+  #home-view .stat-card { background: none; border: 0; box-shadow: none; border-radius: 0; padding: 13px 18px; display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-items: baseline; }
+  #home-view .stat-card + .stat-card { border-top: 1px solid var(--border); }
+  #home-view .stat-card .label { margin: 0; font-size: 14px; color: var(--text); font-weight: 600; }
+  #home-view .stat-card .value { grid-row: 1 / 3; grid-column: 2; align-self: center; font-size: 20px; margin: 0; text-align: right; }
+  #home-view .stat-card .trend { grid-column: 1; }
+
+  .data-section { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .section-header { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; }
+  .section-header h2 { font-size: 20px; font-weight: 700; margin: 0; }
+
+  /* Controles segmentados */
+  .controls { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; background: var(--surface-3); border-radius: 99px; }
+  .btn-filter {
+    min-height: 36px; padding: 6px 14px;
+    background: transparent; border: none; border-radius: 99px;
+    color: var(--muted); font-size: 13.5px; font-weight: 600;
+    cursor: pointer; transition: color .2s, background-color .2s, box-shadow .2s;
+  }
+  .btn-filter:hover { color: var(--text); }
+  .btn-filter[aria-pressed="true"] { background: var(--surface-2); color: var(--text); box-shadow: none; }
+
+  .explore-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .explore-bar .sbox { flex: 1 1 340px; max-width: 520px; box-shadow: none; border-radius: 99px; }
+  .explore-bar .sbox input { min-height: 44px; font-size: 16px; }
+  .explore-bar .chips { margin: 0 0 14px; }
+  .result-note { margin: 0 0 10px; color: var(--muted); font-size: 13.5px; }
+
+  /* ---------- Tablas ---------- */
+  .market-table { width: 100%; border-collapse: collapse; text-align: left; }
+  .market-table th { position: sticky; top: 0; padding: 11px 20px; background: var(--surface-2); color: var(--muted); font-size: 12.5px; font-weight: 600; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  .market-table td { padding: 11px 20px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  .market-table tbody tr:last-child td { border-bottom: none; }
+  .market-table tbody tr { cursor: pointer; transition: background-color .15s; }
+  .market-table tbody tr:hover { background: var(--surface-2); }
+  .market-table tbody tr:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; background: var(--surface-2); }
+  .market-table th.r, .market-table td.r { text-align: right; }
+
+  .furni-cell { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .furni-icon { width: 44px; height: 44px; flex-shrink: 0; background: var(--pic); border-radius: 10px; display: grid; place-items: center; }
+  .furni-icon img { max-width: 34px; max-height: 34px; image-rendering: pixelated; }
+  .furni-name { display: block; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 30ch; }
+  .furni-key { display: block; color: var(--faint); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 30ch; }
+
+  .spark { display: block; }
+  .price-val { font-weight: 600; font-size: 15px; white-space: nowrap; }
+  .delta-pill { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 99px; font-size: 12.5px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .delta-pill.down { background: var(--green-soft); color: var(--green); }
+  .delta-pill.up { background: var(--red-soft); color: var(--red); }
+  .delta-pill.flat { background: var(--surface-3); color: var(--muted); }
+
+  .more-btn { display: block; width: 100%; min-height: 50px; background: transparent; border: none; border-top: 1px solid var(--border); color: var(--text); font-weight: 600; cursor: pointer; transition: background-color .2s; }
+  .more-btn:hover { background: var(--surface-2); }
+
+  /* ---------- Ficha del furni: página completa ---------- */
+  .overlay { position: fixed; inset: 0; z-index: var(--z-overlay); background: var(--bg); visibility: hidden; opacity: 0; transition: opacity .2s, visibility 0s .2s; }
+  .overlay.active { visibility: visible; opacity: 1; transition: opacity .2s; }
+  .detail-panel { height: 100%; overflow-y: auto; overscroll-behavior: contain; }
+  .detail-wrap { max-width: var(--wrap); margin: 0 auto; padding: 16px 24px 48px; }
+  .detail-top { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; color: var(--muted); font-size: 13px; }
+  .close-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 8px 14px 8px 10px; background: var(--surface); border: 0; border-radius: 10px; color: var(--text); font-weight: 600; cursor: pointer; transition: background-color .2s; }
+  .close-btn:hover { background: var(--surface-3); }
+  .detail-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 24px; align-items: stretch; margin-bottom: 20px; }
+  .detail-title { display: flex; align-items: center; gap: 20px; min-width: 0; }
+  .detail-title .furni-icon { width: 128px; height: 128px; border-radius: 18px; background: radial-gradient(circle at 50% 60%, var(--surface-2), var(--surface)); border: 0; }
+  .detail-title .furni-icon img { max-width: 80px; max-height: 80px; }
+  #detail-name { margin: 0 0 4px; font-size: clamp(26px, 3.2vw, 40px); line-height: 1.05; font-weight: 700; letter-spacing: -0.035em; }
+  #detail-key { color: var(--muted); font: 12.5px var(--font-mono); overflow-wrap: anywhere; }
+  .detail-prices { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 28px; margin-top: 12px; }
+  .detail-prices .label { display: block; font-size: 12px; color: var(--muted); }
+  #detail-price { display: block; font: 600 44px/1 var(--font-mono); letter-spacing: -0.03em; }
+  #detail-price.none { font-size: 22px; line-height: 44px; color: var(--muted); }
+  #detail-fair { display: block; font: 600 20px/1.2 var(--font-mono); }
+  .detail-prices .trend { display: block; max-width: 40ch; font-size: 12px; color: var(--muted); }
+  .detail-cols { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 20px; align-items: start; }
+  .detail-main, .detail-side { min-width: 0; }
+  .detail-side > * { margin-top: 0; }
+  .panel-heading { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; margin: 8px 0 12px; }
+  .panel-heading h2 { font-size: 18px; font-weight: 700; margin: 0; }
+  .chart-container { position: relative; width: 100%; height: 340px; margin-bottom: 24px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+  canvas { width: 100% !important; height: 100% !important; display: block; }
+  #chart { cursor: crosshair; touch-action: pan-y; }
+  .chart-tip { position: absolute; pointer-events: none; background: var(--surface-3); color: var(--text); border: 1px solid var(--border-strong); border-radius: 10px; padding: 8px 11px; font-size: 12.5px; line-height: 1.6; white-space: nowrap; font-variant-numeric: tabular-nums; box-shadow: none; z-index: 2; }
+  .radar-box { background: var(--gold-soft); border-color: transparent; margin-bottom: 20px; }
+  .radar-box .label { color: var(--gold-ink); font-weight: 700; }
+  .radar-box p { margin: 6px 0 10px; }
+  .radar-box ul { margin: 0; padding-left: 18px; color: var(--muted); }
+  .info-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 16px; font-size: 14px; }
+
+  .radar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .radar-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; cursor: pointer; box-shadow: var(--shadow); transition: transform .2s var(--ease), box-shadow .2s; }
+  .radar-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+  .radar-card .label { display: block; font-size: 12.5px; color: var(--muted); }
+  .radar-card .value { display: block; font: 700 24px var(--font-head); }
+  .radar-card .trend { font-size: 12.5px; color: var(--muted); }
+  .radar-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-size: 12px; padding: 3px 9px; border-radius: 99px; background: var(--surface-3); color: var(--muted); }
+  .radar-grid > .empty { grid-column: 1 / -1; }
+
+  .budget-form { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; margin-bottom: 24px; max-width: 640px; box-shadow: var(--shadow); }
+  .form-group { margin-bottom: 20px; }
+  .form-label { display: block; margin-bottom: 8px; color: var(--muted); font-weight: 600; font-size: 14px; }
+  .form-input { width: 100%; min-height: 46px; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 14px; font-size: 16px; font-variant-numeric: tabular-nums; outline: none; transition: border-color .2s, box-shadow .2s; }
+  .form-input:focus { border-color: var(--border-strong); box-shadow: 0 0 0 4px var(--surface-3); }
+  .btn-submit { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 24px; background: var(--ink); color: var(--on-ink); border: none; border-radius: 10px; font-weight: 600; text-decoration: none; cursor: pointer; transition: filter .2s, transform .1s; }
+  .btn-submit:hover { filter: brightness(1.08); }
+  .btn-submit:active { transform: translateY(1px); }
+
+  .now-empty { margin: 0; }
+  .site-foot { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; max-width: var(--wrap); margin: 8px auto 0; padding: 24px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); }
+  .site-foot p { margin: 0; max-width: 70ch; }
+  .foot-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .foot-tools label { font-weight: 600; color: var(--text); }
+  .hotel-select { min-height: 40px; padding: 6px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 99px; cursor: pointer; }
+
+  /* Índice del mercado */
+  .market-index { margin: 0; }
+  .index-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { display: inline-flex; align-items: baseline; gap: 6px; padding: 5px 11px; border-radius: 99px; background: var(--surface-3); font-size: 12.5px; color: var(--muted); }
+  .chip b { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text); }
+  .chip.up b { color: var(--green); }
+  .chip.down b { color: var(--red); }
+  .index-chart { position: relative; height: 190px; padding: 8px 12px 4px; }
+  .index-chart svg { display: block; width: 100%; height: 100%; overflow: visible; cursor: crosshair; touch-action: pan-y; }
+  .index-note { padding: 0 20px 14px; margin: 0; font-size: 12.5px; color: var(--muted); }
+
+  /* Gráfica de las últimas 48 h y señales del detalle */
+  .intra-box { margin-bottom: 24px; }
+  .intra-chart { position: relative; height: 200px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+  .intra-chart svg { display: block; width: 100%; height: 100%; overflow: visible; cursor: crosshair; touch-action: pan-y; }
+  .intra-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 8px 2px 0; font-size: 12px; color: var(--muted); }
+  .intra-legend i { display: inline-block; width: 12px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+  .sell-box { margin-top: 12px; background: var(--red-soft); border-color: transparent; }
+  .sell-box .label { color: var(--red); font-weight: 700; }
+  .buy-box { margin-top: 12px; background: var(--green-soft); border-color: transparent; }
+  .buy-box .label { color: var(--green); font-weight: 700; }
+
+  .forecast-box { margin-bottom: 20px; }
+  .exit-box { margin-bottom: 24px; }
+  .only-sm { display: none; }
+  .delta-pill.fall { background: var(--red-soft); color: var(--red); }
+  .delta-pill.rise { background: var(--green-soft); color: var(--green); }
+  .exit-box .label { color: var(--text); font-weight: 700; }
+  .exit-lead { margin: 2px 0 14px; color: var(--muted); }
+  .exit-lead b { color: var(--text); font-variant-numeric: tabular-nums; }
+  .exit-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .exit-col { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; background: var(--surface-2); }
+  .exit-col .h { display: block; font-size: 12px; color: var(--muted); font-weight: 600; }
+  .exit-col .verdict { display: block; font: 700 17px/1.25 var(--font-head); margin: 2px 0 10px; }
+  .exit-col .verdict.down { color: var(--red); }
+  .exit-col .verdict.up { color: var(--green); }
+  .exit-col .verdict.flat { color: var(--gold-ink); }
+  .exit-col dl { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; margin: 0; font-size: 13px; }
+  .exit-col dt { color: var(--muted); }
+  .exit-col dd { margin: 0; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  .exit-col .prob-bar { margin-top: 8px; }
+  @media (max-width: 560px) { .exit-cols { grid-template-columns: 1fr; } }
+  .forecast-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 4px; }
+  .forecast-grid .k { display: block; font-size: 12px; color: var(--muted); }
+  .forecast-grid .v { display: block; font: 700 19px var(--font-head); font-variant-numeric: tabular-nums; }
+  .prob-bar { height: 6px; border-radius: 99px; background: var(--surface-3); overflow: hidden; margin-top: 6px; }
+  .prob-bar span { display: block; height: 100%; border-radius: 99px; }
+  .fine { font-size: 12.5px; color: var(--muted); margin: 12px 0 0; }
+
+  .models-table td, .models-table th { padding: 10px 16px; }
+  .models-table tbody tr { cursor: default; }
+  .models-table tbody tr:hover { background: transparent; }
+  .badge { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 99px; font-size: 11px; font-weight: 700; background: var(--gold-soft); color: var(--gold-ink); vertical-align: 1px; }
+
+  .note { font-size: 12px; font-weight: 500; color: var(--faint); white-space: nowrap; }
+  .deal-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; align-items: end; padding: 18px 20px; }
+  .deal-filters .form-group { margin: 0; }
+  .deal-filters .form-input { min-height: 42px; font-size: 15px; }
+  .deal-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 0 20px 16px; }
+  .btn-ghost { min-height: 40px; padding: 8px 16px; background: transparent; border: 1px solid var(--border-strong); border-radius: 99px; color: var(--text); font-weight: 600; cursor: pointer; transition: background-color .2s; }
+  .btn-ghost:hover { background: var(--surface-3); }
+  .callout { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; margin-bottom: 20px; border-radius: var(--radius-sm); background: var(--gold-soft); color: var(--text); font-size: 14px; }
+  .callout svg { flex-shrink: 0; color: var(--gold-ink); margin-top: 2px; }
+
+  .empty { padding: 44px 24px; text-align: center; color: var(--muted); }
+  .empty strong { display: block; color: var(--text); font-size: 16px; margin-bottom: 6px; }
+  .hidden { display: none !important; }
+  [hidden] { display: none !important; }
+
+  /* ---------- Responsivo ---------- */
+  @media (max-width: 1100px) {
+    .top-nav .nav-item { padding: 8px 9px; }
+    .track { grid-auto-columns: calc((100% - 3 * 14px) / 4); }
+  }
+  @media (max-width: 960px) {
+    .top-nav { display: none; }
+    .head-actions { margin-left: auto; }
+    body { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+    /* barra flotante abajo, como en las apps de compras */
+    .tabbar {
+      display: flex; position: fixed; z-index: var(--z-nav);
+      left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom));
+      padding: 6px; gap: 2px;
+      background: var(--surface); border-radius: 18px;
+      box-shadow: 0 14px 34px -14px rgba(0, 0, 0, .45); border: 1px solid var(--border);
+    }
+    .tabbar .nav-item {
+      flex: 1; min-width: 0; min-height: 52px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      background: none; border: 0; border-radius: 16px;
+      color: var(--muted); font-size: 11.5px; font-weight: 600; cursor: pointer;
+    }
+    .tabbar .nav-item svg { width: 20px; height: 20px; }
+    .tabbar .nav-item.active, .tabbar .nav-item[aria-expanded="true"] { color: var(--text); background: var(--surface-3); }
+    .tabbar .nav-item span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    .more-menu {
+      display: grid; position: fixed; z-index: var(--z-nav);
+      right: 12px; bottom: calc(86px + env(safe-area-inset-bottom)); min-width: 200px;
+      padding: 6px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      box-shadow: 0 18px 40px -16px rgba(0, 0, 0, .45);
+    }
+    .more-menu[hidden] { display: none !important; }
+    .more-menu .nav-item { min-height: 46px; padding: 10px 14px; text-align: left; background: none; border: 0; border-radius: 12px; font-weight: 600; cursor: pointer; }
+    .more-menu .nav-item.active { background: var(--surface-3); }
+    .more-menu .nav-item:hover { background: var(--surface-2); }
+    .feature { grid-template-columns: 1fr; }
+    .pulse-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 767px) {
+    .head-in { padding: 12px 16px; gap: 12px; }
+    .brand { font-size: 18px; }
+    .brand small { display: none; }
+    main { padding: 4px 16px 24px; }
+    .hero { margin: 12px 0 28px; }
+    .sbox kbd { display: none; }
+    .rail { margin-bottom: 30px; }
+    .rail-h h2 { font-size: 21px; }
+    .track { grid-auto-columns: minmax(150px, 44%); gap: 10px; }
+    .card { padding: 10px; border-radius: 16px; }
+    .pic { height: 118px; }
+    .pic img { width: 64px; height: 64px; }
+    .price { font-size: 16px; }
+    .big { grid-template-columns: 104px 1fr; gap: 14px; padding: 12px; border-radius: 18px; }
+    .big .pic { height: 104px; }
+    .big .pic img { width: 68px; height: 68px; }
+    .big .big-name { font-size: 18px; }
+    .big .why { font-size: 13px; }
+    .big .price { font-size: 21px; margin-top: 6px; }
+    .forecast-grid { grid-template-columns: 1fr 1fr; }
+    .forecast-grid > :last-child { grid-column: 1 / -1; }
+    .stats-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .stat-card { padding: 14px; }
+    .stat-card .value { font-size: 21px; }
+    .market-table th, .market-table td { padding: 10px 8px; }
+    .market-table th:first-child, .market-table td:first-child { padding-left: 12px; }
+    .market-table th:last-child, .market-table td:last-child { padding-right: 12px; }
+    .delta-pill { font-size: 12px; padding: 3px 7px; }
+    .col-spark, .col-hide-sm { display: none; }
+    .only-sm { display: block; }
+    .furni-icon { width: 40px; height: 40px; }
+    .furni-name, .furni-key { max-width: 12ch; }
+    /* En vivo: la ganancia y el porcentaje van a la derecha y tienen que verse sin desplazar la tabla */
+    #live-view .furni-name, #live-view .furni-key { max-width: 11ch; }
+    #live-view .furni-cell { gap: 8px; }
+    #live-view .market-table th, #live-view .market-table td { padding: 10px 8px; }
+    .detail-wrap { padding: 12px 16px calc(32px + env(safe-area-inset-bottom)); }
+    .detail-title .furni-icon { width: 64px; height: 64px; border-radius: 14px; }
+    .detail-title .furni-icon img { max-width: 48px; max-height: 48px; }
+    #detail-name { font-size: 22px; }
+    .section-header { padding: 14px 16px; }
+    .site-foot { padding: 20px 16px; }
+  }
+  @media (max-width: 360px) {
+    .track { grid-auto-columns: minmax(140px, 48%); }
+    .big { grid-template-columns: 84px 1fr; }
+    .big .pic { height: 84px; }
+    .big .pic img { width: 56px; height: 56px; }
+    .tabbar .nav-item { font-size: 10.5px; }
+    #live-view .furni-icon { display: none; }
+    .furni-name, .furni-key { max-width: 11ch; }
+    .market-table .furni-icon { display: none; }
+    #live-view .furni-name, #live-view .furni-key { max-width: 10ch; }
+  }
+  /* ---------- Furnómetro: piezas propias ---------- */
+  .price, .price-val, .value, .num, .mono, .delta-pill, .badge-tag, .stat-card .value, .radar-card .value, .forecast-grid .v, .exit-col dd { font-family: var(--font-mono); }
+  .stat-card .value, .radar-card .value, .forecast-grid .v { font-weight: 600; }
+  /* paneles sin borde ni sombra: el fondo basta para separarlos */
+  .card, .big, .stat-card, .data-section, .radar-card, .budget-form, .info-row, .chart-container, .intra-chart, .empty-card, .exit-col, .sbox { border-color: transparent; box-shadow: none; }
+  .card:hover, .big:hover, .radar-card:hover { transform: translateY(-2px); box-shadow: none; background: var(--surface-2); }
+  .empty-card { border: 1px dashed var(--border-strong); }
+  .badge-tag, .delta-pill, .chip, .tag, .badge, .status-pill { border-radius: 7px; }
+  .chip-btn, .controls, .btn-filter, .btn-ghost, .hotel-select, .see-all { border-radius: 10px; }
+  .chip-btn { border-color: transparent; background: var(--surface); }
+  .controls { background: var(--surface); }
+  .explore-bar .sbox { border-radius: 12px; background: var(--surface); }
+  .market-table th { background: transparent; }
+  .eyebrow { font: 500 12px var(--font-mono); letter-spacing: .02em; color: var(--muted); }
+  .see-all { text-decoration: none; color: var(--accent); font-weight: 500; }
+  .see-all:hover { text-decoration: underline; }
+
+  /* marca: la mascota es una moneda de crédito con un medidor; la aguja dice el veredicto */
+  .mascota { display: block; image-rendering: pixelated; flex-shrink: 0; }
+  .brand { font: 700 21px/1 var(--font-head); letter-spacing: -0.03em; }
+  .brand svg { width: 32px; height: 32px; }
+
+  /* navegación: texto con subrayado dorado en la sección actual */
+  .top-nav { gap: 22px; margin-left: 12px; }
+  .top-nav .nav-item, .nav-more > .nav-item { min-height: 40px; padding: 8px 0; border-radius: 0; background: none; box-shadow: none; border-bottom: 2px solid transparent; }
+  .top-nav .nav-item:hover { background: none; color: var(--text); }
+  .top-nav .nav-item.active { background: none; box-shadow: none; border-bottom-color: var(--gold); color: var(--text); font-weight: 500; }
+  .nav-more { position: relative; }
+  .nav-more-menu { position: absolute; top: calc(100% + 8px); left: -12px; min-width: 170px; display: grid; padding: 6px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 18px 40px -16px rgba(0, 0, 0, .45); }
+  .nav-more-menu .nav-item { min-height: 40px; padding: 8px 12px; text-align: left; border: 0; border-radius: 8px; }
+  .nav-more-menu .nav-item:hover, .nav-more-menu .nav-item.active { background: var(--surface-2); color: var(--text); }
+  .head-actions { margin-left: auto; }
+  .theme-btn { min-height: 36px; padding: 6px 10px; background: none; border: 0; border-radius: 8px; color: var(--muted); font: 500 12px var(--font-mono); cursor: pointer; }
+  .theme-btn:hover { color: var(--text); background: var(--surface); }
+
+  /* sello del veredicto: igual en todo el sitio */
+  .sello { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px 3px 4px; border-radius: 7px; font: 600 11px var(--font-mono); letter-spacing: .05em; white-space: nowrap; vertical-align: middle; }
+  .sello .mascota { width: 18px; height: 18px; }
+  .s-vende { background: var(--red-soft); color: var(--red); }
+  .s-compra { background: var(--green-soft); color: var(--green); }
+  .s-espera { background: var(--surface-3); color: var(--muted); }
+  .sello-note { display: block; margin-top: 4px; font-size: 12px; color: var(--muted); white-space: normal; }
+  .vblock { border-radius: 18px; padding: 20px 22px; display: grid; grid-template-columns: 88px 1fr; gap: 18px; align-items: center; }
+  .vblock.v-vende { background: var(--red-soft); }
+  .vblock.v-compra { background: var(--green-soft); }
+  .vblock.v-espera { background: var(--surface); }
+  .vblock .mascota { width: 88px; height: 88px; }
+  .verdict-word { font: 800 32px/1 var(--font-head); letter-spacing: -0.02em; }
+  .v-vende .verdict-word { color: var(--red); }
+  .v-compra .verdict-word { color: var(--green); }
+  .v-espera .verdict-word { color: var(--muted); }
+  .verdict-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .verdict-tag { font: 500 11px var(--font-mono); padding: 3px 7px; border-radius: 6px; border: 1px solid currentColor; opacity: .85; }
+  .verdict-why { margin: 8px 0 10px; font-size: 15px; line-height: 1.45; }
+  .verdict-why b { font-family: var(--font-mono); }
+  .verdict-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .verdict-bar span { height: 6px; border-radius: 3px; background: var(--border); }
+  .v-vende .verdict-bar span:nth-child(1) { background: var(--red); }
+  .v-espera .verdict-bar span:nth-child(2) { background: var(--muted); }
+  .v-compra .verdict-bar span:nth-child(3) { background: var(--green); }
+  .verdict-scale { display: flex; justify-content: space-between; margin-top: 5px; font: 11px var(--font-mono); color: var(--muted); }
+
+  /* portada: buscador a la izquierda y cómo leer el veredicto a la derecha */
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 32px; align-items: center; }
+  .guide { background: var(--surface); border-radius: var(--radius); padding: 20px; }
+  .guide-h { display: flex; align-items: center; gap: 14px; margin-bottom: 4px; }
+  .guide-h .mascota { width: 56px; height: 56px; }
+  .guide-h b { display: block; font-size: 16px; }
+  .guide-h span { font-size: 13px; color: var(--muted); }
+  .guide-row { display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: center; padding-top: 12px; margin-top: 12px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); line-height: 1.4; }
+  .big-name .sello { margin-left: 8px; vertical-align: 3px; }
+
+  /* Explorar: furnis sin ventas recientes, atenuados */
+  .dormant-toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--muted); cursor: pointer; }
+  .dormant-toggle input { accent-color: var(--gold); width: 16px; height: 16px; }
+  .market-table tr.dormant { opacity: .6; }
+  .furni-icon { position: relative; }
+  .v-dot { display: none; position: absolute; right: -5px; bottom: -5px; width: 18px; height: 18px; border-radius: 5px; padding: 1px; background: var(--surface); }
+  .v-dot .mascota { width: 16px; height: 16px; }
+
+  .detail-side .exit-cols, .detail-side .forecast-grid { grid-template-columns: 1fr 1fr; }
+  .detail-side .stats-grid { grid-template-columns: 1fr !important; }
+  .detail-side .exit-cols { grid-template-columns: 1fr; }
+  @media (max-width: 1100px) { .top-nav { gap: 16px; } }
+  @media (max-width: 960px) {
+    .nav-more { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .detail-hero { grid-template-columns: 1fr; }
+    .detail-cols { display: flex; flex-direction: column; gap: 0; }
+    .detail-main, .detail-side { display: contents; }
+    #exit-box { order: 1; } .detail-main > .panel-heading { order: 2; } .chart-container { order: 3; }
+    #intra-box { order: 4; } #forecast-box { order: 5; } #radar-box { order: 6; } #detail-extra { order: 7; }
+  }
+  @media (max-width: 767px) {
+    .chart-container { height: 300px; }
+    .vblock { grid-template-columns: 56px 1fr; padding: 16px; gap: 12px; }
+    .vblock .mascota { width: 56px; height: 56px; }
+    .verdict-word { font-size: 26px; }
+    #detail-price { font-size: 36px; }
+    .detail-title { gap: 14px; }
+    .v-dot { display: block; }
+    #exits-recent .delta-pill { font-size: 11.5px; padding: 3px 6px; }
+    .theme-btn { padding: 6px; }
+  }
+  .skip-link { position: fixed; left: 12px; top: -60px; z-index: 1000; padding: 10px 14px; border-radius: 99px; background: var(--ink); color: var(--on-ink); font-weight: 600; text-decoration: none; }
+  .skip-link:focus { top: 12px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" id="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="site-head" id="site-head">
+  <div class="head-in">
+    <a href="./" class="brand" aria-label="Furnómetro, inicio">
+      <svg class="mascota" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#3A2A06" d="M5 0h6v1h-6zM3 1h2v1h-2zM11 1h2v1h-2zM2 2h1v1h-1zM13 2h1v1h-1zM1 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM14 4h1v1h-1zM0 5h1v1h-1zM15 5h1v1h-1zM0 6h1v1h-1zM15 6h1v1h-1zM0 7h1v1h-1zM15 7h1v1h-1zM0 8h1v1h-1zM15 8h1v1h-1zM0 9h1v1h-1zM15 9h1v1h-1zM0 10h1v1h-1zM15 10h1v1h-1zM1 11h1v1h-1zM14 11h1v1h-1zM1 12h1v1h-1zM14 12h1v1h-1zM2 13h1v1h-1zM13 13h1v1h-1zM3 14h2v1h-2zM11 14h2v1h-2zM5 15h6v1h-6z"/><path fill="#F2B33D" d="M7 2h2v1h-2zM5 3h6v1h-6zM4 4h3v1h-3zM9 4h3v1h-3zM3 5h2v1h-2zM11 5h2v1h-2zM3 6h1v1h-1zM12 6h1v1h-1zM2 7h2v1h-2zM12 7h2v1h-2zM2 8h1v1h-1zM13 8h1v1h-1zM3 9h10v1h-10zM3 10h2v1h-2zM6 10h4v1h-4zM11 10h2v1h-2zM4 11h1v1h-1zM6 11h4v1h-4zM11 11h1v1h-1zM5 12h6v1h-6z"/><path fill="#FFD98A" d="M5 1h6v1h-6zM3 2h4v1h-4zM9 2h1v1h-1zM2 3h3v1h-3zM2 4h2v1h-2zM1 5h2v1h-2zM1 6h2v1h-2zM1 7h1v1h-1zM1 8h1v1h-1zM1 9h2v1h-2zM1 10h1v1h-1z"/><path fill="#C98A17" d="M10 2h3v1h-3zM11 3h3v1h-3zM12 4h2v1h-2zM13 5h2v1h-2zM13 6h2v1h-2zM14 7h1v1h-1zM14 8h1v1h-1zM13 9h2v1h-2zM2 10h1v1h-1zM13 10h2v1h-2zM2 11h2v1h-2zM12 11h2v1h-2zM2 12h3v1h-3zM11 12h3v1h-3zM3 13h4v1h-4zM9 13h4v1h-4zM5 14h6v1h-6z"/><path fill="#FFF0CD" d="M7 4h2v1h-2zM5 5h6v1h-6zM6 6h6v1h-6zM8 7h4v1h-4zM3 8h2v1h-2zM9 8h4v1h-4z"/><path fill="#1A1206" d="M4 6h2v1h-2zM4 7h4v1h-4zM5 8h4v1h-4zM5 10h1v1h-1zM10 10h1v1h-1zM5 11h1v1h-1zM10 11h1v1h-1zM7 13h2v1h-2z"/></svg>
+      <span>Furnómetro</span><small id="hotel-sub">habbo.es</small>
+    </a>
+    <nav class="top-nav nav-group" aria-label="Secciones">
+      <button class="nav-item active" data-view="home" aria-current="page">Inicio</button>
+      <button class="nav-item" data-view="market">Explorar</button>
+      <button class="nav-item" data-view="live">En vivo</button>
+      <button class="nav-item" data-view="deals">Gangas</button>
+      <button class="nav-item" data-view="exits">Salidas de tienda</button>
+      <button class="nav-item" data-view="budget">Inversor</button>
+      <div class="nav-more">
+        <button class="nav-item" id="nav-more-btn" aria-expanded="false" aria-controls="nav-more-menu">Más ▾</button>
+        <div class="nav-more-menu" id="nav-more-menu" hidden>
+          <button class="nav-item" data-view="radar">Radar</button>
+          <button class="nav-item" data-view="launches">Nuevos</button>
+        </div>
+      </div>
+    </nav>
+    <div class="head-actions">
+      <div id="live-indicator" class="status-pill" role="status" hidden>
+        <span class="pulse" aria-hidden="true"></span>
+        <span>En vivo</span>
+      </div>
+      <button type="button" class="theme-btn" id="theme-btn" aria-label="Cambiar a tema claro">Oscuro ▾</button>
+    </div>
+  </div>
+</header>
+
+<main id="contenido" tabindex="-1">
+  <!-- Inicio -->
+  <section id="home-view" class="view-content active" aria-labelledby="home-h">
+    <div class="hero">
+      <div>
+      <p class="eyebrow" id="hotel-name">Habbo</p>
+      <h1 id="home-h">Cuánto vale tu furni y si conviene venderlo</h1>
+      <p id="market-title">Cargando el mercado…</p>
+      <form class="sbox" role="search" id="home-search" action="#" onsubmit="return false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-5-5"/></svg>
+        <label for="home-q" class="sr-only">Buscar furnis</label>
+        <input type="search" id="home-q" placeholder="Busca un furni por nombre o código" autocomplete="off" spellcheck="false" enterkeyhint="search">
+        <kbd aria-hidden="true">/</kbd>
+      </form>
+      <div class="chips" id="home-cats" role="group" aria-label="Categorías"></div>
+      </div>
+      <aside class="guide" aria-labelledby="guide-h">
+        <div class="guide-h"><svg class="mascota" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#3A2A06" d="M5 0h6v1h-6zM3 1h2v1h-2zM11 1h2v1h-2zM2 2h1v1h-1zM13 2h1v1h-1zM1 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM14 4h1v1h-1zM0 5h1v1h-1zM15 5h1v1h-1zM0 6h1v1h-1zM15 6h1v1h-1zM0 7h1v1h-1zM15 7h1v1h-1zM0 8h1v1h-1zM15 8h1v1h-1zM0 9h1v1h-1zM15 9h1v1h-1zM0 10h1v1h-1zM15 10h1v1h-1zM1 11h1v1h-1zM14 11h1v1h-1zM1 12h1v1h-1zM14 12h1v1h-1zM2 13h1v1h-1zM13 13h1v1h-1zM3 14h2v1h-2zM11 14h2v1h-2zM5 15h6v1h-6z"/><path fill="#F2B33D" d="M7 2h2v1h-2zM5 3h6v1h-6zM4 4h3v1h-3zM9 4h3v1h-3zM3 5h2v1h-2zM11 5h2v1h-2zM3 6h1v1h-1zM12 6h1v1h-1zM2 7h2v1h-2zM12 7h2v1h-2zM2 8h1v1h-1zM13 8h1v1h-1zM3 9h10v1h-10zM3 10h2v1h-2zM6 10h4v1h-4zM11 10h2v1h-2zM4 11h1v1h-1zM6 11h4v1h-4zM11 11h1v1h-1zM5 12h6v1h-6z"/><path fill="#FFD98A" d="M5 1h6v1h-6zM3 2h4v1h-4zM9 2h1v1h-1zM2 3h3v1h-3zM2 4h2v1h-2zM1 5h2v1h-2zM1 6h2v1h-2zM1 7h1v1h-1zM1 8h1v1h-1zM1 9h2v1h-2zM1 10h1v1h-1z"/><path fill="#C98A17" d="M10 2h3v1h-3zM11 3h3v1h-3zM12 4h2v1h-2zM13 5h2v1h-2zM13 6h2v1h-2zM14 7h1v1h-1zM14 8h1v1h-1zM13 9h2v1h-2zM2 10h1v1h-1zM13 10h2v1h-2zM2 11h2v1h-2zM12 11h2v1h-2zM2 12h3v1h-3zM11 12h3v1h-3zM3 13h4v1h-4zM9 13h4v1h-4zM5 14h6v1h-6z"/><path fill="#FFF0CD" d="M5 5h2v1h-2zM9 5h2v1h-2zM4 6h3v1h-3zM9 6h3v1h-3zM4 7h3v1h-3zM9 7h3v1h-3zM3 8h4v1h-4zM9 8h4v1h-4z"/><path fill="#1A1206" d="M7 4h2v1h-2zM7 5h2v1h-2zM7 6h2v1h-2zM7 7h2v1h-2zM7 8h2v1h-2zM5 10h1v1h-1zM10 10h1v1h-1zM5 11h1v1h-1zM10 11h1v1h-1zM7 13h2v1h-2z"/></svg>
+          <div><b id="guide-h">Así lee el Furnómetro</b><span>La aguja apunta hacia donde va el precio.</span></div></div>
+        <div class="guide-row"><span id="guide-compra"></span><span>Está abajo de lo normal y alcanza para revender con ganancia, ya con la comisión.</span></div>
+        <div class="guide-row"><span id="guide-vende"></span><span>Está arriba de lo normal, o salió de la tienda y lo más probable es que baje.</span></div>
+        <div class="guide-row"><span id="guide-espera"></span><span>Precio normal, o no hay precio en vivo reciente para decidir. Mejor esperar.</span></div>
+      </aside>
+    </div>
+
+    <section class="rail" aria-labelledby="now-h">
+      <div class="rail-h">
+        <div><h2 id="now-h">Buen momento ahora</h2><p>Se revisa con cada precio en vivo</p></div>
+        <button type="button" class="see-all" data-goto="live">Ver todo</button>
+      </div>
+      <div class="feature" aria-live="polite">
+        <div class="feature-col"><h3><span class="badge-tag t-green" style="position:static">Para comprar</span>abajo de lo normal (por lo bajo), para revender</h3><div id="now-buy" class="feature-col"></div></div>
+        <div class="feature-col"><h3><span class="badge-tag t-red" style="position:static">Para vender</span>arriba de lo normal (por lo alto) y con pocas ofertas, o recién salidos de la tienda que probablemente bajen</h3><div id="now-sell" class="feature-col"></div></div>
+      </div>
+    </section>
+
+    <section class="rail" aria-labelledby="down-h">
+      <div class="rail-h">
+        <div><h2 id="down-h">Abajo de su precio justo</h2><p>Se venden seguido y hoy están más baratos de lo normal</p></div>
+        <button type="button" class="see-all" data-goto="market" data-sort="delta">Ver todo</button>
+      </div>
+      <div class="track" id="rail-down"></div>
+    </section>
+
+    <section class="rail" aria-labelledby="top-h">
+      <div class="rail-h">
+        <div><h2 id="top-h">Lo más vendido</h2><p>Ventas de los últimos 30 días</p></div>
+        <button type="button" class="see-all" data-goto="market" data-sort="sold">Ver todo</button>
+      </div>
+      <div class="track" id="rail-top"></div>
+    </section>
+
+    <section class="rail" aria-labelledby="new-h">
+      <div class="rail-h">
+        <div><h2 id="new-h">Recién llegados</h2><p>Furnis nuevos de los últimos 30 días</p></div>
+        <button type="button" class="see-all" data-goto="launches">Ver todo</button>
+      </div>
+      <div class="track" id="rail-new"></div>
+    </section>
+
+    <section class="rail" aria-labelledby="pulse-h">
+      <div class="rail-h">
+        <div><h2 id="pulse-h">Cómo va el mercado</h2><p>El furni típico contra su propio nivel de los últimos dos años</p></div>
+      </div>
+      <div class="pulse-grid">
+        <div class="data-section market-index" id="market-index" hidden>
+          <div class="section-header">
+            <h2>Índice del mercado</h2>
+            <div class="index-chips" id="index-chips"></div>
+          </div>
+          <div class="index-chart" id="index-chart"></div>
+          <p class="index-note">Base 100 = su nivel de los últimos dos años. Pasa el dedo o el mouse para ver cada día.</p>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="label">Furnis rastreados</span>
+            <span class="value" id="hero-count">—</span>
+            <span class="trend" id="stat-active">—</span>
+          </div>
+          <div class="stat-card">
+            <span class="label" title="Furnis más de 15% abajo de su precio justo">Oportunidades</span>
+            <span class="value" id="opportunity-count">—</span>
+            <span class="trend" id="stat-radar">—</span>
+          </div>
+          <div class="stat-card">
+            <span class="label">Precios en vivo</span>
+            <span class="value" id="stat-live">—</span>
+            <span class="trend" id="stat-live-detail">—</span>
+          </div>
+          <div class="stat-card">
+            <span class="label">Datos del índice</span>
+            <span class="value" id="stat-updated-value">—</span>
+            <span class="trend" id="stat-updated">—</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- Explorar -->
+  <section id="market-view" class="view-content" aria-labelledby="market-h">
+    <div class="view-header">
+      <p class="eyebrow">Todo el catálogo</p>
+      <h1 id="market-h">Explorar</h1>
+      <p>Cada furni con su precio de ahora, su precio justo y lo que se vende al mes. Toca uno para ver su historial.</p>
+    </div>
+    <div class="explore-bar">
+      <div class="sbox" role="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-5-5"/></svg>
+        <label for="q" class="sr-only">Buscar furnis</label>
+        <input type="search" id="q" placeholder="Buscar furni o código" autocomplete="off" spellcheck="false" enterkeyhint="search">
+      </div>
+      <div class="controls" id="sort" role="group" aria-label="Ordenar">
+        <button class="btn-filter" data-sort="sold" aria-pressed="true">Más vendidos</button>
+        <button class="btn-filter" data-sort="delta">Más baratos</button>
+        <button class="btn-filter" data-sort="price">Precio</button>
+      </div>
+    </div>
+    <div class="explore-bar"><div class="chips" id="cats" role="group" aria-label="Categorías"></div>
+      <label class="dormant-toggle"><input type="checkbox" id="dormant" checked> Incluir sin ventas recientes</label></div>
+    <p class="result-note" id="result-note" aria-live="polite"></p>
+    <div class="data-section">
+      <div class="table-scroll">
+        <table class="market-table">
+          <thead>
+            <tr>
+              <th scope="col">Furni</th>
+              <th scope="col" class="r">Precio</th>
+              <th scope="col" class="r col-hide-sm">Justo</th>
+              <th scope="col" class="col-spark">30 días</th>
+              <th scope="col" class="r">vs justo</th>
+              <th scope="col" class="r col-hide-sm">Ventas/mes</th>
+              <th scope="col" class="col-hide-sm">Veredicto</th>
+            </tr>
+          </thead>
+          <tbody id="list"></tbody>
+        </table>
+      </div>
+      <button type="button" id="more" class="more-btn">Ver más resultados</button>
+    </div>
+  </section>
+
+  <!-- Radar -->
+  <section id="radar-view" class="view-content" aria-labelledby="radar-h">
+    <div class="view-header">
+      <p class="eyebrow">Predicción</p>
+      <h1 id="radar-h">Radar</h1>
+      <p>Furnis cuyas señales solían venir antes de una subida. Se prueba contra el último año y solo recomienda si le gana al mercado con claridad.</p>
+    </div>
+    <div id="radar" class="radar-grid"></div>
+    <div class="data-section" id="radar-models" style="margin-top:24px" hidden></div>
+  </section>
+
+  <!-- En vivo -->
+  <section id="live-view" class="view-content" aria-labelledby="live-h">
+    <div class="view-header">
+      <p class="eyebrow">Tiempo real</p>
+      <h1 id="live-h">En vivo</h1>
+      <p>Los precios más recientes leídos del Mercadillo y cuáles conviene comprar o vender ahora.</p>
+    </div>
+    <div id="buy-list" class="data-section" style="margin-bottom:20px" hidden></div>
+    <div id="sell-list" class="data-section" style="margin-bottom:20px" hidden></div>
+    <div id="live-list" class="data-section">
+      <div class="section-header"><h2>Últimos precios leídos</h2></div>
+      <div class="table-scroll">
+        <table class="market-table">
+          <thead>
+            <tr>
+              <th scope="col">Furni</th>
+              <th scope="col" class="r">Precio</th>
+              <th scope="col" class="r">Ofertas</th>
+              <th scope="col" class="r">Leído</th>
+            </tr>
+          </thead>
+          <tbody id="live-rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lanzamientos -->
+  <section id="launches-view" class="view-content" aria-labelledby="launches-h">
+    <div class="view-header">
+      <p class="eyebrow">Últimos 30 días</p>
+      <h1 id="launches-h">Nuevos</h1>
+      <p>Furnis que acaban de salir y cuánto han bajado desde su máximo.</p>
+    </div>
+    <div id="launches" class="data-section"></div>
+  </section>
+
+  <!-- Salidas de tienda -->
+  <section id="exits-view" class="view-content" aria-labelledby="exits-h">
+    <div class="view-header">
+      <p class="eyebrow">Últimos 2 años</p>
+      <h1 id="exits-h">Salidas de tienda</h1>
+      <p>Qué pasa con el precio de un furni cuando lo quitan de la tienda, y cuáles acaban de salir.</p>
+    </div>
+    <div class="panel-heading"><h2>Recién salidos</h2><span class="note" id="exits-recent-note"></span></div>
+    <div id="exits-recent" class="data-section"></div>
+    <div class="panel-heading" style="margin-top:28px"><h2>Cómo les fue a los que ya salieron</h2><span class="note" id="exits-history-note"></span></div>
+    <div id="exits-history" class="data-section"></div>
+    <p class="fine" id="exits-method"></p>
+  </section>
+
+  <!-- Gangas en vivo -->
+  <section id="deals-view" class="view-content" aria-labelledby="deals-h">
+    <div class="view-header">
+      <p class="eyebrow">En vivo</p>
+      <h1 id="deals-h">Gangas</h1>
+      <p>Furnis que alguien está vendiendo muy por debajo de su precio justo y que se venden lo bastante seguido para revenderlos pronto. Se revisa con cada precio en vivo.</p>
+    </div>
+    <div class="callout" role="note">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+      <span>Los precios se leen cada 1–2 minutos en los furnis más vendidos y cada varios minutos en el resto: otra persona puede comprar la ganga antes. Revisa el precio en el juego antes de comprar. La probabilidad de venta no es una suposición: se midió con lo que de verdad pasó en el último año con furnis que se vendían a ese precio igual de seguido. Habbo no muestra el precio de cada oferta de la fila, así que nadie puede darte el tiempo exacto.</span>
+    </div>
+    <form class="data-section" id="deal-form" style="margin-bottom:20px" onsubmit="return false">
+      <div class="section-header"><h2>Tus filtros</h2></div>
+      <div class="deal-filters">
+        <div class="form-group"><label class="form-label" for="f-desc">Descuento mínimo (%)</label><input class="form-input" id="f-desc" type="number" min="0" max="90" step="1" inputmode="numeric"></div>
+        <div class="form-group"><label class="form-label" for="f-gan">Ganancia mínima (créditos)</label><input class="form-input" id="f-gan" type="number" min="0" step="1" inputmode="numeric"></div>
+        <div class="form-group"><label class="form-label" for="f-reventa">Revender a</label>
+          <select class="form-input" id="f-reventa"><option value="1">el precio justo</option><option value="0.95">5% abajo del justo</option><option value="0.9">10% abajo del justo</option></select></div>
+        <div class="form-group"><label class="form-label" for="f-dias">Venderlo en máximo</label>
+          <select class="form-input" id="f-dias"><option value="1">1 día</option><option value="2">2 días</option><option value="3">3 días</option><option value="5">5 días</option><option value="7">7 días</option><option value="14">14 días</option></select></div>
+        <div class="form-group"><label class="form-label" for="f-prob">Con probabilidad mínima</label>
+          <select class="form-input" id="f-prob"><option value="0.4">40%</option><option value="0.5">50%</option><option value="0.6">60%</option><option value="0.7">70%</option><option value="0.8">80%</option></select></div>
+        <div class="form-group"><label class="form-label" for="f-ventas">Ventas mínimas por día</label><input class="form-input" id="f-ventas" type="number" min="0" step="0.5" inputmode="decimal"></div>
+        <div class="form-group"><label class="form-label" for="f-max">Precio máximo (opcional)</label><input class="form-input" id="f-max" type="number" min="0" step="1" inputmode="numeric" placeholder="Sin límite"></div>
+      </div>
+      <div class="deal-actions">
+        <span class="note" id="deals-status" aria-live="polite">Esperando precios en vivo…</span>
+        <button type="button" class="btn-ghost" id="deal-reset">Valores de inicio</button>
+      </div>
+    </form>
+    <div class="data-section" id="deals"></div>
+  </section>
+
+  <!-- Inversor -->
+  <section id="budget-view" class="view-content" aria-labelledby="budget-h">
+    <div class="view-header">
+      <p class="eyebrow">Presupuesto</p>
+      <h1 id="budget-h">Inversor</h1>
+      <p>Arma una lista de compras con tus créditos: furnis abajo de su precio justo que se revenden rápido.</p>
+    </div>
+    <form class="budget-form" id="budget-form" onsubmit="return false">
+      <div class="form-group">
+        <label class="form-label" for="budget">Tu presupuesto (créditos)</label>
+        <input type="number" id="budget" class="form-input" placeholder="Ej. 500" min="1" inputmode="numeric">
+      </div>
+      <div class="form-group">
+        <span class="form-label" id="budget-days-label">Tiempo máximo de reventa</span>
+        <div class="controls" id="budget-days" role="group" aria-labelledby="budget-days-label">
+          <button type="button" class="btn-filter" data-days="3">3 días</button>
+          <button type="button" class="btn-filter" data-days="7" aria-pressed="true">7 días</button>
+          <button type="button" class="btn-filter" data-days="14">14 días</button>
+        </div>
+      </div>
+      <button type="submit" id="budget-go" class="btn-submit">Calcular inversión</button>
+    </form>
+    <div id="budget-out" aria-live="polite"></div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <p>Sitio de fans: no está afiliado a Habbo ni a Sulake. Solo ayuda a decidir; las compras y ventas las haces tú en el juego. <span id="meta">Cargando…</span></p>
+  <div class="foot-tools">
+    <label for="hotel-switch">Hotel</label>
+    <select id="hotel-switch" class="hotel-select"></select>
+  </div>
+</footer>
+
+<!-- Barra de abajo en el celular -->
+<nav class="tabbar nav-group" aria-label="Secciones">
+  <button class="nav-item active" data-view="home" aria-current="page">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
+    <span>Inicio</span>
+  </button>
+  <button class="nav-item" data-view="market">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-5-5"/></svg>
+    <span>Explorar</span>
+  </button>
+  <button class="nav-item" data-view="live">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+    <span>En vivo</span>
+  </button>
+  <button class="nav-item" data-view="deals">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+    <span>Gangas</span>
+  </button>
+  <button class="nav-item" id="more-btn" aria-expanded="false" aria-controls="more-menu">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+    <span>Más</span>
+  </button>
+</nav>
+<div class="more-menu nav-group" id="more-menu" hidden>
+  <button class="nav-item" data-view="radar">Radar</button>
+  <button class="nav-item" data-view="launches">Nuevos</button>
+  <button class="nav-item" data-view="exits">Salidas de tienda</button>
+  <button class="nav-item" data-view="budget">Inversor</button>
+</div>
+
+<!-- Ficha de un furni (página completa) -->
+<div class="overlay" id="overlay" inert>
+  <div class="detail-panel" role="dialog" aria-modal="true" aria-labelledby="detail-name">
+   <div class="detail-wrap">
+    <div class="detail-top">
+      <button class="close-btn" id="back" aria-label="Volver">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Volver
+      </button>
+      <span id="detail-crumb"></span>
+    </div>
+
+    <div class="detail-hero">
+      <div class="detail-title">
+        <div class="furni-icon"><img id="detail-icon" alt="" style="visibility:hidden"></div>
+        <div style="min-width:0">
+          <h2 id="detail-name">Furni</h2>
+          <span id="detail-key">—</span>
+          <div class="detail-prices">
+            <div><span class="label">Oferta más barata</span><span id="detail-price">—</span></div>
+            <div><span class="label">Precio justo</span><span id="detail-fair">—</span></div>
+          </div>
+          <span class="trend" id="detail-fair-note" hidden></span>
+        </div>
+      </div>
+      <div id="detail-verdict"></div>
+    </div>
+
+    <div class="detail-cols">
+      <div class="detail-main">
+        <div class="panel-heading">
+          <h2>Historial de precios</h2>
+          <div class="controls" id="range" role="group" aria-label="Periodo">
+            <button class="btn-filter" data-days="7" aria-pressed="true">7d</button>
+            <button class="btn-filter" data-days="30">30d</button>
+            <button class="btn-filter" data-days="90">90d</button>
+            <button class="btn-filter" data-days="365">1a</button>
+            <button class="btn-filter" data-days="0">Todo</button>
+          </div>
+        </div>
+
+        <div class="chart-container">
+          <canvas id="chart" role="img" aria-label="Gráfica del precio medio por día"></canvas>
+          <div id="chart-tip" class="chart-tip" hidden></div>
+        </div>
+
+        <div id="intra-box" class="intra-box" hidden>
+          <div class="panel-heading">
+            <h2>Últimas 48 horas</h2>
+            <span class="note" id="intra-note"></span>
+          </div>
+          <div id="intra-chart" class="intra-chart"></div>
+          <div class="intra-legend">
+            <span><i style="background:var(--gold)"></i>Oferta más barata cada 5 min</span>
+            <span><i style="background:var(--bars);height:8px"></i>Ofertas abiertas</span>
+            <span><i style="background:var(--muted);height:1px"></i>Precio justo</span>
+          </div>
+          <div id="buy-signal" class="stat-card buy-box" hidden></div>
+          <div id="sell-signal" class="stat-card sell-box" hidden></div>
+        </div>
+      </div>
+
+      <aside class="detail-side">
+        <div id="exit-box" class="stat-card exit-box" hidden></div>
+        <div id="forecast-box" class="stat-card forecast-box" hidden></div>
+        <div id="radar-box" class="stat-card radar-box" hidden>
+          <span class="label">Radar</span>
+          <p><strong></strong></p>
+          <ul></ul>
+        </div>
+        <div id="detail-extra"></div>
+      </aside>
+    </div>
+   </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const fmt = (n) => n?.toLocaleString();
+  const esc = (t) => { const e = document.createElement("div"); e.textContent = t; return e.innerHTML; };
+  const store = { get: (k) => localStorage.getItem(k), set: (k, v) => localStorage.setItem(k, v) };
+  
+  let index, all = [], byKey = new Map(), current = null, live = null;
+  let view = "home", catMode = "", sortMode = "sold", shown = 50, rangeDays = 7, budgetDays = 7;
+  const PAGE = 50, LIVE_EVERY = 15000;   // en_vivo.py reescribe vivo.json cada 10 s
+
+  function ago(ts) {
+    if (!ts) return "nunca";
+    const d = new Date(ts);
+    const diff = (Date.now() - d.getTime()) / 1000;
+    if (diff < 60) return "ahora";
+    if (diff < 3600) return `hace ${Math.round(diff / 60)}m`;
+    if (diff < 86400) return `hace ${Math.round(diff / 3600)}h`;
+    return `hace ${Math.round(diff / 86400)}d`;
+  }
+  function agoShort(ts) {
+    const d = new Date(ts);
+    const diff = (Date.now() - d.getTime()) / 1000;
+    if (diff < 60) return `${Math.round(diff)}s`;
+    return `${Math.round(diff / 60)}m`;
+  }
+  function daysAgo(iso) { return Math.floor((Date.now() - new Date(iso)) / 86400000); }
+  const fileName = (c) => c.replace(/\*/g, "~").replace(/[^A-Za-z0-9_.\-~]/g, "-");
+  function pct(v) { return (v > 0 ? "+" : "") + Math.round(v * 100) + "%"; }
+  function pct1(v) { return (v > 0 ? "+" : "") + (v * 100).toFixed(1) + "%"; }
+
+  // Icono del furni: images.habbo.com/dcr/hof_furni/<revisión>/<classname>_icon.png
+  // (la revisión sale del catálogo de Habbo y llega en s.r). Si falla, se prueba con la clase base
+  // (sin el *color) y, si tampoco, se muestra un recuadro vacío en vez de una imagen rota.
+  function getIcon(s) {
+    if (!s) return "";
+    const c = s.c || (s.key ? s.key.split(":")[1] : "");
+    if (!c || !s.r) return "";
+    return `https://images.habbo.com/dcr/hof_furni/${s.r}/${c.replace(/\*/g, "_")}_icon.png`;
+  }
+  function getIconAlt(s) {
+    if (!s) return "";
+    const c = s.c || (s.key ? s.key.split(":")[1] : "");
+    if (!c || !s.r || !c.includes("*")) return "";
+    return `https://images.habbo.com/dcr/hof_furni/${s.r}/${c.split("*")[0]}_icon.png`;
+  }
+  function iconAttrs(s) {
+    const src = getIcon(s), alt = getIconAlt(s);
+    if (!src) return 'style="visibility:hidden"';
+    return `src="${src}" data-alt="${alt}" referrerpolicy="no-referrer"`;
+  }
+  document.addEventListener("error", (ev) => {
+    const img = ev.target;
+    if (!(img instanceof HTMLImageElement) || !img.closest(".furni-icon, .pic")) return;
+    const alt = img.dataset.alt;
+    if (alt && img.src !== alt) { img.src = alt; img.dataset.alt = ""; }
+    else img.style.visibility = "hidden";
+  }, true);
+
+  function enrich(k, e) {
+    const s = { key: k, ...e };
+    s.name = s.n;
+    s.price = s.p;
+    s.sold = s.s || 0;
+    s.offers = s.o;
+    s.fair = s.m;
+    s.spark = s.sp || [];
+    s.launched = s.f;
+    s.hasFair = s.fair != null;
+    s.q = `${s.name || ""} ${k}`.toLowerCase();
+    if (!(index.live && applyLiveTo(s))) refreshExit(s);
+    // ventas por día: un furni con 3 días de vida no se vendió en 30 (el Cachorro Oso Polar vendió 706 en 3 días
+    // y decía ~24 al día). s.sd lo pone el recolector; mientras tanto, la fecha de lanzamiento si se conoce.
+    const born = s.f || exits?.candidates[k]?.[0] || exits?.byKey.get(k)?.launch;
+    s.spanDays = s.sd || (born ? Math.max(1, Math.min(30, daysSince(born) + 1)) : 30);
+    s.perDay = s.sold / s.spanDays;
+    return s;
+  }
+  // salida de tienda, precio justo y diferencia: dependen del precio, que cambia con cada lectura en vivo
+  function refreshExit(s) {
+    s.exit = exitInfo(s);
+    s.fairIssue = fairIssue(s);
+    s.fairOk = s.hasFair && !s.fairIssue;
+    s.delta = s.price && s.fair ? (s.price - s.fair) / s.fair : null;
+  }
+
+  function applyLiveTo(s) {
+    if (!live || !live.items) return false;
+    const v = live.items[s.key];
+    if (!v) return false;
+    const [p, o, age] = v;
+    s.price = p || null;
+    if (o != null) s.offers = o;
+    s.liveAt = (live.t - age) * 1000;
+    refreshExit(s);
+    return true;
+  }
+
+  // Minigráfica de los últimos 30 días con ventas (s.sp): verde si terminó arriba de donde empezó.
+  function sparkSvg(sp) {
+    const v = (sp || []).filter(Boolean);
+    if (v.length < 2) return `<span style="color:var(--muted)">—</span>`;
+    const W = 96, H = 28, lo = Math.min(...v), hi = Math.max(...v), r = hi - lo || 1;
+    const pts = v.map((p, i) => `${(i / (v.length - 1) * W).toFixed(1)},${(H - 2 - (p - lo) / r * (H - 4)).toFixed(1)}`).join(" ");
+    const color = v[v.length - 1] >= v[0] ? "var(--green)" : "var(--red)";
+    return `<svg class="spark" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${color}" stroke-width="1.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`;
+  }
+
+  // Los raros casi nunca tienen ofertas abiertas (Habbo da precio 0) y se venden poco: se dice así en vez de "—".
+  const noOfferHtml = `<span class="note" title="Nadie lo está vendiendo en este momento">sin ofertas</span>`;
+  // Un precio justo solo sirve para comparar si sale de varias ventas en varios días y el mercado lo respalda.
+  // La Esquina Anna Verde (a 3 créditos) llegó a mostrar un justo de 780 por una sola venta vieja.
+  function fairIssue(s) {
+    if (s.fair == null) return null;
+    if (s.exit) return `Es el precio de cuando estaba en la tienda: ${s.exit.byPrice ? "parece que salió" : "salió"} ${exitWhen(s.exit)} y ya no aplica.`;
+    if (s.mq) return "Las ofertas de la última semana estuvieron muy abajo de este precio: las ventas caras parecen casos raros, no el precio normal.";
+    if (s.mw) return "Sin ventas en 30 días: es la mediana del último año.";
+    const days = (s.spark || []).length;
+    if (s.sold < 5 || days < 3) return `Solo ${s.sold} venta${s.sold === 1 ? "" : "s"} en ${days} día${days === 1 ? "" : "s"} del último mes.`;
+    return null;
+  }
+  const fairHtml = (s) => s.fair
+    ? `${fmt(s.fair)}${s.fairIssue ? ` <span class="note" title="${esc(s.fairIssue)}">${s.exit ? "de tienda" : s.mw && !s.mq ? "1 año" : "dudoso"}</span>` : ""}`
+    : "—";
+  function rowHtml(s) {
+    const deltaClass = !s.delta || !s.fairOk ? "flat" : s.delta < -0.05 ? "down" : s.delta > 0.05 ? "up" : "flat";
+    // delta 0 (precio igual al justo) es un dato válido: "0%", no "sin justo"
+    const deltaText = s.exit ? "salió" : s.fairIssue && !s.mw && s.delta != null ? "dudoso"
+      : s.delta != null ? pct(s.delta) : !s.price ? "—" : "sin justo";
+    const v = verdictOf(s);
+    return `<tr data-key="${s.key}" tabindex="0"${isDormant(s) ? ' class="dormant"' : ""}>
+      <td>
+        <div class="furni-cell">
+          <div class="furni-icon"><img ${iconAttrs(s)} alt="" loading="lazy" width="32" height="32"><span class="v-dot" title="${VWORD[v.k]}">${mascotSvg(v.k)}</span></div>
+          <div style="min-width:0"><span class="furni-name">${esc(s.name)}</span><span class="furni-key">${esc(s.c)}</span></div>
+        </div>
+      </td>
+      <td class="r"><span class="price-val">${s.price ? fmt(s.price) : noOfferHtml}</span></td>
+      <td class="r col-hide-sm"><span class="price-val" style="color:var(--muted)">${fairHtml(s)}</span></td>
+      <td class="col-spark">${sparkSvg(s.spark)}</td>
+      <td class="r"><span class="delta-pill ${deltaClass}"${s.fairIssue ? ` title="${esc(s.fairIssue)}"` : ""}>${deltaText}</span></td>
+      <td class="r col-hide-sm"><span class="num">${fmt(s.sold)}</span></td>
+      <td class="col-hide-sm">${selloHtml(v.k, verdictNote(s, v))}</td>
+    </tr>`;
+  }
+
+  function renderList() {
+    const q = $("q").value.trim().toLowerCase();
+    const cat = CATS.find((c) => c[0] === catMode);
+    const dormant = $("dormant").checked;
+    let rows = all.filter((s) => (!q || s.q.includes(q)) && (!cat || !cat[2] || cat[2](s)) && (dormant || !isDormant(s)));
+    if (sortMode === "sold") rows.sort((a, b) => b.sold - a.sold);
+    if (sortMode === "price") rows.sort((a, b) => (b.price || 0) - (a.price || 0));
+    // los de precio justo dudoso van al final: si no, un justo inventado (−99%) encabezaba la lista
+    if (sortMode === "delta") rows.sort((a, b) => (b.fairOk - a.fairOk) || (a.delta ?? Infinity) - (b.delta ?? Infinity));
+    
+    const page = rows.slice(0, shown);
+    $("list").innerHTML = page.map((s) => rowHtml(s)).join("");
+    $("more").hidden = shown >= rows.length;
+    $("result-note").textContent = `${fmt(rows.length)} ${rows.length === 1 ? "furni" : "furnis"}` +
+      (cat && cat[0] ? ` en ${cat[1]}` : "") + (q ? ` con “${$("q").value.trim()}”` : "");
+    if (!rows.length) $("list").innerHTML = `<tr><td colspan="7" class="empty"><strong>Nada por aquí</strong>Prueba con otra palabra o quita la categoría.</td></tr>`;
+    
+    const opportunities = all.filter(s => s.fairOk && s.delta && s.delta < -0.15).length;
+    $("opportunity-count").textContent = opportunities;
+  }
+
+  function bindRows(el) {
+    el.querySelectorAll("tr").forEach((tr) => {
+      tr.addEventListener("click", () => {
+        const s = all.find((x) => x.key === tr.dataset.key);
+        if (s) { current = s; location.hash = s.key; }
+      });
+    });
+  }
+  const observer = new MutationObserver(() => bindRows($("list")));
+  observer.observe($("list"), { childList: true });
+
+  $("more").addEventListener("click", () => { shown += PAGE; renderList(); });
+
+  // ---- Radar AI ----
+  let prediction = null;
+  async function loadPrediction() {
+    if (prediction) return;
+    try {
+      const r = await fetch("prediccion.json");
+      prediction = await r.json();
+    } catch (e) { prediction = { items: {} }; }
+  }
+
+  function radarPick(key) {
+    const p = (prediction.picks || []).find(x => x.k === key);
+    if (!p) return null;
+    return { expected: p.expected, why: p.why };
+  }
+
+  const MODEL_NAMES = { lineal: "Señales lineales", xgboost: "XGBoost", mezcla: "Mezcla de ambos" };
+  function renderModels() {
+    const pr = prediction || {}, box = $("radar-models");
+    if (!pr.models) { box.hidden = true; return; }
+    const rows = Object.entries(pr.models).map(([name, m]) => `<tr>
+        <td>${esc(MODEL_NAMES[name] || name)}${name === pr.model ? '<span class="badge">en uso</span>' : ""}</td>
+        <td class="r num" style="color:${m.picks_ret >= 0 ? "var(--green)" : "var(--red)"}">${pct1(m.picks_ret)}</td>
+        <td class="r num col-hide-sm">${pct1(m.excess)}</td>
+        <td class="r num">${Math.round(m.beat_share * 100)}%</td>
+        <td class="r num col-hide-sm">${Math.round(m.hit_rate * 100)}%</td>
+        <td class="r num col-hide-sm">${m.t_stat.toFixed(1)}</td>
+      </tr>`).join("");
+    box.innerHTML = `<div class="section-header"><h2>Cómo le fue a cada modelo</h2></div>
+      <div class="table-scroll"><table class="market-table models-table">
+        <thead><tr><th scope="col">Modelo</th><th scope="col" class="r">Ganancia</th><th scope="col" class="r col-hide-sm">vs mercado</th>
+          <th scope="col" class="r">Semanas que gana</th><th scope="col" class="r col-hide-sm">Aciertos</th><th scope="col" class="r col-hide-sm">Confianza (t)</th></tr></thead>
+        <tbody>${rows}</tbody></table></div>
+      <p class="index-note" style="padding-top:12px">Prueba de ${pr.test_weeks} semanas (${esc(pr.test_from || "")} a ${esc(pr.test_to || "")}) sin mirar el futuro:
+        cada semana se compran los ${pr.top_n} mejores en los 3 días siguientes y se venden ${pr.horizon_days} días después, ya con ${pr.fee_pct}% de comisión.
+        El mercado hizo ${pct1(pr.market_ret)} en el mismo tiempo. Otro modelo reemplaza a las señales lineales solo si les gana en las dos mitades de la prueba.</p>`;
+    box.hidden = false;
+  }
+
+  async function renderRadar() {
+    await loadPrediction();
+    renderModels();
+    const picks = (prediction.picks || []).map(p => {
+      const s = all.find(x => x.key === p.k);
+      return s ? { ...s, ...p } : null;
+    }).filter(x => x && x.expected > 0.02)
+      .sort((a, b) => b.expected - a.expected);
+    
+    if (!picks.length) {
+      const pr = prediction || {};
+      const detail = pr.test_weeks
+        ? `El modelo en uso (${esc(MODEL_NAMES[pr.model] || "señales lineales")}) hizo ${pct1(pr.picks_ret)} contra ${pct1(pr.market_ret)} del mercado a ${pr.horizon_days} días ` +
+          `y acertó ${Math.round((pr.hit_rate || 0) * 100)}% de sus compras. Solo se publican recomendaciones cuando además dejan ganancia ` +
+          `(más de 1 punto arriba del mercado, más de la mitad de aciertos y le gana al menos 60% de las semanas).`
+        : (pr.reason || "El radar necesita más datos históricos para generar predicciones confiables.");
+      $("radar").innerHTML = `<div class="empty"><strong>Sin recomendaciones por ahora</strong>${detail}</div>`;
+      return;
+    }
+
+    $("radar").innerHTML = picks.slice(0, 12).map((s) => {
+      return `<div class="radar-card" role="link" tabindex="0" onclick="location.hash='${s.key}'">
+        <div class="furni-cell" style="margin-bottom:14px">
+          <div class="furni-icon"><img ${iconAttrs(s)} alt=""></div>
+          <div style="min-width:0"><span class="furni-name">${esc(s.name)}</span><span class="furni-key">${esc(s.c)}</span></div>
+        </div>
+        <div class="label">Subida estimada</div>
+        <div class="value" style="color:var(--green)">${pct1(s.expected)}</div>
+        <div class="trend">en ${prediction.horizon_days} días</div>
+        <div class="radar-tags" style="margin-top:12px">
+          ${(s.why || []).map(w => `<span class="tag">${esc(w)}</span>`).join("")}
+        </div>
+      </div>`;
+    }).join("");
+  }
+
+  // ---- Tiempo de venta: medido, no supuesto ----
+  // prediccion.py mide con el último año: de los casos en que un furni se vendió a cierto precio o más en
+  // k de sus últimos 30 días, ¿en cuántos se volvió a vender a ese precio dentro de 1, 2, 3, 5, 7 y 14 días?
+  // Aquí se cuenta k para el furni y se lee esa tabla. Antes se usaba ofertas ÷ ventas por día, que suponía
+  // que tu oferta era la primera de la fila: decía "1 día" y solo 43% se vendía en un día.
+  const histCache = new Map();
+  function loadHist(s) {
+    if (!histCache.has(s.key)) {
+      histCache.set(s.key, fetch(`h/${s.t}/${fileName(s.c)}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null));
+    }
+    return histCache.get(s.key);
+  }
+  function sellOdds(hist, price) {
+    const cal = prediction && prediction.sell_time;
+    if (!cal || !hist || !hist.d) return null;
+    const dates = Object.keys(hist.d).sort();
+    if (!dates.length) return null;
+    const last = Date.parse(dates.at(-1) + "T00:00:00Z");
+    let k = 0;
+    for (let i = 0; i < 30; i++) {
+      const v = hist.d[new Date(last - i * DAY).toISOString().slice(0, 10)];
+      if (v && v[0] && v[0] >= price) k++;
+    }
+    // la tabla viene por décimas de k/30: se interpola entre los centros de las dos más cercanas
+    const x = Math.max(0, Math.min(cal.bins - 1, (k / 30) * cal.bins - 0.5));
+    const i0 = Math.floor(x), i1 = Math.min(cal.bins - 1, i0 + 1), w = x - i0;
+    const p = cal.p[i0].map((v, j) => v * (1 - w) + cal.p[i1][j] * w);
+    return { k, p, horizons: cal.horizons };
+  }
+  // probabilidad de venderlo en `days` días o menos (solo plazos medidos; entre dos, el menor)
+  function probWithin(o, days) {
+    let p = 0;
+    o.horizons.forEach((h, i) => { if (h <= days) p = o.p[i]; });
+    return p;
+  }
+  // el plazo en que ya es más probable que sí que no
+  function typicalWait(o) {
+    const i = o.p.findIndex((v) => v >= 0.5);
+    return i < 0 ? `más de ${o.horizons.at(-1)} d` : `~${o.horizons[i]} d`;
+  }
+  const pctTone = (p) => (p >= 0.6 ? "var(--green)" : p < 0.4 ? "var(--red)" : "var(--accent)");
+
+  async function renderSellOdds(s, hist) {
+    await loadPrediction();
+    const box = $("sell-odds");
+    if (!box || current !== s) return;
+    const o = sellOdds(hist, s.fair);
+    if (!o) { box.querySelector(".value").textContent = "Sin datos"; box.querySelector(".trend").textContent = "No hay historial suficiente"; return; }
+    const p1 = probWithin(o, 1), p7 = probWithin(o, 7);
+    box.querySelector(".value").innerHTML = `<span style="color:${pctTone(p1)}">${Math.round(p1 * 100)}%</span> en 1 día`;
+    box.querySelector(".trend").textContent = `${Math.round(p7 * 100)}% en 7 días. Se vendió a ${fmt(s.fair)} o más en ${o.k} de los últimos 30 días.`;
+  }
+
+  // ---- Gangas en vivo ----
+  // Cada visitante ajusta sus filtros; los valores de inicio vienen de avisos.json (vigia).
+  const DEAL_KEY = "gangas-filtros";
+  function dealDefaults() {
+    const g = (index && index.gangas) || {};
+    return { desc: g.descuento_pct ?? 15, gan: g.ganancia ?? 20, dias: g.dias ?? 1, ventas: g.ventas_dia ?? 2, max: "",
+             reventa: 1, prob: 0.5 };
+  }
+  function dealFilters() {
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(DEAL_KEY) || "{}"); } catch (e) {}
+    return { ...dealDefaults(), ...saved };
+  }
+  function fillDealForm() {
+    const f = dealFilters();
+    $("f-desc").value = f.desc; $("f-gan").value = f.gan; $("f-dias").value = String(f.dias);
+    $("f-ventas").value = f.ventas; $("f-max").value = f.max;
+    $("f-reventa").value = String(f.reventa); $("f-prob").value = String(f.prob);
+    if (!$("f-dias").value) $("f-dias").value = "1";   // un valor guardado que ya no existe (antes había "medio día")
+  }
+  function saveDealForm() {
+    const f = { desc: Number($("f-desc").value) || 0, gan: Number($("f-gan").value) || 0, dias: Number($("f-dias").value) || 1,
+                ventas: Number($("f-ventas").value) || 0, max: $("f-max").value ? Number($("f-max").value) : "",
+                reventa: Number($("f-reventa").value) || 1, prob: Number($("f-prob").value) || 0.5 };
+    try { localStorage.setItem(DEAL_KEY, JSON.stringify(f)); } catch (e) {}
+    renderDeals();
+  }
+  ["f-desc", "f-gan", "f-dias", "f-ventas", "f-max", "f-reventa", "f-prob"].forEach((id) => $(id).addEventListener("input", saveDealForm));
+  $("deal-reset").addEventListener("click", () => {
+    try { localStorage.removeItem(DEAL_KEY); } catch (e) {}
+    fillDealForm(); renderDeals();
+  });
+
+  function findDeals(f) {
+    if (!live || !live.items) return [];
+    const fee = Number(index.fee_pct ?? 1) / 100;
+    const now = Date.now();
+    const out = [];
+    for (const k of Object.keys(live.items)) {
+      const s = byKey.get(k);
+      // sin precio justo del mes (raros) o recién lanzado: no hay contra qué comparar con confianza
+      if (!s || !s.price || !s.fairOk || s.launched || !s.liveAt) continue;
+      if (s.perDay < f.ventas || (f.max && s.price > f.max)) continue;
+      const resale = Math.round(s.fair * f.reventa);
+      const profit = Math.round(resale * (1 - fee) - s.price);
+      const disc = 1 - s.price / s.fair;
+      if (disc * 100 < f.desc || profit < f.gan) continue;
+      out.push({ s, resale, profit, disc, age: Math.max(0, Math.round((now - s.liveAt) / 1000)) });
+    }
+    return out.sort((a, b) => b.profit - a.profit);
+  }
+
+  let dealsRun = 0;
+  async function renderDeals() {
+    if (!index) return;
+    const status = $("deals-status");
+    if (!index.live) { status.textContent = "Este hotel no tiene precios en vivo."; $("deals").innerHTML = ""; return; }
+    if (!live) { status.textContent = "Esperando precios en vivo…"; $("deals").innerHTML = ""; return; }
+    const run = ++dealsRun, f = dealFilters();
+    await loadPrediction();
+    // la probabilidad de venta necesita el historial de cada candidato (se guarda: se baja una vez por furni)
+    const cands = findDeals(f).slice(0, 60);
+    const hists = await Promise.all(cands.map((d) => loadHist(d.s)));
+    if (run !== dealsRun) return;   // llegó una actualización más nueva mientras se bajaban
+    const deals = [];
+    cands.forEach((d, i) => {
+      const o = sellOdds(hists[i], d.resale);
+      if (!o) return;
+      d.odds = o; d.p = probWithin(o, f.dias);
+      if (d.p >= f.prob) deals.push(d);
+    });
+    status.textContent = `${fmt(Object.keys(live.items).length)} precios en vivo revisados · ${deals.length} ganga${deals.length === 1 ? "" : "s"} · se actualiza cada 15 s`;
+    if (!deals.length) {
+      $("deals").innerHTML = `<div class="empty"><strong>Ninguna ganga con tus filtros ahora mismo</strong>${cands.length
+        ? `Hay ${cands.length} furni${cands.length === 1 ? "" : "s"} con descuento, pero ninguno se vendió lo bastante seguido a ese precio para venderlo en ${f.dias} día${f.dias == 1 ? "" : "s"} con ${Math.round(f.prob * 100)}% de probabilidad. Prueba revender un poco abajo del justo o dar más días.`
+        : "Prueba bajar el descuento o la ganancia mínima."}</div>`;
+      return;
+    }
+    $("deals").innerHTML = `<div class="table-scroll"><table class="market-table"><thead><tr>
+        <th scope="col">Furni</th><th scope="col" class="r">Compra a</th><th scope="col" class="r col-hide-sm">Revende a</th>
+        <th scope="col" class="r">Ganancia</th><th scope="col" class="r">Venta en ≤${f.dias} d</th><th scope="col" class="r col-hide-sm">Normalmente</th><th scope="col" class="r col-hide-sm">Leído</th></tr></thead>
+      <tbody>${deals.slice(0, 100).map(({ s, resale, profit, disc, age, p, odds }) => `<tr data-key="${s.key}" tabindex="0">
+        <td><div class="furni-cell"><div class="furni-icon"><img ${iconAttrs(s)} alt=""></div>
+          <div style="min-width:0"><span class="furni-name">${esc(s.name)}</span><span class="furni-key" title="Se vendió a ${fmt(resale)} o más en ${odds.k} de los últimos 30 días">${Math.round(disc * 100)}% abajo · a ese precio ${odds.k}/30 días</span></div></div></td>
+        <td class="r"><span class="price-val">${fmt(s.price)}</span></td>
+        <td class="r col-hide-sm"><span class="price-val" style="color:var(--muted)">${fmt(resale)}</span></td>
+        <td class="r"><span class="delta-pill down">+${fmt(profit)}</span></td>
+        <td class="r num" style="color:${pctTone(p)}">${Math.round(p * 100)}%</td>
+        <td class="r num col-hide-sm">${typicalWait(odds)}</td>
+        <td class="r num col-hide-sm" style="color:var(--muted)">${age < 60 ? age + " s" : Math.round(age / 60) + " min"}</td>
+      </tr>`).join("")}</tbody></table></div>`;
+    bindRows($("deals"));
+  }
+
+  // ---- Señales de compra y venta y gráfica de las últimas 48 h ----
+  // en_vivo.py resume cada 5 min a los más vendidos (oferta más barata y ofertas abiertas) y publica en
+  // vivo.json cuántas ofertas había hace ~6 h (offers_6h). Buen momento para vender: lo que recibirías al
+  // precio en vivo, ya sin comisión, está al menos 10% arriba de lo normal, y las ofertas abiertas bajaron
+  // al menos 20% en 6 h (se están comprando más rápido de lo que se publican). Con menos de 5 ofertas hace 6 h
+  // no se marca: de 2 a 1 ya sería -50% y no dice nada. Tampoco si la diferencia es de menos de 5 créditos:
+  // en un furni de 5 créditos, 1 crédito ya es +20%.
+  // Lo normal es el mayor entre el precio justo (mediana de 30 días pesada por ventas) y la mediana de los
+  // últimos 7 días con ventas: si el precio subió de nivel hace poco, el justo se queda atrás (Astas de Hojas:
+  // justo 9 con ventas de 14 toda la semana) y avisaba de vender cuando solo estaba en su nuevo precio.
+  // Buen momento para comprar es el espejo: lo normal se toma por lo bajo, el MENOR entre el justo, la mediana de
+  // 7 días y el promedio del último día con ventas, para no comprar algo que se está desplomando (Pila de
+  // Billetes: 27, 23, 21, 22, 23, 16, 14 en sus últimos 7 días; contra la mediana de 22 parecía barata a 15).
+  // Basta con el precio: si revenderlo a lo normal, ya sin comisión, deja al menos 10% y 5 créditos sobre el
+  // precio en vivo. No se espera la tendencia de las ofertas: una oferta barata se compra en minutos.
+  // Respaldo (support): la oferta más barata en vivo puede ser la única que quedó después de que compraron las
+  // baratas (Purpurina Estrella: normal 3, quedó una a 99 y decía "recibirías 98"). Solo cuenta si en el último
+  // mes hubo un día cuyo promedio de venta llegó al menos al 70% del precio en vivo: alguien sí paga cerca de eso.
+  // Recién salidos de la tienda (exitMaxUp): entran si su pronóstico a 7 días dice "probable que baje" (menos de
+  // 40% de seguir en el precio en vivo), con los mismos mínimos de 10% y 5 créditos contra lo más probable.
+  const SELL = { above: 0.10, drop: 0.20, hours: 6, minOffers: 5, minCredits: 5, maxAgeMin: 30, recentDays: 7, support: 0.7, exitMaxUp: 0.4 };
+  const BUY = { gain: 0.10, minCredits: 5 };
+  const feeRate = () => Number(index.fee_pct ?? 1) / 100;
+  function normalPrice(s, pick) {
+    const last = s.spark.slice(-SELL.recentDays).sort((a, b) => a - b);
+    return last.length ? pick(s.fair, last[Math.floor(last.length / 2)]) : s.fair;
+  }
+  // precio en vivo de un furni con precio justo confiable, leído hace menos de 30 min
+  const freshLive = (s) => live && s && s.fairOk && s.price && s.liveAt && Date.now() - s.liveAt <= SELL.maxAgeMin * 60000;
+  function buySignal(s) {
+    if (!freshLive(s)) return null;
+    const ref = Math.min(normalPrice(s, Math.min), s.spark.at(-1) ?? Infinity), resale = Math.round(ref * (1 - feeRate())), gain = resale - s.price;
+    if (gain < BUY.minCredits || gain / s.price < BUY.gain) return null;
+    return { ref, resale, gain, pct: gain / s.price };
+  }
+  function sellSignal(s) { return exitSellSignal(s) || normalSellSignal(s); }
+  function normalSellSignal(s) {
+    if (!freshLive(s) || !live.offers_6h || s.offers == null) return null;
+    const o6 = live.offers_6h[s.key];
+    if (o6 == null || o6 < SELL.minOffers) return null;
+    const net = Math.round(s.price * (1 - feeRate()));
+    const ref = normalPrice(s, Math.max), above = net / ref - 1, drop = 1 - s.offers / o6;
+    if (above < SELL.above || net - ref < SELL.minCredits || drop < SELL.drop) return null;
+    if (Math.max(0, ...s.spark) < SELL.support * s.price) return null;   // nadie ha pagado cerca de eso
+    return { net, ref, above, drop, o6 };
+  }
+  // Recién salido de la tienda: "lo normal" de antes ya no aplica; la referencia es lo más probable en 7 días.
+  function exitSellSignal(s, fresh = true) {
+    if (!s || !s.exit || !exits || !s.price) return null;
+    if (fresh && (!live || !s.liveAt || Date.now() - s.liveAt > SELL.maxAgeMin * 60000)) return null;
+    const o = exitOutlook(s.exit, s.price, 7);
+    if (!o || o.up == null || o.up >= SELL.exitMaxUp) return null;
+    const net = Math.round(s.price * (1 - feeRate())), ref = o.mid;
+    if (net - ref < SELL.minCredits || net / ref - 1 < SELL.above) return null;
+    const o6 = live && live.offers_6h ? live.offers_6h[s.key] : null;
+    return { exit: true, net, ref, above: net / ref - 1, up: o.up, o6, drop: o6 && s.offers != null ? 1 - s.offers / o6 : null };
+  }
+
+  // Furnis con la señal, solo entre los más vendidos que en_vivo.py lee cada 5 min (offers_6h), mejor primero.
+  function signalRows(signal, score) {
+    const tracked = Object.keys(live.offers_6h);
+    const keys = new Set(tracked);
+    all.forEach((s) => { if (s.exit) keys.add(s.key); });
+    return { tracked, rows: [...keys].map((k) => byKey.get(k)).filter(Boolean)
+      .map((s) => ({ s, sig: signal(s) })).filter((x) => x.sig)
+      .sort((a, b) => score(b.sig) - score(a.sig)) };
+  }
+  // Lista de En vivo para una señal.
+  // cols: [encabezado, celda(s, sig), oculta en móvil]; en móvil quedan furni, precio y la píldora.
+  function renderSignalList(id, title, signal, score, empty, cols) {
+    const box = $(id);
+    if (!live || !live.offers_6h) { box.hidden = true; return; }
+    const { tracked, rows } = signalRows(signal, score);
+    box.hidden = false;
+    const head = `<div class="section-header"><h2>${title}</h2><span class="note">${rows.length} entre los ${fmt(tracked.length)} más vendidos${signal === sellSignal ? " y los recién salidos de la tienda" : ""}</span></div>`;
+    if (!rows.length) { box.innerHTML = head + `<div class="empty" style="padding:28px 24px"><strong>Ninguno ahora mismo</strong>${empty}</div>`; return; }
+    const hide = (c) => (c[2] ? " col-hide-sm" : "");
+    box.innerHTML = head + `<div class="table-scroll"><table class="market-table"><thead><tr>
+        <th scope="col">Furni</th><th scope="col" class="r">Precio</th>${cols.map((c) => `<th scope="col" class="r${hide(c)}">${c[0]}</th>`).join("")}</tr></thead>
+      <tbody>${rows.slice(0, 50).map(({ s, sig }) => `<tr data-key="${s.key}" tabindex="0">
+        <td><div class="furni-cell"><div class="furni-icon"><img ${iconAttrs(s)} alt=""></div>
+          <div style="min-width:0"><span class="furni-name">${esc(s.name)}</span><span class="furni-key">${sig.exit ? `salió de la tienda · en 7 días ~${fmt(sig.ref)}` : `normal ${signal === sellSignal ? "por lo alto" : "por lo bajo"} ${fmt(sig.ref)}`}</span></div></div></td>
+        <td class="r"><span class="price-val">${fmt(s.price)}</span></td>
+        ${cols.map((c) => `<td class="r${hide(c)}">${c[1](s, sig)}</td>`).join("")}
+      </tr>`).join("")}</tbody></table></div>`;
+    bindRows(box);
+  }
+  const muted = (v) => `<span class="price-val" style="color:var(--muted)">${fmt(v)}</span>`;
+  const buyScore = (g) => g.pct, sellScore = (g) => g.above;
+
+  // ---- Portada (Inicio) ----
+  const COIN = '<svg class="coin" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true"><path fill="#8C5E06" d="M1 0h3v5H1zM0 1h5v3H0z"/><path fill="#D6961A" d="M1 1h3v3H1z"/><path fill="#F6D46B" d="M1 1h1v1H1z"/></svg>';
+  // ---- Furnómetro: mascota, sello del veredicto y colores de las gráficas ----
+  // La mascota es una moneda de crédito con un medidor: la aguja apunta a la izquierda (baja), arriba o a la derecha (sube).
+  const MASC = {"vende": "<path fill=\"#3A2A06\" d=\"M5 0h6v1h-6zM3 1h2v1h-2zM11 1h2v1h-2zM2 2h1v1h-1zM13 2h1v1h-1zM1 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM14 4h1v1h-1zM0 5h1v1h-1zM15 5h1v1h-1zM0 6h1v1h-1zM15 6h1v1h-1zM0 7h1v1h-1zM15 7h1v1h-1zM0 8h1v1h-1zM15 8h1v1h-1zM0 9h1v1h-1zM15 9h1v1h-1zM0 10h1v1h-1zM15 10h1v1h-1zM1 11h1v1h-1zM14 11h1v1h-1zM1 12h1v1h-1zM14 12h1v1h-1zM2 13h1v1h-1zM13 13h1v1h-1zM3 14h2v1h-2zM11 14h2v1h-2zM5 15h6v1h-6z\"/><path fill=\"#F2B33D\" d=\"M7 2h2v1h-2zM5 3h6v1h-6zM4 4h3v1h-3zM9 4h3v1h-3zM3 5h2v1h-2zM11 5h2v1h-2zM3 6h1v1h-1zM12 6h1v1h-1zM2 7h2v1h-2zM12 7h2v1h-2zM2 8h1v1h-1zM13 8h1v1h-1zM3 9h10v1h-10zM3 10h2v1h-2zM6 10h4v1h-4zM11 10h2v1h-2zM4 11h1v1h-1zM6 11h4v1h-4zM11 11h1v1h-1zM5 12h6v1h-6z\"/><path fill=\"#FFD98A\" d=\"M5 1h6v1h-6zM3 2h4v1h-4zM9 2h1v1h-1zM2 3h3v1h-3zM2 4h2v1h-2zM1 5h2v1h-2zM1 6h2v1h-2zM1 7h1v1h-1zM1 8h1v1h-1zM1 9h2v1h-2zM1 10h1v1h-1z\"/><path fill=\"#C98A17\" d=\"M10 2h3v1h-3zM11 3h3v1h-3zM12 4h2v1h-2zM13 5h2v1h-2zM13 6h2v1h-2zM14 7h1v1h-1zM14 8h1v1h-1zM13 9h2v1h-2zM2 10h1v1h-1zM13 10h2v1h-2zM2 11h2v1h-2zM12 11h2v1h-2zM2 12h3v1h-3zM11 12h3v1h-3zM3 13h4v1h-4zM9 13h4v1h-4zM5 14h6v1h-6z\"/><path fill=\"#FFF0CD\" d=\"M7 4h2v1h-2zM5 5h6v1h-6zM6 6h6v1h-6zM8 7h4v1h-4zM3 8h2v1h-2zM9 8h4v1h-4z\"/><path fill=\"#1A1206\" d=\"M4 6h2v1h-2zM4 7h4v1h-4zM5 8h4v1h-4zM5 10h1v1h-1zM10 10h1v1h-1zM5 11h1v1h-1zM10 11h1v1h-1zM7 13h2v1h-2z\"/>", "espera": "<path fill=\"#3A2A06\" d=\"M5 0h6v1h-6zM3 1h2v1h-2zM11 1h2v1h-2zM2 2h1v1h-1zM13 2h1v1h-1zM1 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM14 4h1v1h-1zM0 5h1v1h-1zM15 5h1v1h-1zM0 6h1v1h-1zM15 6h1v1h-1zM0 7h1v1h-1zM15 7h1v1h-1zM0 8h1v1h-1zM15 8h1v1h-1zM0 9h1v1h-1zM15 9h1v1h-1zM0 10h1v1h-1zM15 10h1v1h-1zM1 11h1v1h-1zM14 11h1v1h-1zM1 12h1v1h-1zM14 12h1v1h-1zM2 13h1v1h-1zM13 13h1v1h-1zM3 14h2v1h-2zM11 14h2v1h-2zM5 15h6v1h-6z\"/><path fill=\"#F2B33D\" d=\"M7 2h2v1h-2zM5 3h6v1h-6zM4 4h3v1h-3zM9 4h3v1h-3zM3 5h2v1h-2zM11 5h2v1h-2zM3 6h1v1h-1zM12 6h1v1h-1zM2 7h2v1h-2zM12 7h2v1h-2zM2 8h1v1h-1zM13 8h1v1h-1zM3 9h10v1h-10zM3 10h2v1h-2zM6 10h4v1h-4zM11 10h2v1h-2zM4 11h1v1h-1zM6 11h4v1h-4zM11 11h1v1h-1zM5 12h6v1h-6z\"/><path fill=\"#FFD98A\" d=\"M5 1h6v1h-6zM3 2h4v1h-4zM9 2h1v1h-1zM2 3h3v1h-3zM2 4h2v1h-2zM1 5h2v1h-2zM1 6h2v1h-2zM1 7h1v1h-1zM1 8h1v1h-1zM1 9h2v1h-2zM1 10h1v1h-1z\"/><path fill=\"#C98A17\" d=\"M10 2h3v1h-3zM11 3h3v1h-3zM12 4h2v1h-2zM13 5h2v1h-2zM13 6h2v1h-2zM14 7h1v1h-1zM14 8h1v1h-1zM13 9h2v1h-2zM2 10h1v1h-1zM13 10h2v1h-2zM2 11h2v1h-2zM12 11h2v1h-2zM2 12h3v1h-3zM11 12h3v1h-3zM3 13h4v1h-4zM9 13h4v1h-4zM5 14h6v1h-6z\"/><path fill=\"#FFF0CD\" d=\"M5 5h2v1h-2zM9 5h2v1h-2zM4 6h3v1h-3zM9 6h3v1h-3zM4 7h3v1h-3zM9 7h3v1h-3zM3 8h4v1h-4zM9 8h4v1h-4z\"/><path fill=\"#1A1206\" d=\"M7 4h2v1h-2zM7 5h2v1h-2zM7 6h2v1h-2zM7 7h2v1h-2zM7 8h2v1h-2zM5 10h1v1h-1zM10 10h1v1h-1zM5 11h1v1h-1zM10 11h1v1h-1zM7 13h2v1h-2z\"/>", "compra": "<path fill=\"#3A2A06\" d=\"M5 0h6v1h-6zM3 1h2v1h-2zM11 1h2v1h-2zM2 2h1v1h-1zM13 2h1v1h-1zM1 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM14 4h1v1h-1zM0 5h1v1h-1zM15 5h1v1h-1zM0 6h1v1h-1zM15 6h1v1h-1zM0 7h1v1h-1zM15 7h1v1h-1zM0 8h1v1h-1zM15 8h1v1h-1zM0 9h1v1h-1zM15 9h1v1h-1zM0 10h1v1h-1zM15 10h1v1h-1zM1 11h1v1h-1zM14 11h1v1h-1zM1 12h1v1h-1zM14 12h1v1h-1zM2 13h1v1h-1zM13 13h1v1h-1zM3 14h2v1h-2zM11 14h2v1h-2zM5 15h6v1h-6z\"/><path fill=\"#F2B33D\" d=\"M7 2h2v1h-2zM5 3h6v1h-6zM4 4h3v1h-3zM9 4h3v1h-3zM3 5h2v1h-2zM11 5h2v1h-2zM3 6h1v1h-1zM12 6h1v1h-1zM2 7h2v1h-2zM12 7h2v1h-2zM2 8h1v1h-1zM13 8h1v1h-1zM3 9h10v1h-10zM3 10h2v1h-2zM6 10h4v1h-4zM11 10h2v1h-2zM4 11h1v1h-1zM6 11h4v1h-4zM11 11h1v1h-1zM5 12h6v1h-6z\"/><path fill=\"#FFD98A\" d=\"M5 1h6v1h-6zM3 2h4v1h-4zM9 2h1v1h-1zM2 3h3v1h-3zM2 4h2v1h-2zM1 5h2v1h-2zM1 6h2v1h-2zM1 7h1v1h-1zM1 8h1v1h-1zM1 9h2v1h-2zM1 10h1v1h-1z\"/><path fill=\"#C98A17\" d=\"M10 2h3v1h-3zM11 3h3v1h-3zM12 4h2v1h-2zM13 5h2v1h-2zM13 6h2v1h-2zM14 7h1v1h-1zM14 8h1v1h-1zM13 9h2v1h-2zM2 10h1v1h-1zM13 10h2v1h-2zM2 11h2v1h-2zM12 11h2v1h-2zM2 12h3v1h-3zM11 12h3v1h-3zM3 13h4v1h-4zM9 13h4v1h-4zM5 14h6v1h-6z\"/><path fill=\"#FFF0CD\" d=\"M7 4h2v1h-2zM5 5h6v1h-6zM4 6h6v1h-6zM4 7h4v1h-4zM3 8h4v1h-4zM11 8h2v1h-2z\"/><path fill=\"#1A1206\" d=\"M10 6h2v1h-2zM8 7h4v1h-4zM7 8h4v1h-4zM5 10h1v1h-1zM10 10h1v1h-1zM5 11h1v1h-1zM10 11h1v1h-1zM7 13h2v1h-2z\"/>"};
+  const mascotSvg = (k) => `<svg class="mascota" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">${MASC[k]}</svg>`;
+  const VWORD = { compra: "COMPRA", vende: "VENDE", espera: "ESPERA" };
+  const selloHtml = (k, note) => `<span class="sello s-${k}">${mascotSvg(k)}<b>${VWORD[k]}</b></span>${note ? `<span class="sello-note">${note}</span>` : ""}`;
+  // sin ventas en 30 días y sin ofertas: raros como el Huevo Habberge Dragón, se muestran atenuados
+  const isDormant = (s) => !s.price && !s.sold;
+  // Veredicto: COMPRA y VENDE salen de las mismas señales que "Buen momento ahora" (precio en vivo reciente);
+  // un recién salido de la tienda que probablemente baje es VENDE aunque su precio sea el de la última actualización.
+  function verdictOf(s) {
+    const buy = s && buySignal(s);
+    if (buy) return { k: "compra", sig: buy };
+    const sell = s && (sellSignal(s) || exitSellSignal(s, false));
+    if (sell) return { k: "vende", sig: sell };
+    return { k: "espera" };
+  }
+  const lastSaleText = (s) => (s.us ? `Última venta: ${fmtDay(s.us[0])} a ${fmt(s.us[1])}` : "Sin ventas registradas");
+  function verdictNote(s, v) {
+    if (v.k === "compra") return "Abajo de lo normal";
+    if (v.k === "vende") return v.sig.exit ? `${s.exit.byPrice ? "Parece que salió" : "Salió"} de la tienda ${exitWhen(s.exit)}` : "Arriba de lo normal";
+    return isDormant(s) ? lastSaleText(s) : "";
+  }
+  function verdictWhy(s, v) {
+    const g = v.sig;
+    if (v.k === "compra") return `Está a <b>${fmt(s.price)}</b> y lo normal por lo bajo es <b>${fmt(g.ref)}</b>: revendiéndolo ahí ganas <b>${fmt(g.gain)}</b> (${pct(g.pct)}) ya con la comisión.`;
+    if (v.k === "vende" && g.exit) return `${s.exit.byPrice ? "Parece que salió" : "Salió"} de la tienda ${exitWhen(s.exit)}. Lo más probable es que <b>baje a ~${fmt(g.ref)}</b> en 7 días: solo <b>${Math.round(g.up * 100)}%</b> de los que salieron antes seguían en ${fmt(s.price)} o más.`;
+    if (v.k === "vende") return `Recibirías <b>${fmt(g.net)}</b> ya con la comisión, ${pct(g.above)} sobre lo normal por lo alto (${fmt(g.ref)}), y las ofertas abiertas están bajando.`;
+    if (isDormant(s)) return `Nadie lo está vendiendo ahora y no se ha vendido en 30 días. ${s.us ? `Su última venta registrada fue el ${fmtDay(s.us[0])} a <b>${fmt(s.us[1])}</b>.` : ""}`;
+    if (s.exit && exits) {
+      const o = exitOutlook(s.exit, s.price, 7);
+      if (o) return `Salió de la tienda ${exitWhen(s.exit)}; en 7 días lo más probable es <b>~${fmt(o.mid)}</b>${o.up != null ? ` (${Math.round(o.up * 100)}% de seguir en ${fmt(s.price)} o más)` : ""}. No alcanza para decir que conviene vender.`;
+    }
+    if (!s.fairOk) return s.fairIssue ? `Su precio justo no es confiable: ${esc(s.fairIssue)}` : "No hay suficientes ventas para saber cuál es su precio normal.";
+    if (!freshLive(s)) return "No hay precio en vivo reciente. El veredicto sale de los precios en vivo, que se leen seguido en los furnis más vendidos.";
+    return "Está cerca de lo normal: comprar o vender ahora no deja ganancia después de la comisión.";
+  }
+  function renderVerdict(s) {
+    const v = verdictOf(s), box = $("detail-verdict");
+    box.className = `vblock v-${v.k}`;
+    box.innerHTML = `${mascotSvg(v.k)}<div><div class="verdict-head"><span class="verdict-word">${VWORD[v.k]}</span><span class="verdict-tag">veredicto del Furnómetro</span></div>
+      <p class="verdict-why">${verdictWhy(s, v)}</p>
+      <div class="verdict-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="verdict-scale" aria-hidden="true"><span>vende</span><span>espera</span><span>compra</span></div></div>`;
+  }
+  function chartColors() {
+    const g = getComputedStyle(document.documentElement), v = (n) => g.getPropertyValue(n).trim();
+    return { gold: v("--gold"), green: v("--green"), muted: v("--muted"), grid: v("--grid"), cross: v("--cross"), bars: v("--bars"), surface: v("--surface"), text: v("--text") };
+  }
+  function withA(hex, a) {   // "#F2B33D" + 0.2 → rgba
+    const h = hex.replace("#", ""), n = parseInt(h.length === 3 ? h.replace(/./g, "$&$&") : h, 16);
+    return `rgba(${n >> 16 & 255}, ${n >> 8 & 255}, ${n & 255}, ${a})`;
+  }
+
+  // Categorías: salen del código de cada furni (no hay otra fuente en los datos)
+  const CATS = [
+    ["", "Todos"],
+    ["raros", "Raros", (s) => /(^|_)(rare|ltd)(_|\d|$)/i.test(s.c || "")],
+    ["ropa", "Ropa", (s) => /^clothing_/i.test(s.c || "")],
+    ["navidad", "Navidad", (s) => /xmas/i.test(s.c || "")],
+    ["halloween", "Halloween", (s) => /hween|halloween/i.test(s.c || "")],
+    ["club", "Club", (s) => /^(hc\d?|bc|club)_/i.test(s.c || "")],
+    ["barato", "Menos de 50 créditos", (s) => s.price > 0 && s.price < 50],
+  ];
+  function renderCats() {
+    const chip = (c) => `<button type="button" class="chip-btn" data-cat="${c[0]}" aria-pressed="${c[0] === catMode}">${c[1]}</button>`;
+    $("home-cats").innerHTML = CATS.filter((c) => c[0]).map((c) => chip(c).replace(/ aria-pressed="[a-z]+"/, "")).join("");
+    $("cats").innerHTML = CATS.map(chip).join("");
+  }
+  function cardHtml(s, badge, sub) {
+    return `<button type="button" class="card" data-key="${s.key}">
+      <span class="pic">${badge || ""}<img ${iconAttrs(s)} alt="" loading="lazy" width="76" height="76"></span>
+      <span class="card-name">${esc(s.name)}</span>
+      <span class="card-row">${s.price ? `<span class="price">${COIN}${fmt(s.price)}</span>` : `<span class="no-offer">Sin ofertas</span>`}<small>${sub ?? (s.sold ? `${fmt(s.sold)}/mes` : "")}</small></span>
+    </button>`;
+  }
+  const emptyCard = (title, text) => `<p class="empty-card now-empty"><strong>${title}</strong>${text}</p>`;
+  const RAIL = 12;
+  function renderRails() {
+    if (!index) return;
+    const down = all.filter((s) => s.fairOk && s.price && s.delta != null && s.delta <= -0.1 && s.fair - s.price >= 5 && s.sold >= 30)
+      .sort((a, b) => a.delta - b.delta).slice(0, RAIL);
+    $("rail-down").innerHTML = down.length
+      ? down.map((s) => cardHtml(s, `<span class="badge-tag t-green">${pct(s.delta)}</span>`, `justo ${fmt(s.fair)}`)).join("")
+      : emptyCard("Ninguno ahora mismo", "Ningún furni que se venda seguido está 10% (y 5 créditos) o más abajo de su precio justo.");
+    const top = all.filter((s) => s.sold > 0).sort((a, b) => b.sold - a.sold).slice(0, RAIL);
+    $("rail-top").innerHTML = top.map((s) => cardHtml(s, s.fairOk && s.delta != null && Math.abs(s.delta) > 0.05
+      ? `<span class="badge-tag ${s.delta < 0 ? "t-green" : "t-red"}">${pct(s.delta)}</span>` : "")).join("");
+    // primero los que ya tienen ofertas y nombre de verdad (Habbo a veces deja el código, p. ej. "clothing_x name")
+    const named = (s) => !!s.name && !/^[\w*]+ (name|desc)$/i.test(s.name) && s.name !== s.c;
+    const fresh = all.filter((s) => s.launched).sort((a, b) => (named(b) - named(a)) || (!!b.price - !!a.price) || b.launched.localeCompare(a.launched) || b.sold - a.sold).slice(0, RAIL);
+    $("rail-new").innerHTML = fresh.length ? fresh.map((s) => {
+      const age = daysAgo(s.launched);
+      return cardHtml(s, `<span class="badge-tag t-gold">${age <= 0 ? "Hoy" : age === 1 ? "Ayer" : `Hace ${age} d`}</span>`);
+    }).join("") : emptyCard("Sin lanzamientos recientes", "No salió ningún furni en los últimos 30 días.");
+  }
+
+  // "Buen momento ahora": los 2 mejores de cada señal, en tarjeta grande
+  function renderNow() {
+    const NOW = 2;
+    const fill = (id, signal, score, kind, emptyText) => {
+      const box = $(id);
+      if (!index || !index.live) { box.innerHTML = emptyCard("Sin precios en vivo", "Este hotel no tiene servidor en vivo."); return; }
+      if (!live || !live.offers_6h) {
+        box.innerHTML = liveError ? emptyCard("Sin conexión con los precios en vivo", `${esc(liveError)}. Se reintenta solo.`)
+          : emptyCard("Conectando…", "Las señales salen de los precios en vivo.");
+        return;
+      }
+      const { rows } = signalRows(signal, score);
+      if (!rows.length) { box.innerHTML = emptyCard("Ninguno ahora mismo", emptyText); return; }
+      box.innerHTML = rows.slice(0, NOW).map(({ s, sig: g }) => `<button type="button" class="big" data-key="${s.key}">
+        <span class="pic"><span class="badge-tag ${kind === "buy" ? "t-green" : "t-red"}">${kind === "buy" ? `+${fmt(g.gain)}` : pct(g.above)}</span><img ${iconAttrs(s)} alt="" width="96" height="96"></span>
+        <span style="min-width:0"><span class="big-name">${esc(s.name)}${selloHtml(kind === "buy" ? "compra" : "vende")}</span>
+          <span class="why">${kind === "buy"
+            ? `Lo normal (por lo bajo) es <b>${fmt(g.ref)}</b>. Si lo revendes ahí ganas <b>${fmt(g.gain)}</b> (${pct(g.pct)}), ya con comisión.`
+            : g.exit
+              ? `${s.exit.byPrice ? "Parece que salió" : "Salió"} de la tienda ${exitWhen(s.exit)}. Recibirías <b>${fmt(g.net)}</b> ya con comisión; en 7 días lo más probable es <b>${fmt(g.ref)}</b> (${Math.round(g.up * 100)}% de seguir en ${fmt(s.price)} o más).`
+              : `Recibirías <b>${fmt(g.net)}</b> ya con comisión: ${pct(g.above)} sobre lo normal por lo alto (${fmt(g.ref)}). Las ofertas bajaron ${pct(-g.drop)} en ${SELL.hours} h.`}</span>
+          <span class="price">${COIN}${fmt(s.price)}</span></span>
+      </button>`).join("");
+    };
+    fill("now-buy", buySignal, buyScore, "buy", "Se revisa cada vez que llega un precio en vivo.");
+    fill("now-sell", sellSignal, sellScore, "sell", "Se revisa cada vez que llega un precio en vivo.");
+  }
+  function renderHome() { renderNow(); renderRails(); }
+
+  // Clics de la portada y de las categorías de Explorar
+  $("home-view").addEventListener("click", (ev) => {
+    const go = ev.target.closest("[data-goto]");
+    if (go) {
+      if (go.dataset.sort) setSort(go.dataset.sort);
+      if (go.dataset.goto === "market") { $("q").value = ""; setCat(""); }
+      showView(go.dataset.goto); return;
+    }
+    const cat = ev.target.closest("[data-cat]");
+    if (cat) { $("q").value = ""; setCat(cat.dataset.cat); showView("market"); return; }
+    const item = ev.target.closest("[data-key]");
+    if (item) location.hash = item.dataset.key;
+  });
+  $("cats").addEventListener("click", (ev) => {
+    const b = ev.target.closest("[data-cat]");
+    if (b) setCat(b.dataset.cat);
+  });
+  function setCat(c) {
+    catMode = c; shown = PAGE;
+    renderCats(); renderList();
+  }
+  function setSort(mode) {
+    sortMode = mode; shown = PAGE;
+    $("sort").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x.dataset.sort === mode));
+    renderList();
+  }
+  // Lo que se escribe en el buscador de la portada sigue en Explorar
+  $("home-q").addEventListener("input", () => {
+    const v = $("home-q").value;
+    $("home-q").value = "";
+    $("q").value = v;
+    catMode = ""; renderCats();
+    showView("market");
+    shown = PAGE; renderList();
+    $("q").focus();
+  });
+  function renderSignalLists() {
+    renderSignalList("buy-list", "Buen momento para comprar", buySignal, buyScore,
+      `Aparecen aquí cuando revenderlo a lo normal por lo bajo (el menor entre el precio justo, lo que se vendió en los últimos ${SELL.recentDays} días y lo de su último día con ventas), ya sin comisión, deja ${Math.round(BUY.gain * 100)}% y ${BUY.minCredits} créditos o más sobre el precio en vivo.`,
+      [["Revendes a", (s, g) => muted(g.resale), true],
+       ["Ganancia", (s, g) => `<span class="delta-pill down">+${fmt(g.gain)} (${pct(g.pct)})</span>`],
+       ["Ofertas", (s) => `<span class="num">${fmt(s.offers)}</span>`, true]]);
+    renderSignalList("sell-list", "Buen momento para vender", sellSignal, sellScore,
+      `Aparecen aquí cuando lo que recibirías al precio en vivo (ya sin comisión) supera lo normal por lo alto (el mayor entre el precio justo y lo que se vendió en los últimos ${SELL.recentDays} días) por ${Math.round(SELL.above * 100)}% o más, las ofertas abiertas bajaron ${Math.round(SELL.drop * 100)}% o más en ${SELL.hours} h y en el último mes alguien pagó cerca de ese precio. También los recién salidos de la tienda cuyo pronóstico a 7 días dice que lo más probable es que baje.`,
+      [["Recibes", (s, g) => muted(g.net), true],
+       ["Arriba de lo normal (por lo alto)", (s, g) => `<span class="delta-pill down"${g.exit ? ` title="Contra lo más probable en 7 días (${fmt(g.ref)}); ${Math.round(g.up * 100)}% de seguir en ${fmt(s.price)} o más"` : ""}>${pct(g.above)}${g.exit ? " vs. 7 d" : ""}</span>`],
+       [`Ofertas (hace ${SELL.hours} h → ahora)`, (s, g) => g.o6 != null && g.drop != null
+         ? `<span class="num">${fmt(g.o6)} → ${fmt(s.offers)} <span style="color:${g.drop >= 0 ? "var(--green)" : "var(--muted)"}">(${pct(-g.drop)})</span></span>`
+         : `<span class="num">${s.offers != null ? fmt(s.offers) : "—"}</span>`, true]]);
+  }
+
+  let intra = null;   // { key, data, at }: la gráfica del día del furni abierto
+  function intraUrl(s) {
+    if (!index.live || !live || !live.intradia || !s.c) return null;
+    try { return new URL(`${live.intradia}${s.t}/${fileName(s.c)}.json`, index.live).href; } catch (e) { return null; }
+  }
+  // se vuelve a bajar al abrir otro furni o cuando ya pasó un intervalo de 5 min
+  function refreshIntraday(s) {
+    if (!s) return;
+    if (intra && intra.key === s.key && Date.now() - intra.at < 300000) { drawIntraday(); return; }
+    const url = intraUrl(s);
+    if (!url) { drawIntraday(); return; }
+    intra = { key: s.key, data: intra && intra.key === s.key ? intra.data : null, at: Date.now() };
+    fetch(url, { cache: "no-cache" })
+      .then((r) => (r.ok ? r.json() : null))
+      .catch(() => null)
+      .then((data) => { if (current === s && intra && intra.key === s.key) { intra.data = data || intra.data; drawIntraday(); } });
+  }
+
+  const fmtTime = (t) => new Date(t).toLocaleString("es-MX", { weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+  function drawIntraday() {
+    const K = chartColors();
+    const box = $("intra-box"), el = $("intra-chart"), s = current;
+    const d = s && intra && intra.key === s.key && intra.data;
+    if (!d || !Array.isArray(d.p) || !d.step) { box.hidden = true; return; }
+    const from = Date.now() - 48 * 3600000;
+    const pts = d.p.map((p, i) => ({ t: (d.start + i * d.step) * 1000, p, o: d.o ? d.o[i] : null })).filter((x) => x.t >= from);
+    // el precio en vivo como último punto si ya es de un intervalo que todavía no se cierra
+    if (s.liveAt && s.price && (!pts.length || s.liveAt >= pts.at(-1).t + d.step * 1000)) pts.push({ t: s.liveAt, p: s.price, o: s.offers, now: true });
+    const priced = pts.filter((x) => x.p != null);
+    if (priced.length < 2) { box.hidden = true; return; }
+    box.hidden = false;
+
+    const sig = sellSignal(s), buy = buySignal(s), o6 = live && live.offers_6h ? live.offers_6h[s.key] : null;
+    $("intra-note").textContent = o6 != null && s.offers != null
+      ? `Ofertas: ${fmt(o6)} hace ${SELL.hours} h → ${fmt(s.offers)} ahora (${pct(o6 ? s.offers / o6 - 1 : 0)})`
+      : `Desde ${fmtTime(pts[0].t)}`;
+    const bb = $("buy-signal");
+    bb.hidden = !buy;
+    if (buy) bb.innerHTML = `<span class="label">Buen momento para comprar</span>
+      <span class="value up">Ganas ${fmt(buy.gain)} (${pct(buy.pct)}) revendiéndolo a ${fmt(buy.ref)}</span>
+      <span class="trend">Está a ${fmt(s.price)}. Lo normal por lo bajo es ${fmt(buy.ref)}: si lo publicas a ese precio, te quedan ${fmt(buy.resale)} después de la comisión.</span>`;
+    const sb = $("sell-signal");
+    sb.hidden = !sig;
+    if (sig) sb.innerHTML = sig.exit
+      ? `<span class="label">Buen momento para vender</span>
+      <span class="value up">Recibes ${fmt(sig.net)}; en 7 días lo más probable es ${fmt(sig.ref)}</span>
+      <span class="trend">${s.exit.byPrice ? "Parece que salió" : "Salió"} de la tienda ${exitWhen(s.exit)} y solo ${Math.round(sig.up * 100)}% de los furnis que salieron antes seguían en ${fmt(s.price)} o más a los 7 días.</span>`
+      : `<span class="label">Buen momento para vender</span>
+      <span class="value up">Recibes ${fmt(sig.net)} (${pct(sig.above)} sobre lo normal por lo alto, ${fmt(sig.ref)})</span>
+      <span class="trend">Las ofertas abiertas bajaron de ${fmt(sig.o6)} a ${fmt(s.offers)} en ${SELL.hours} h: se están comprando más rápido de lo que se publican.</span>`;
+
+    const W = Math.max(280, el.clientWidth), H = el.clientHeight || 200;
+    const pad = { l: 48, r: 12, t: 12, b: 22 };
+    const plotH = H - pad.t - pad.b, priceH = plotH * 0.70, offTop = pad.t + plotH * 0.76, offH = plotH * 0.24;
+    const t0 = pts[0].t, t1 = pts.at(-1).t, tspan = (t1 - t0) || 1;
+    const x = (t) => pad.l + ((t - t0) / tspan) * (W - pad.l - pad.r);
+    let lo = Math.min(...priced.map((q) => q.p)), hi = Math.max(...priced.map((q) => q.p));
+    const fair = s.fairOk ? s.fair : null;
+    if (fair && fair >= lo * 0.8 && fair <= hi * 1.2) { lo = Math.min(lo, fair); hi = Math.max(hi, fair); }
+    const span = (hi - lo) || Math.max(1, hi * 0.05);
+    lo -= span * 0.08; hi += span * 0.08;
+    const y = (v) => pad.t + (1 - (v - lo) / (hi - lo)) * priceH;
+    let path = "", pen = false;
+    pts.forEach((q) => {
+      if (q.p == null) { pen = false; return; }
+      path += `${pen ? "L" : "M"}${x(q.t).toFixed(1)},${y(q.p).toFixed(1)}`;
+      pen = true;
+    });
+    const maxO = Math.max(1, ...pts.map((q) => q.o || 0));
+    const bw = Math.max(1, (W - pad.l - pad.r) / pts.length - 1);
+    const bars = pts.map((q) => q.o ? `<rect x="${(x(q.t) - bw / 2).toFixed(1)}" y="${(offTop + offH * (1 - q.o / maxO)).toFixed(1)}" width="${bw.toFixed(1)}" height="${(offH * q.o / maxO).toFixed(1)}" fill="${q.now ? K.muted : K.bars}"/>` : "").join("");
+    const mono = `font-size="10" font-family="Geist Mono, monospace" fill="${K.muted}"`;
+    // valores enteros sin repetir, y la línea a la altura del valor redondeado (antes salía 49, 49, 48)
+    const tickVals = [...new Set([lo + span * 0.08, (lo + hi) / 2, hi - span * 0.08].map(Math.round))].filter((v) => v >= lo && v <= hi);
+    const ticks = tickVals.map((v) =>
+      `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y(v)}" y2="${y(v)}" stroke="${K.grid}"/>
+       <text x="${pad.l - 6}" y="${y(v) + 3}" text-anchor="end" ${mono}>${fmt(Math.round(v))}</text>`).join("");
+    const fairLine = fair && fair >= lo && fair <= hi
+      ? `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y(fair)}" y2="${y(fair)}" stroke="${K.muted}" stroke-dasharray="3 4" opacity=".7"/>
+         <text x="${W - pad.r}" y="${y(fair) - 4}" text-anchor="end" ${mono}>justo</text>` : "";
+    const marks = W < 480 ? [[t0, "start"], [t1, "end"]] : [[t0, "start"], [t0 + tspan / 2, "middle"], [t1, "end"]];
+    const times = marks.map(([t, anchor]) =>
+      `<text x="${x(t)}" y="${H - 5}" text-anchor="${anchor}" ${mono}>${t === t1 && pts.at(-1).now ? "ahora" : fmtTime(t)}</text>`).join("");
+    const last = pts.at(-1);
+    const nowDot = last.now && last.p != null ? `<circle cx="${x(last.t)}" cy="${y(last.p)}" r="3.5" fill="${K.gold}"/>` : "";
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Oferta más barata y ofertas abiertas cada 5 minutos en las últimas 48 horas">
+      ${ticks}${bars}${fairLine}<path d="${path}" fill="none" stroke="${K.gold}" stroke-width="1.8" stroke-linejoin="round"/>${nowDot}
+      ${times}<line id="intra-cross" y1="${pad.t}" y2="${H - pad.b}" stroke="${K.cross}" visibility="hidden"/>
+      <circle id="intra-dot" r="4" fill="${K.gold}" stroke="${K.surface}" stroke-width="2" visibility="hidden"/></svg>
+      <div id="intra-tip" class="chart-tip" hidden></div>`;
+    const svg = el.querySelector("svg"), cross = el.querySelector("#intra-cross"), dot = el.querySelector("#intra-dot"), tip = el.querySelector("#intra-tip");
+    const move = (ev) => {
+      const r = svg.getBoundingClientRect();
+      const px = (ev.clientX - r.left) * (W / r.width);
+      let i = 0;
+      pts.forEach((q, j) => { if (Math.abs(x(q.t) - px) < Math.abs(x(pts[i].t) - px)) i = j; });
+      const q = pts[i];
+      cross.setAttribute("x1", x(q.t)); cross.setAttribute("x2", x(q.t)); cross.setAttribute("visibility", "visible");
+      if (q.p != null) { dot.setAttribute("cx", x(q.t)); dot.setAttribute("cy", y(q.p)); dot.setAttribute("visibility", "visible"); }
+      else dot.setAttribute("visibility", "hidden");
+      const when = q.now ? "Ahora (en vivo)" : `${fmtTime(q.t)} – ${new Date(q.t + d.step * 1000).toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit", hourCycle: "h23" })}`;
+      tip.innerHTML = `<b>${when}</b><br>${q.p != null ? `Más barata <span class="num">${fmt(q.p)}</span>` : "Sin lectura"}` +
+        (q.o != null ? `<br><span style="color:var(--muted)">${fmt(q.o)} ofertas abiertas</span>` : "");
+      tip.hidden = false;
+      const left = x(q.t) * (r.width / W) + 12;
+      tip.style.left = `${left + tip.offsetWidth > r.width ? left - 24 - tip.offsetWidth : left}px`;
+      tip.style.top = "8px";
+    };
+    svg.addEventListener("pointermove", move);
+    svg.addEventListener("pointerdown", move);
+    svg.addEventListener("pointerleave", () => { tip.hidden = true; cross.setAttribute("visibility", "hidden"); dot.setAttribute("visibility", "hidden"); });
+  }
+  new ResizeObserver(() => { if (!$("intra-box").hidden) drawIntraday(); }).observe($("intra-chart"));
+
+  // ---- Live View ----
+  function renderLiveTab() {
+    renderSignalLists();
+    if (!live || !live.items) {
+       $("live-rows").innerHTML = `<tr><td colspan="4" class="empty">Esperando datos en vivo…</td></tr>`;
+       return;
+    }
+    const entries = Object.entries(live.items)
+      .map(([k, v]) => ({ key: k, price: v[0], offers: v[1], age: v[2] }))
+      .sort((a, b) => a.age - b.age);
+    
+    const lag = Math.max(0, Math.round(Date.now() / 1000 - (live.t || 0)));
+    $("live-rows").innerHTML = entries.slice(0, 50).map((e) => {
+      const s = all.find(x => x.key === e.key) || { name: "Furni desconocido", c: e.key.split(":")[1] };
+      const secs = e.age + lag;
+      return `<tr tabindex="0" onclick="location.hash='${e.key}'">
+        <td><div class="furni-cell">
+          <div class="furni-icon"><img ${iconAttrs(s)} alt=""></div>
+          <div style="min-width:0"><span class="furni-name">${esc(s.name)}</span><span class="furni-key">${esc(s.c || e.key.split(":")[1])}</span></div>
+        </div></td>
+        <td class="r"><span class="price-val">${e.price ? fmt(e.price) : "—"}</span></td>
+        <td class="r num">${e.offers != null ? fmt(e.offers) : "—"}</td>
+        <td class="r num" style="color:var(--muted)">${secs < 60 ? secs + " s" : Math.round(secs / 60) + " min"}</td>
+      </tr>`;
+    }).join("");
+  }
+
+  // ---- Launches ----
+  function renderLaunches() {
+    const rows = all.filter((s) => s.launched).sort((a, b) => b.launched.localeCompare(a.launched) || b.sold - a.sold);
+    if (!rows.length) {
+      $("launches").innerHTML = `<div class="empty"><strong>Sin lanzamientos recientes</strong></div>`;
+      return;
+    }
+    $("launches").innerHTML = `<div class="table-scroll"><table class="market-table"><thead><tr><th scope="col">Furni</th><th scope="col">Salió</th><th scope="col" class="r col-hide-sm">Ventas/mes</th><th scope="col" class="r">Estado</th></tr></thead>
+      <tbody>${rows.map(s => {
+        const age = daysAgo(s.launched);
+        const when = age <= 0 ? "Hoy" : age === 1 ? "Ayer" : `${age}d`;
+        const peak = s.spark?.length ? Math.max(...s.spark) : null;
+        let state = '<span class="delta-pill flat">estable</span>';
+        if (peak && s.price) {
+          const d = (s.price - peak) / peak;
+          state = d < -0.02 ? `<span class="delta-pill down">−${Math.abs(Math.round(d * 100))}% vs máx</span>` : `<span class="delta-pill up">en su máximo</span>`;
+        }
+        return `<tr tabindex="0" onclick="location.hash='${s.key}'">
+          <td><div class="furni-cell"><div class="furni-icon"><img ${iconAttrs(s)} alt=""></div><div style="min-width:0"><span class="furni-name">${esc(s.name)}</span><span class="furni-key">${esc(s.c)}</span></div></div></td>
+          <td style="white-space:nowrap">${when}</td>
+          <td class="r num col-hide-sm">${fmt(s.sold)}</td>
+          <td class="r">${state}</td>
+        </tr>`;
+      }).join("")}</tbody></table></div>`;
+  }
+
+  // ---- Salidas de tienda (salidas.json, lo calcula salidas.py) ----
+  // Ni Habbo ni la furnidata dicen cuándo un furni deja de venderse en la tienda: salidas.py lo deduce del salto
+  // de precio (1.3 × su precio de lanzamiento, confirmado al día siguiente) y mide qué pasó después con cada uno.
+  // Un lanzamiento reciente que todavía no salta en los datos diarios (candidates) se marca aquí si su oferta más
+  // barata ya está 1.3 × arriba del lanzamiento: con el furni a la venta en la tienda nadie pagaría eso.
+  // El pronóstico usa todas las salidas juntas y toma como base el precio de lanzamiento: separar por tipo de
+  // furni, tamaño del salto o volumen no le ganó a eso al probarlo sin mirar el futuro (ver salidas.py).
+  let exits = null;
+  const EXIT_DAYS = 30;
+  // "Lo más probable" solo a 7 días: medido sin mirar el futuro (error en escala logarítmica), a 7 días le gana a
+  // "regresa a su lanzamiento" (0.29 contra 0.36) y a 30 días empata (0.42 contra 0.43). Ver knowledge-base/forecast-audit.md.
+  const POINT_MAX_DAYS = 7;   // mientras salió hace menos de 30 días, su "último mes" mezcla precios de tienda
+  async function loadExits() {
+    if (exits) return exits;
+    try {
+      const r = await fetch(`salidas.json?t=${Date.now()}`);
+      const d = r.ok ? await r.json() : null;
+      if (d && Array.isArray(d.events)) {
+        const list = d.events.map(([k, launch, exit, p0, peak, sold0, r]) => ({ k, launch, exit, p0, peak, sold0, r }));
+        exits = { ...d, list, byKey: new Map(list.map((e) => [e.k, e])), candidates: d.candidates || {} };
+      }
+    } catch (e) { console.warn("Sin salidas.json:", e); }
+    return exits;
+  }
+  const todayIso = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/Mexico_City" });
+  const daysSince = (iso) => Math.round((Date.parse(todayIso()) - Date.parse(iso)) / 86400000);
+  // ¿Salió de la tienda hace menos de 30 días? {launch, exit, p0, peak, sold0, age, live}
+  function exitInfo(s) {
+    if (!exits || !s) return null;
+    const e = exits.byKey.get(s.key);
+    if (e) {
+      const age = daysSince(e.exit);
+      return age < EXIT_DAYS ? { ...e, age, live: false } : null;
+    }
+    const c = exits.candidates[s.key];
+    if (c && s.price && s.price >= (exits.params?.jump ?? 1.3) * c[1]) {
+      // con precio en vivo, salió hoy; con el de la última actualización, el día de esa actualización
+      const live = !!s.liveAt, day = live || !s.u ? todayIso() : new Date(s.u).toLocaleDateString("en-CA", { timeZone: "America/Mexico_City" });
+      return { k: s.key, launch: c[0], exit: day, p0: c[1], peak: s.price, sold0: c[2], age: Math.max(0, daysSince(day)), live, byPrice: true };
+    }
+    return null;
+  }
+  // precio contra el de lanzamiento t días después de la salida (entre dos plazos medidos, en escala logarítmica)
+  function ratioAt(r, t) {
+    const H = exits.horizons;
+    for (let i = 0; i < H.length; i++) {
+      if (H[i] === t) return r[i];
+      if (H[i] > t) {
+        if (i === 0) return r[0];
+        const a = r[i - 1], b = r[i];
+        if (a == null || b == null) return null;
+        const w = (t - H[i - 1]) / (H[i] - H[i - 1]);
+        return Math.exp(Math.log(a) * (1 - w) + Math.log(b) * w);
+      }
+    }
+    return null;
+  }
+  function quantileOf(sorted, q) {
+    const x = q * (sorted.length - 1), i = Math.floor(x);
+    return i + 1 >= sorted.length ? sorted[i] : sorted[i] + (sorted[i + 1] - sorted[i]) * (x - i);
+  }
+  // Dentro de `days` días: lo más probable, rango 10–90 y probabilidad de que esté en `price` o más.
+  function exitOutlook(info, price, days) {
+    const t = info.age + days;
+    const pool = exits.list.filter((e) => e.k !== info.k).map((e) => ratioAt(e.r, t)).filter((v) => v != null).sort((a, b) => a - b);
+    if (pool.length < (exits.params?.min_pool ?? 30)) return null;
+    const at = (q) => Math.round(quantileOf(pool, q) * info.p0);
+    const up = price ? pool.filter((v) => v * info.p0 >= price).length / pool.length : null;
+    return { days, t, n: pool.length, mid: at(0.5), lo: at(0.1), hi: at(0.9), up };
+  }
+  function exitVerdict(p) {
+    if (p == null) return ["Sin precio actual para comparar", "flat"];
+    return p < 0.4 ? ["Lo más probable es que baje", "down"] : p > 0.6 ? ["Lo más probable es que suba", "up"] : ["Puede ir para cualquier lado", "flat"];
+  }
+  const fmtDay = (iso) => new Date(iso + "T12:00:00Z").toLocaleDateString("es-MX", { day: "numeric", month: "short", timeZone: "UTC" });
+  const exitWhen = (info) => (info.age <= 0 ? "hoy" : info.age === 1 ? "ayer" : `el ${fmtDay(info.exit)}`);
+
+  function renderExit(s) {
+    const box = $("exit-box"), info = s && s.exit;
+    if (!info || !exits) { box.hidden = true; return false; }
+    const price = s.price;
+    const cols = [7, 30].map((d) => exitOutlook(info, price, d)).filter(Boolean);
+    if (!cols.length) { box.hidden = true; return false; }
+    const rep = exits.report || {};
+    const change = price ? (price - info.p0) / info.p0 : null;
+    box.innerHTML = `<span class="label">${info.byPrice ? "Parece que salió" : "Salió"} de la tienda ${exitWhen(info)}</span>
+      <p class="exit-lead">Se lanzó a <b>${fmt(info.p0)}</b>${price ? ` y ahora está en <b>${fmt(price)}</b> (${pct(change)})` : ""}.
+        ¿Se seguirá vendiendo caro?</p>
+      <div class="exit-cols">${cols.map((o) => {
+        const [text, tone] = exitVerdict(o.up), color = tone === "down" ? "var(--red)" : tone === "up" ? "var(--green)" : "var(--accent)";
+        return `<div class="exit-col"><span class="h">En ${o.days} días${info.age ? ` (día ${o.t} desde que salió)` : ""}</span>
+          <span class="verdict ${tone}">${text}</span>
+          <dl>${o.days <= POINT_MAX_DAYS ? `<dt>Lo más probable</dt><dd>${fmt(o.mid)}</dd>` : ""}
+            <dt>Rango probable (80%)</dt><dd>${fmt(o.lo)}–${fmt(o.hi)}</dd>
+            ${o.up != null ? `<dt>Que esté en ${fmt(price)} o más</dt><dd style="color:${color}">${Math.round(o.up * 100)}%</dd>` : ""}</dl>
+          ${o.up != null ? `<div class="prob-bar" aria-hidden="true"><span style="width:${Math.round(o.up * 100)}%;background:${color}"></span></div>` : ""}
+        </div>`;
+      }).join("")}</div>
+      <p class="fine">${cols.some((o) => o.days > POINT_MAX_DAYS) ? `A ${cols.at(-1).days} días no se da un número: con las salidas anteriores no acertó más que decir "regresa a su precio de lanzamiento"; el rango y la probabilidad sí. ` : ""}Sale de lo que pasó con ${fmt(cols[0].n)} furnis que salieron de la tienda en los últimos 2 años en este hotel, tomando como base su precio de lanzamiento.
+        ${rep["7"] ? `En salidas que no vio, el rango a 7 días contuvo el precio real ${Math.round(rep["7"].coverage80 * 100)}% de las veces${rep["30"] ? ` y el de 30 días, ${Math.round(rep["30"].coverage80 * 100)}%` : ""}.` : ""}
+        ${info.byPrice ? `Se dedujo porque la oferta más barata${info.live ? " en vivo" : ""} está 30% o más arriba de su precio de lanzamiento; se confirma cuando el promedio de ventas del día también lo esté. A veces la oferta más barata sube así unas horas antes de que lo quiten de la tienda: si sigue a la venta, venderlo 30% arriba de lo que cuesta nuevo también conviene.` : "La salida se dedujo por el salto de precio: Habbo no publica cuándo quita un furni de la tienda."}
+        Es una estimación, no una garantía. <a href="#" data-goto="exits">Ver todas las salidas</a></p>`;
+    box.hidden = false;
+    return true;
+  }
+
+  function renderExits() {
+    const recentBox = $("exits-recent"), histBox = $("exits-history");
+    if (!exits) {
+      recentBox.innerHTML = `<div class="empty"><strong>Todavía no hay datos de salidas</strong><p>Se calculan en la próxima actualización.</p></div>`;
+      histBox.innerHTML = "";
+      return;
+    }
+    const recent = all.filter((s) => s.exit).sort((a, b) => a.exit.age - b.exit.age || b.sold - a.sold);
+    $("exits-recent-note").textContent = recent.length ? `${recent.length} en los últimos ${EXIT_DAYS} días` : "";
+    recentBox.innerHTML = !recent.length
+      ? `<div class="empty"><strong>Ningún furni salió de la tienda en los últimos ${EXIT_DAYS} días</strong></div>`
+      : `<div class="table-scroll"><table class="market-table"><thead><tr><th scope="col">Furni</th><th scope="col" class="col-hide-sm">Salió</th>
+          <th scope="col" class="r col-hide-sm">Lanzamiento</th><th scope="col" class="r">Ahora</th><th scope="col" class="r">En 7 días</th><th scope="col" class="col-hide-sm">Veredicto</th></tr></thead>
+        <tbody>${recent.map((s) => {
+          const o = exitOutlook(s.exit, s.price, 7), [text, tone] = exitVerdict(o && o.up);
+          const pill = !o ? "—" : `<span class="delta-pill ${tone === "down" ? "fall" : tone === "up" ? "rise" : "flat"}" title="${esc(text)}">${tone === "down" ? "baja" : tone === "up" ? "sube" : "parejo"}${o.up != null ? ` · ${Math.round(o.up * 100)}%` : ""}</span>`;
+          return `<tr tabindex="0" data-key="${s.key}">
+            <td><div class="furni-cell"><div class="furni-icon"><img ${iconAttrs(s)} alt=""><span class="v-dot" title="${VWORD[verdictOf(s).k]}">${mascotSvg(verdictOf(s).k)}</span></div><div style="min-width:0"><span class="furni-name">${esc(s.name)}</span><span class="furni-key col-hide-sm">${esc(s.c)}</span><span class="furni-key only-sm">${s.exit.byPrice ? "parece que salió" : "salió"} ${exitWhen(s.exit)}</span></div></div></td>
+            <td class="col-hide-sm" style="white-space:nowrap">${exitWhen(s.exit)}${s.exit.byPrice ? ` <span class="note col-hide-sm" title="Se dedujo con la oferta más barata${s.exit.live ? " en vivo" : " de la última actualización"}; se confirma con el promedio de ventas del día">sin confirmar</span>` : ""}</td>
+            <td class="r num col-hide-sm">${fmt(s.exit.p0)}</td>
+            <td class="r num" style="white-space:nowrap">${s.price ? `${fmt(s.price)} <span class="note col-hide-sm">${pct((s.price - s.exit.p0) / s.exit.p0)}</span>` : noOfferHtml}</td>
+            <td class="r">${pill}</td><td class="col-hide-sm">${selloHtml(verdictOf(s).k)}</td></tr>`;
+        }).join("")}</tbody></table></div>`;
+    bindRows(recentBox);
+
+    // cómo les fue: a cada plazo, contra su lanzamiento y contra el precio del día en que salieron
+    const rows = exits.horizons.map((h, i) => {
+      const done = exits.list.filter((e) => e.r[i] != null);
+      if (done.length < 10) return null;
+      const r = done.map((e) => e.r[i]).sort((a, b) => a - b);
+      const abovePeak = done.filter((e) => e.r[i] * e.p0 >= e.peak).length / done.length;
+      const belowLaunch = done.filter((e) => e.r[i] < 1).length / done.length;
+      return `<tr><td>${h} día${h === 1 ? "" : "s"}</td><td class="r num">${fmt(done.length)}</td>
+        <td class="r num">${pct(quantileOf(r, 0.5) - 1)}</td>
+        <td class="r num col-hide-sm">${pct(quantileOf(r, 0.1) - 1)} a ${pct(quantileOf(r, 0.9) - 1)}</td>
+        <td class="r num">${Math.round(abovePeak * 100)}%</td>
+        <td class="r num col-hide-sm">${Math.round(belowLaunch * 100)}%</td></tr>`;
+    }).filter(Boolean);
+    $("exits-history-note").textContent = `${fmt(exits.list.length)} salidas detectadas`;
+    histBox.innerHTML = `<div class="table-scroll"><table class="market-table models-table"><thead><tr><th scope="col">Después de salir</th><th scope="col" class="r">Furnis</th>
+        <th scope="col" class="r">Precio típico vs. lanzamiento</th><th scope="col" class="r col-hide-sm">Rango 80%</th>
+        <th scope="col" class="r">Arriba del día que salió</th><th scope="col" class="r col-hide-sm">Abajo de su lanzamiento</th></tr></thead>
+      <tbody>${rows.join("")}</tbody></table></div>`;
+    const rep = exits.report || {};
+    $("exits-method").innerHTML = `Habbo no publica cuándo quita un furni de la tienda, así que se deduce: mientras está a la venta, su precio en el Mercadillo se queda pegado al de la tienda;
+      cuando el precio promedio del día llega a 1.3 veces su precio de lanzamiento (la mediana de sus primeros 3 días con ventas) y al día siguiente sigue arriba, se cuenta como salida.
+      Solo cuentan furnis que se vendían al menos ${exits.params?.min_sold ?? 20} veces al día al salir.
+      ${rep["7"] ? `Probado sin mirar el futuro, el rango a 7 días contuvo el precio real ${Math.round(rep["7"].coverage80 * 100)}% de las veces y acertó si iba a quedar arriba o abajo del precio del día de la salida ${Math.round(rep["7"].direction * 100)}% de las veces.` : ""}
+      Separar por tipo de furni, tamaño del salto o volumen no mejoró el pronóstico, así que se usan todas las salidas juntas.
+      ${rep.en_vivo ? `Las salidas que se marcan antes por el precio en vivo ("parece que salió") se guardan aparte para medirlas: van ${fmt(rep.en_vivo.guardadas)} guardadas y ${fmt(rep.en_vivo.confirmadas)} confirmadas después${rep.en_vivo["7"] ? `; a 7 días el rango contuvo el precio real ${Math.round(rep.en_vivo["7"].coverage80 * 100)}% de las veces (${rep.en_vivo["7"].n} casos)` : ""}.` : ""}`;
+  }
+
+  // ---- Pronóstico de 14 días (pronostico.json, lo calcula prediccion.py) ----
+  let forecast = null;
+  async function loadForecast() {
+    if (forecast) return forecast;
+    try {
+      const r = await fetch("pronostico.json");
+      forecast = r.ok ? await r.json() : { items: {} };
+    } catch (e) { forecast = { items: {} }; }
+    return forecast;
+  }
+  const forecastFor = (s) => (forecast && s && forecast.items && forecast.items[s.key]) || null;
+
+  // Probabilidad de que el precio en 14 días, ya con comisión, supere lo que pagas hoy. Interpola entre los
+  // percentiles en escala logarítmica, igual que prediccion.py al medir qué tan bien calibrado salió.
+  function probProfit(q, price, feePct) {
+    const levels = forecast.quantiles || [0.1, 0.25, 0.5, 0.75, 0.9];
+    const th = Math.log(price / (1 - feePct / 100)), lq = q.map(Math.log);
+    if (th <= lq[0]) return 0.95;
+    if (th >= lq[lq.length - 1]) return 0.05;
+    for (let i = 0; i < lq.length - 1; i++) {
+      if (th <= lq[i + 1]) return 1 - (levels[i] + (levels[i + 1] - levels[i]) * (th - lq[i]) / ((lq[i + 1] - lq[i]) || 1));
+    }
+    return 0.05;
+  }
+
+  // Por qué no hay pronóstico, con las mismas condiciones que prediccion.py (build_matrices y forecast_universe)
+  function forecastReason(s) {
+    const days = (s.spark || []).length;
+    if (s.spanDays < 30) return `tiene ${s.spanDays} día${s.spanDays === 1 ? "" : "s"} de historial y el modelo necesita al menos 30.`;
+    if (s.sold < 10) return `se vendió ${fmt(s.sold)} ${s.sold === 1 ? "vez" : "veces"} en el último mes y el modelo necesita al menos 10.`;
+    if (s.fair != null && s.fair < 10) return "cuesta menos de 10 créditos: ahí un crédito ya cambia todo.";
+    if (days < 5) return `tuvo ventas en ${days} día${days === 1 ? "" : "s"} del último mes y el modelo necesita al menos 5.`;
+    return "no está en el cálculo de hoy; se vuelve a calcular en cada actualización.";
+  }
+
+  function renderForecast(s) {
+    const box = $("forecast-box"), q = forecastFor(s);
+    if (s.exit && !$("exit-box").hidden) { box.hidden = true; return; }   // ya lo cubre la tarjeta de salida
+    if (!q) {
+      box.hidden = !forecast;
+      box.innerHTML = `<span class="label">Pronóstico a 14 días</span><p class="fine" style="margin-top:4px">Sin pronóstico: ${esc(forecastReason(s))}</p>`;
+      return;
+    }
+    const fee = Number(index.fee_pct ?? forecast.fee_pct ?? 1);
+    const price = s.price || q[2];
+    const p = probProfit(q, price, fee);
+    const color = p >= 0.6 ? "var(--green)" : p <= 0.4 ? "var(--red)" : "var(--accent)";
+    const rep = forecast.report;
+    box.innerHTML = `<span class="label">Pronóstico a ${forecast.horizon_days || 14} días</span>
+      <div class="forecast-grid">
+        <div><span class="k">Lo más probable</span><span class="v">${fmt(q[2])}</span></div>
+        <div><span class="k">Rango probable (80%)</span><span class="v">${fmt(q[0])}–${fmt(q[4])}</span></div>
+        <div><span class="k">Probabilidad de ganar comprando a ${fmt(price)}</span><span class="v" style="color:${color}">${Math.round(p * 100)}%</span>
+          <div class="prob-bar" aria-hidden="true"><span style="width:${Math.round(p * 100)}%;background:${color}"></span></div></div>
+      </div>
+      <p class="fine">Ya con ${fee}% de comisión. Modelo XGBoost por cuantiles${rep ? `: en semanas que no vio, el precio real cayó dentro del rango ${Math.round(rep.coverage80 * 100)}% de las veces` : ""}.
+        Es una estimación, no una garantía.</p>`;
+    box.hidden = false;
+  }
+
+  // ---- Detail & Chart ----
+  let currentHistory = null, chartState = null, hoverIdx = null;
+  const DAY = 86400000;
+  const fmtDate = (t) => new Date(t).toLocaleDateString("es-MX", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+
+  // Puntos del periodo elegido: con fecha si ya llegó el historial, si no la minigráfica de 30 días.
+  // Datos de la gráfica: un renglón por día con la oferta más barata que vimos (low), el precio medio de
+  // venta (avg), las piezas vendidas y las ofertas abiertas. Entran los días sin ventas si tienen oferta:
+  // así la línea de la oferta más barata sale continua aunque nadie compre (como en SecureHabbo).
+  function chartData() {
+    if (currentHistory && currentHistory.d) {
+      const rows = Object.entries(currentHistory.d)
+        .map(([date, v]) => ({ t: Date.parse(date + "T00:00:00Z"), avg: v[0], sold: v[1], offers: v[2], low: v[3] }))
+        .filter((x) => x.avg || x.low)
+        .sort((a, b) => a.t - b.t);
+      if (!rows.length || !rangeDays) return rows;
+      const from = rows[rows.length - 1].t - (rangeDays - 1) * DAY;
+      return rows.filter((x) => x.t >= from);
+    }
+    const sp = (current.spark || []).filter(Boolean);
+    return sp.slice(-rangeDays || undefined).map((avg, i) => ({ t: null, i, avg }));
+  }
+
+  // Tope del eje: si un día raro (una venta a 214 cuando lo normal es 60) pasa de 1.5 veces el percentil 90,
+  // el eje se corta arriba y ese pico se marca con una flecha; el valor real sale al pasar el dedo.
+  function chartCap(values) {
+    const v = values.filter((x) => x > 0).sort((a, b) => a - b);
+    if (v.length < 5) return null;
+    const p90 = v[Math.floor(0.9 * (v.length - 1))];
+    return v.at(-1) > 1.5 * p90 ? Math.round(p90 * 1.3) : null;
+  }
+
+  function drawChart() {
+    const K = chartColors();
+    const canvas = $("chart"), ctx = canvas.getContext("2d");
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    canvas.width = rect.width * dpr; canvas.height = rect.height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const w = rect.width, h = rect.height;
+    ctx.clearRect(0, 0, w, h);
+    chartState = null;
+    $("chart-tip").hidden = true;
+
+    if (!current) return;
+    const data = chartData();
+    if (data.length < 2) {
+      ctx.fillStyle = K.muted; ctx.textAlign = "center"; ctx.font = "13px Geist, sans-serif";
+      ctx.fillText(currentHistory ? "Sin precios suficientes en este periodo" : "Cargando historial…", w / 2, h / 2);
+      return;
+    }
+
+    const dated = data[0].t != null;
+    const hasLow = data.some((d) => d.low);
+    const main = (d) => d.low || d.avg;   // la línea principal: la oferta más barata (o el precio medio si no hay)
+    // el pronóstico se dibuja a la derecha, 14 días después del último dato (no en el rango de 7 días: lo aplastaría)
+    const fq = dated && rangeDays !== 7 ? forecastFor(current) : null;
+    const fcT = fq ? data[data.length - 1].t + (forecast.horizon_days || 14) * DAY : null;
+    const prices = [];
+    data.forEach((d) => { if (d.low) prices.push(d.low); if (d.avg) prices.push(d.avg); });
+    const cap = chartCap(prices);
+    const shown = cap ? prices.filter((p) => p <= cap) : prices.slice();
+    if (current.fair && (!cap || current.fair <= cap)) shown.push(current.fair);
+    if (fq) shown.push(fq[0], cap ? Math.min(fq[4], cap) : fq[4]);
+    let minP = Math.min(...shown), maxP = cap || Math.max(...shown);
+    // un precio plano (7, 7, 7…) dejaba el eje en 6.7–7.3 y las cinco marcas decían "7": se abre al menos 4 créditos
+    const minSpan = Math.max(4, maxP * 0.06);
+    if (maxP - minP < minSpan) { const mid = (maxP + minP) / 2; minP = mid - minSpan / 2; maxP = mid + minSpan / 2; }
+    const pad = (maxP - minP) * 0.08;
+    minP = Math.max(0, minP - pad); if (!cap) maxP += pad;
+
+    // Dos franjas: precios arriba y piezas vendidas abajo, con la misma escala de tiempo
+    const vol = dated && data.some((d) => d.sold != null);
+    const margin = { top: 26, right: 16, bottom: 30, left: 52 };
+    const chartW = w - margin.left - margin.right;
+    const volH = vol ? Math.round((h - margin.top - margin.bottom) * 0.2) : 0, gap = vol ? 14 : 0;
+    const chartH = h - margin.top - margin.bottom - volH - gap;
+    const volTop = margin.top + chartH + gap;
+    const t0 = dated ? data[0].t : 0, t1 = fcT || (dated ? data[data.length - 1].t : data.length - 1);
+    const getX = (d) => margin.left + (((dated ? d.t : d.i) - t0) / (t1 - t0 || 1)) * chartW;
+    const getY = (p) => margin.top + chartH - ((Math.min(p, maxP) - minP) / (maxP - minP)) * chartH;
+
+    // Rejilla y precios
+    ctx.font = "11px 'Geist Mono', monospace";
+    ctx.lineWidth = 1;
+    ctx.textAlign = "right";
+    [0, 0.25, 0.5, 0.75, 1].forEach((f) => {
+      const p = minP + f * (maxP - minP), y = getY(p);
+      ctx.strokeStyle = K.grid;
+      ctx.beginPath(); ctx.moveTo(margin.left, y); ctx.lineTo(w - margin.right, y); ctx.stroke();
+      ctx.fillStyle = K.muted;
+      ctx.fillText(fmt(Math.round(p)), margin.left - 8, y + 3);
+    });
+    if (cap) {   // corte del eje: dos rayitas sobre la línea de arriba
+      ctx.strokeStyle = K.muted; ctx.lineWidth = 1.5;
+      [0, 5].forEach((dx) => { ctx.beginPath(); ctx.moveTo(margin.left - 5 + dx, margin.top + 4); ctx.lineTo(margin.left - 1 + dx, margin.top - 4); ctx.stroke(); });
+      ctx.lineWidth = 1;
+    }
+
+    // Fechas: marcas repartidas por tiempo, no por número de puntos
+    ctx.fillStyle = K.muted;
+    const span = t1 - t0;
+    // con pocos días, una marca por día como mucho: si no, salía "13 oct, 13 oct, 13 oct"
+    const ticks = Math.max(1, Math.min(5, Math.floor(chartW / 90), dated ? Math.round(span / DAY) : 5));
+    let prevLabel = null;
+    for (let k = 0; k <= ticks; k++) {
+      const v = t0 + (span * k) / ticks, x = margin.left + (chartW * k) / ticks;
+      const label = dated
+        ? new Date(v).toLocaleDateString("es-MX", span > 200 * DAY ? { month: "short", year: "numeric", timeZone: "UTC" } : { day: "numeric", month: "short", timeZone: "UTC" })
+        : (k === ticks ? "hoy" : "");
+      ctx.textAlign = k === 0 ? "left" : k === ticks ? "right" : "center";   // que la primera y la última no se corten
+      if (label !== prevLabel) ctx.fillText(label, x, h - 10);
+      prevLabel = label;
+    }
+
+    // Franja de abajo: piezas vendidas por día
+    const maxS = Math.max(0, ...data.map((x) => x.sold || 0));
+    if (vol) {
+      ctx.strokeStyle = K.grid;
+      ctx.beginPath(); ctx.moveTo(margin.left, volTop + volH); ctx.lineTo(w - margin.right, volTop + volH); ctx.stroke();
+      ctx.textAlign = "right"; ctx.fillStyle = K.muted;
+      if (maxS) {
+        const dayW = dated ? (chartW / Math.max(1, span / DAY)) : chartW / data.length;
+        const bw = Math.max(1.5, Math.min(12, dayW * 0.7));
+        ctx.fillText(fmt(maxS), margin.left - 8, volTop + 8);
+        ctx.fillStyle = K.bars;
+        data.forEach((d) => {
+          if (!d.sold) return;
+          const bh = Math.max(2, (d.sold / maxS) * volH);
+          ctx.fillRect(getX(d) - bw / 2, volTop + volH - bh, bw, bh);
+        });
+      } else {
+        ctx.textAlign = "center";
+        ctx.fillText("Sin ventas en este periodo", margin.left + chartW / 2, volTop + volH / 2 + 4);
+      }
+    }
+
+    // Precio justo (referencia)
+    if (current.fair && current.fair >= minP && current.fair <= maxP) {
+      const y = getY(current.fair);
+      ctx.save();
+      ctx.setLineDash([2, 4]); ctx.strokeStyle = withA(K.muted, .8);
+      ctx.beginPath(); ctx.moveTo(margin.left, y); ctx.lineTo(w - margin.right, y); ctx.stroke();
+      ctx.restore();
+    }
+
+    // Precio medio de venta: línea punteada con un punto por cada día con ventas.
+    // Dos ventas separadas por más de 14 días no se unen (antes una línea "subía" a lo largo de un año sin ventas).
+    const sales = data.filter((d) => d.avg);
+    ctx.save();
+    ctx.beginPath(); ctx.rect(margin.left, margin.top - 1, chartW, chartH + 2); ctx.clip();
+    ctx.strokeStyle = withA(K.text, hasLow ? .45 : .75); ctx.lineWidth = 1.5; ctx.setLineDash(hasLow ? [5, 4] : []);
+    ctx.beginPath();
+    sales.forEach((d, i) => {
+      const x = getX(d), y = getY(d.avg);
+      if (i && (!dated || d.t - sales[i - 1].t <= 14 * DAY)) ctx.lineTo(x, y); else ctx.moveTo(x, y);
+    });
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = withA(K.text, hasLow ? .6 : .85);
+    sales.forEach((d) => { ctx.beginPath(); ctx.arc(getX(d), getY(d.avg), hasLow ? 2.5 : 3, 0, Math.PI * 2); ctx.fill(); });
+
+    // Oferta más barata: escalones con relleno; se corta si faltan más de 2 días (sin ofertas o sin datos)
+    if (hasLow) {
+      const lows = data.filter((d) => d.low);
+      const segs = [[lows[0]]];
+      for (let i = 1; i < lows.length; i++) {
+        if (dated && lows[i].t - lows[i - 1].t > 2 * DAY) segs.push([]);
+        segs.at(-1).push(lows[i]);
+      }
+      const grad = ctx.createLinearGradient(0, margin.top, 0, margin.top + chartH);
+      grad.addColorStop(0, withA(K.gold, .24)); grad.addColorStop(1, withA(K.gold, 0));
+      ctx.lineWidth = 2; ctx.lineJoin = "miter"; ctx.strokeStyle = K.gold;
+      segs.forEach((seg) => {
+        if (seg.length === 1) {
+          ctx.fillStyle = K.gold;
+          ctx.beginPath(); ctx.arc(getX(seg[0]), getY(seg[0].low), 3, 0, Math.PI * 2); ctx.fill();
+          return;
+        }
+        // cada día ocupa su tramo, con el cambio a medio camino entre un día y el siguiente:
+        // así también el primer y el último día se ven como escalón y no como una rayita en la orilla
+        const xs = seg.map(getX), x0 = xs[0] - (xs[1] - xs[0]) / 2, xn = xs.at(-1) + (xs.at(-1) - xs.at(-2)) / 2;
+        const path = () => {
+          ctx.moveTo(x0, getY(seg[0].low));
+          for (let i = 1; i < seg.length; i++) { const m = (xs[i - 1] + xs[i]) / 2; ctx.lineTo(m, getY(seg[i - 1].low)); ctx.lineTo(m, getY(seg[i].low)); }
+          ctx.lineTo(xn, getY(seg.at(-1).low));
+        };
+        ctx.beginPath(); path();
+        ctx.lineTo(xn, margin.top + chartH); ctx.lineTo(x0, margin.top + chartH);
+        ctx.fillStyle = grad; ctx.fill();
+        ctx.beginPath(); path(); ctx.stroke();
+      });
+    }
+    ctx.restore();
+
+    // Picos por encima del corte: una flechita arriba
+    if (cap) {
+      ctx.fillStyle = K.muted;
+      data.forEach((d) => {
+        if (Math.max(d.low || 0, d.avg || 0) <= cap) return;
+        const x = getX(d);
+        ctx.beginPath(); ctx.moveTo(x, margin.top - 7); ctx.lineTo(x - 4, margin.top - 1); ctx.lineTo(x + 4, margin.top - 1); ctx.closePath(); ctx.fill();
+      });
+    }
+
+    const pts = data.map((d) => [getX(d), getY(main(d))]);
+
+    // Pronóstico: abanico desde el último precio hasta el rango a 14 días
+    if (fq) {
+      const [lx0, ly0] = pts[pts.length - 1], fx = getX({ t: fcT });
+      const fan = (lo, hi, color) => {
+        ctx.beginPath(); ctx.moveTo(lx0, ly0); ctx.lineTo(fx, getY(hi)); ctx.lineTo(fx, getY(lo)); ctx.closePath();
+        ctx.fillStyle = color; ctx.fill();
+      };
+      fan(fq[0], fq[4], withA(K.gold, .10));
+      fan(fq[1], fq[3], withA(K.gold, .18));
+      ctx.save();
+      ctx.setLineDash([5, 4]); ctx.strokeStyle = K.gold; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(lx0, ly0); ctx.lineTo(fx, getY(fq[2])); ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = K.gold;
+      ctx.beginPath(); ctx.arc(fx, getY(fq[2]), 3, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Leyenda
+    ctx.textAlign = "left"; ctx.font = "12px Geist, sans-serif";
+    let lx = margin.left;
+    const legend = (color, text) => { ctx.fillStyle = color; ctx.fillText(text, lx, 13); lx += ctx.measureText(text).width + 14; };
+    const narrow = w < 520;   // en celular, etiquetas cortas para que quepan
+    if (hasLow) legend(K.gold, narrow ? "▬ Más barata" : "▬ Oferta más barata");
+    legend(withA(K.text, .75), narrow ? "┄● Venta" : "┄● Precio medio de venta");
+    if (current.fair && !narrow) legend(K.muted, "┈ Precio justo");
+    if (vol && maxS) legend(K.muted, narrow ? "▮ Vendidos" : "▮ Vendidos por día");
+    if (fq && !narrow) legend(withA(K.gold, .8), "◢ Pronóstico 14 d");
+
+    chartState = { data, pts, margin, chartH, volTop, volH, w, h, getY };
+    if (hoverIdx != null && hoverIdx < data.length) drawHover(ctx, hoverIdx);
+  }
+
+  function drawHover(ctx, i) {
+    const K = chartColors();
+    const { data, pts, margin, volTop, volH, w } = chartState;
+    const d = data[i], [x] = pts[i];
+    ctx.save();
+    ctx.strokeStyle = K.cross; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(x, margin.top); ctx.lineTo(x, (volH ? volTop + volH : margin.top + chartState.chartH)); ctx.stroke();
+    ctx.strokeStyle = K.surface; ctx.lineWidth = 2;
+    if (d.avg) {
+      ctx.fillStyle = K.text;
+      ctx.beginPath(); ctx.arc(x, chartState.getY(d.avg), 4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    }
+    if (d.low) {
+      ctx.fillStyle = K.gold;
+      ctx.beginPath(); ctx.arc(x, chartState.getY(d.low), 4.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    }
+    ctx.restore();
+
+    const tip = $("chart-tip");
+    const ref = d.low || d.avg;
+    const rows = [`<b>${d.t != null ? fmtDate(d.t) : `hace ${data.length - 1 - i} días con ventas`}</b>`];
+    if (d.low) rows.push(`<span style="color:var(--gold)">Oferta más barata</span> <span class="num">${fmt(d.low)}</span>`);
+    rows.push(d.avg ? `Precio medio de venta <span class="num">${fmt(d.avg)}</span>` : `<span style="color:var(--muted)">Sin ventas ese día</span>`);
+    if (d.sold) rows.push(`Vendidos ${fmt(d.sold)}`);
+    if (d.offers != null) rows.push(`Ofertas abiertas ${fmt(d.offers)}`);
+    if (current.fair && ref) rows.push(`<span style="color:var(--muted)">vs justo ${pct((ref - current.fair) / current.fair)}</span>`);
+    tip.innerHTML = rows.join("<br>");
+    tip.hidden = false;
+    const tw = tip.offsetWidth;
+    tip.style.left = `${x + 12 + tw > w ? x - 12 - tw : x + 12}px`;
+    tip.style.top = `${margin.top}px`;
+  }
+
+  function chartHover(ev) {
+    if (!chartState) return;
+    const rect = $("chart").getBoundingClientRect();
+    const mx = ev.clientX - rect.left;
+    let best = 0;
+    chartState.pts.forEach(([x], i) => { if (Math.abs(x - mx) < Math.abs(chartState.pts[best][0] - mx)) best = i; });
+    if (best === hoverIdx) return;
+    hoverIdx = best;
+    drawChart();
+  }
+  $("chart").addEventListener("pointermove", chartHover);
+  $("chart").addEventListener("pointerdown", chartHover);
+  $("chart").addEventListener("pointerleave", () => { hoverIdx = null; drawChart(); });
+  new ResizeObserver(() => { if (current) drawChart(); }).observe($("chart"));
+
+  let lastFocus = null, openedInPage = false;
+  function renderFair(s) {
+    $("detail-fair").innerHTML = fairHtml(s);
+    const fairNote = s.fairIssue || (!s.fair ? "No hay suficientes ventas para calcularlo." : "");
+    $("detail-fair-note").textContent = fairNote;
+    $("detail-fair-note").hidden = !fairNote;
+  }
+
+  async function route() {
+    const k = location.hash.slice(1);
+    if (!k || k === "dashboard-root" || k === "hero") {
+      const wasOpen = $("overlay").classList.contains("active");
+      $("overlay").classList.remove("active");
+      $("overlay").inert = true;
+      document.body.style.overflow = "";
+      current = null;
+      currentHistory = null;
+      if (wasOpen && lastFocus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
+      return;
+    }
+    const s = all.find((x) => x.key === k);
+    if (!s) return;
+    current = s;
+    $("detail-name").textContent = s.name;
+    $("detail-key").textContent = s.key;
+    const icon = $("detail-icon"), iconSrc = getIcon(s);
+    icon.style.visibility = iconSrc ? "" : "hidden";
+    icon.dataset.alt = getIconAlt(s);
+    if (iconSrc) { icon.referrerPolicy = "no-referrer"; icon.src = iconSrc; } else icon.removeAttribute("src");
+    $("detail-price").textContent = s.price ? fmt(s.price) : "Sin ofertas";
+    $("detail-price").classList.toggle("none", !s.price);
+    $("detail-crumb").textContent = `${index.hotel} · ${s.exit ? "salió de la tienda" : isDormant(s) ? "sin ventas recientes" : s.sold ? `${fmt(s.sold)} vendidos en ${s.spanDays < 30 ? `${s.spanDays} días` : "30 días"}` : "sin ventas en 30 días"}`;
+    renderFair(s);
+    renderExit(s);   // antes del veredicto: s.exit ya está calculado, el cuadro se llena aquí
+    renderVerdict(s);
+    
+    // Extra Decision Info
+    const extra = $("detail-extra");
+    let html = `<div class="stats-grid" style="grid-template-columns: 1fr 1fr; margin-bottom: 24px;">`;
+    if (s.price && s.fair) {
+      const fee = index.fee_pct || 1;
+      const net = Math.round(s.fair * (1 - fee/100) - s.price) || 0;   // || 0: sin "-0"
+      const roi = Math.round((net / s.price) * 100);
+      html += s.fairOk
+        ? `<div class="stat-card"><span class="label">Si lo compras a ${fmt(s.price)} y lo revendes al justo (con comisión)</span><span class="value ${net > 0 ? 'up' : 'down'}">${net > 0 ? '+' : ''}${fmt(net)} (${roi}%)</span></div>`
+        : `<div class="stat-card"><span class="label">Si lo compras a ${fmt(s.price)} y lo revendes al justo</span><span class="value" style="color:var(--muted);font-size:18px">No confiable</span>
+           <span class="trend">${esc(s.fairIssue)}</span></div>`;
+    }
+    if (s.fair && !s.exit) {
+      html += `<div class="stat-card" id="sell-odds"><span class="label">Si lo publicas al precio justo (${fmt(s.fair)})</span><span class="value">…</span>
+        <span class="trend">Midiendo con su historial</span></div>`;
+    }
+    html += `</div>`;
+    
+    if (s.offers != null && (s.perDay || s.exit)) {
+      const pace = s.exit ? `en la tienda se vendían ~${fmt(s.exit.sold0)} al día`
+        : `se venden ~${fmt(Math.round(s.perDay))} al día${s.spanDays < 30 ? ` (${s.spanDays} día${s.spanDays === 1 ? "" : "s"} con datos)` : ""}`;
+      html += `<div class="info-row" style="margin-bottom:12px"><span>Ofertas en venta: <b class="num">${fmt(s.offers)}</b></span>
+        <span style="color:var(--muted)">${pace}</span></div>`;
+    }
+    if (s.us) {
+      const [d, p] = s.us, age = daysAgo(d);
+      html += `<div class="info-row" style="margin-bottom:12px"><span>Última venta: <b class="num">${fmt(p)}</b> (promedio de ese día)</span>
+        <span style="color:var(--muted)">${age <= 0 ? "hoy" : age === 1 ? "ayer" : `hace ${age} días`}</span></div>`;
+    }
+    if (s.l && s.h) {
+      html += `<div class="info-row">
+        <span>Rango normal${s.exit ? " (en la tienda)" : ""}: <b class="num">${fmt(s.l)}</b> – <b class="num">${fmt(s.h)}</b></span>
+        <span style="color:var(--muted)">Ventas: <b class="num" style="color:var(--text)">${fmt(s.sold)}</b>${s.spanDays < 30 ? ` en ${s.spanDays} día${s.spanDays === 1 ? "" : "s"}` : "/mes"}</span>
+      </div>`;
+    }
+    extra.innerHTML = html;
+
+    document.body.style.overflow = "hidden";
+    if (!$("overlay").classList.contains("active")) {
+      lastFocus = document.activeElement;
+      $("overlay").inert = false;
+      $("overlay").classList.add("active");
+      $("back").focus({ preventScroll: true });
+    }
+    currentHistory = null;   // si no, se veía el historial del furni anterior mientras carga el nuevo
+    hoverIdx = null;
+    drawChart();
+    $("intra-box").hidden = true;
+    refreshIntraday(s);
+    $("forecast-box").hidden = true;
+    loadForecast().then(() => { if (current === s) { renderForecast(s); drawChart(); } });
+
+    // Historial largo
+    try {
+      const r = await fetch(`h/${s.t}/${fileName(s.c)}.json`);
+      const hist = r.ok ? await r.json() : { d: {} };
+      if (current === s) { currentHistory = hist; drawChart(); histCache.set(s.key, Promise.resolve(hist)); renderSellOdds(s, hist); }
+    } catch (e) {
+      if (current === s) { currentHistory = { d: {} }; drawChart(); }
+    }
+    if (current !== s) return;
+    
+    const radar = $("radar-box");
+    radar.hidden = true;
+    await loadPrediction();
+    const pk = radarPick(s.key);
+    if (pk) {
+      radar.querySelector("strong").textContent = `Subida estimada: ${pct1(pk.expected)} en ${prediction.horizon_days} días`;
+      radar.querySelector("ul").innerHTML = pk.why.map((w) => `<li>${esc(w)}</li>`).join("");
+      radar.hidden = false;
+    }
+  }
+  window.addEventListener("hashchange", () => { openedInPage = !!location.hash.slice(1); route(); });
+
+  // ---- Índice del mercado (prediccion.json → market) ----
+  function renderMarketIndex() {
+    const m = prediction && prediction.market;
+    const box = $("market-index");
+    if (!m || !m.values || m.values.length < 2) { box.hidden = true; return; }
+    box.hidden = false;
+    const chip = (label, v) => `<span class="chip ${v > 0.002 ? "up" : v < -0.002 ? "down" : ""}">${label} <b>${pct1(v)}</b></span>`;
+    $("index-chips").innerHTML = chip("7 días", m.change7) + chip("30 días", m.change30) + chip("90 días", m.change90) +
+      (m.breadth != null ? `<span class="chip" title="Furnis arriba de su mediana del último mes">Subiendo <b>${Math.round(m.breadth * 100)}%</b></span>` : "");
+    drawMarketIndex();
+  }
+
+  function drawMarketIndex() {
+    const K = chartColors();
+    const m = prediction && prediction.market, el = $("index-chart");
+    if (!m || !m.values || el.offsetParent === null) return;
+    const W = Math.max(280, el.clientWidth - 24), H = el.clientHeight - 12;
+    const v = m.values, n = v.length, t0 = Date.parse(m.from + "T00:00:00Z");
+    const pad = { l: 36, r: 8, t: 8, b: 20 };
+    const lo = Math.min(...v), hi = Math.max(...v), span = (hi - lo) || 1;
+    const x = (i) => pad.l + (i / (n - 1)) * (W - pad.l - pad.r);
+    const y = (val) => pad.t + (1 - (val - lo) / span) * (H - pad.t - pad.b);
+    const path = v.map((val, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(val).toFixed(1)}`).join("");
+    const area = `${path}L${x(n - 1).toFixed(1)},${H - pad.b}L${x(0).toFixed(1)},${H - pad.b}Z`;
+    const ticks = [lo, (lo + hi) / 2, hi].map((val) =>
+      `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y(val)}" y2="${y(val)}" stroke="${K.grid}"/>
+       <text x="${pad.l - 6}" y="${y(val) + 3}" text-anchor="end" fill="${K.muted}" font-size="10" font-family="Geist Mono, monospace">${Math.round(val)}</text>`).join("");
+    const dates = [0, Math.floor((n - 1) / 2), n - 1].map((i, k) =>
+      `<text x="${x(i)}" y="${H - 4}" text-anchor="${["start", "middle", "end"][k]}" fill="${K.muted}" font-size="10" font-family="Geist Mono, monospace">${
+        new Date(t0 + i * DAY).toLocaleDateString("es-MX", { month: "short", year: "numeric", timeZone: "UTC" })}</text>`).join("");
+    const base = 100 >= lo && 100 <= hi ? `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y(100)}" y2="${y(100)}" stroke="${K.muted}" stroke-dasharray="3 4" opacity=".6"/>` : "";
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Índice del mercado: ${pct1(m.change90)} en 90 días">
+      <defs><linearGradient id="ix-g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${K.gold}" stop-opacity=".22"/><stop offset="1" stop-color="${K.gold}" stop-opacity="0"/></linearGradient></defs>
+      ${ticks}${base}<path d="${area}" fill="url(#ix-g)"/><path d="${path}" fill="none" stroke="${K.gold}" stroke-width="1.8" stroke-linejoin="round"/>
+      ${dates}<line id="ix-cross" y1="${pad.t}" y2="${H - pad.b}" stroke="${K.cross}" visibility="hidden"/>
+      <circle id="ix-dot" r="4" fill="${K.gold}" stroke="${K.surface}" stroke-width="2" visibility="hidden"/></svg>
+      <div id="ix-tip" class="chart-tip" hidden></div>`;
+    const svg = el.querySelector("svg"), cross = el.querySelector("#ix-cross"), dot = el.querySelector("#ix-dot"), tip = el.querySelector("#ix-tip");
+    const move = (ev) => {
+      const r = svg.getBoundingClientRect();
+      const px = (ev.clientX - r.left) * (W / r.width);
+      const i = Math.max(0, Math.min(n - 1, Math.round((px - pad.l) / (W - pad.l - pad.r) * (n - 1))));
+      cross.setAttribute("x1", x(i)); cross.setAttribute("x2", x(i)); cross.setAttribute("visibility", "visible");
+      dot.setAttribute("cx", x(i)); dot.setAttribute("cy", y(v[i])); dot.setAttribute("visibility", "visible");
+      tip.innerHTML = `<b>${fmtDate(t0 + i * DAY)}</b><br>Índice <span class="num">${v[i].toFixed(1)}</span>` +
+        (i >= 30 ? `<br><span style="color:var(--muted)">30 días: ${pct1(v[i] / v[i - 30] - 1)}</span>` : "");
+      tip.hidden = false;
+      const left = x(i) * (r.width / W) + 12;
+      tip.style.left = `${left + tip.offsetWidth > r.width ? left - 24 - tip.offsetWidth : left}px`;
+      tip.style.top = "8px";
+    };
+    svg.addEventListener("pointermove", move);
+    svg.addEventListener("pointerdown", move);
+    svg.addEventListener("pointerleave", () => { tip.hidden = true; cross.setAttribute("visibility", "hidden"); dot.setAttribute("visibility", "hidden"); });
+  }
+  new ResizeObserver(() => drawMarketIndex()).observe($("index-chart"));
+
+  // ---- Tarjetas de estado (todo sale de los datos, nada fijo) ----
+  const STALE_INDEX = 14 * 3600000;   // el recolector corre cada 12 h
+  let liveError = null;
+  function setTrend(id, text, tone) {
+    const el = $(id);
+    el.textContent = text;
+    el.className = `trend${tone ? " " + tone : ""}`;
+  }
+  function renderStats() {
+    if (!index) return;
+    const selling = all.filter((s) => s.sold > 0).length;
+    setTrend("stat-active", `${fmt(selling)} con ventas en 30 días`);
+
+    const age = Date.now() - new Date(index.updated);
+    $("stat-updated-value").textContent = ago(index.updated);
+    setTrend("stat-updated", age > STALE_INDEX ? "Atrasado: se actualiza cada 12 h" : "Al día (se actualiza cada 12 h)", age > STALE_INDEX ? "down" : "up");
+    $("meta").textContent = `Actualizado ${ago(index.updated)}`;
+
+    if (prediction) {
+      const n = (prediction.picks || []).filter((p) => p.expected > 0.02).length;
+      setTrend("stat-radar", n ? `${n} en el radar` : "Radar sin recomendaciones", n ? "up" : "");
+    }
+
+    if (!index.live) {
+      $("stat-live").textContent = "Apagado";
+      setTrend("stat-live-detail", "Este hotel no tiene servidor en vivo");
+    } else if (live && live.t) {
+      const lag = Math.max(0, Math.round(Date.now() / 1000 - live.t));
+      const stale = lag > 120 || liveError;
+      $("stat-live").textContent = stale ? "Atrasado" : "En vivo";
+      const parts = [`${fmt(Object.keys(live.items || {}).length)} precios`, `hace ${lag < 60 ? lag + " s" : Math.round(lag / 60) + " min"}`];
+      if (live.top_cycle_s) parts.push(`${live.top ? "top " + fmt(live.top) : "más vendidos"} cada ${Math.round(live.top_cycle_s)} s`);
+      setTrend("stat-live-detail", liveError ? `Sin conexión (${liveError}); último dato ${parts[1]}` : parts.join(" · "), stale ? "down" : "up");
+    } else if (liveError) {
+      $("stat-live").textContent = "Sin conexión";
+      setTrend("stat-live-detail", liveError, "down");
+    } else {
+      $("stat-live").textContent = "…";
+      setTrend("stat-live-detail", "Conectando");
+    }
+  }
+  setInterval(renderStats, 5000);
+
+  // ---- App Logic ----
+  function showView(name) {
+    view = name;
+    document.querySelectorAll(".nav-item[data-view]").forEach(b => {
+      b.classList.toggle("active", b.dataset.view === name);
+      if (b.dataset.view === name) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+    });
+    document.querySelectorAll(".view-content").forEach(v => {
+      v.classList.toggle("active", v.id === name + "-view");
+    });
+    const inMore = ["radar", "launches", "exits", "budget"].includes(name);
+    $("more-btn").classList.toggle("active", inMore);
+    if (inMore) $("more-btn").setAttribute("aria-current", "page"); else $("more-btn").removeAttribute("aria-current");
+    closeMore(); closeNavMore();
+    $("nav-more-btn").classList.toggle("active", ["radar", "launches"].includes(name));
+    window.scrollTo(0, 0);
+    if (name === "home") renderHome();
+    if (name === "radar") renderRadar();
+    if (name === "live") renderLiveTab();
+    if (name === "launches") renderLaunches();
+    if (name === "exits") renderExits();
+    if (name === "deals") { fillDealForm(); renderDeals(); }
+  }
+  
+  document.querySelectorAll(".nav-group").forEach((g) => g.addEventListener("click", (ev) => {
+    const b = ev.target.closest(".nav-item[data-view]");
+    if (b) showView(b.dataset.view);
+  }));
+  // enlace "Ver todas las salidas" de la ficha: cierra el detalle y abre la pestaña
+  $("exit-box").addEventListener("click", (ev) => {
+    const go = ev.target.closest("[data-goto]");
+    if (!go) return;
+    ev.preventDefault();
+    closeDetail();
+    showView(go.dataset.goto);
+  });
+  // "Más" en la barra del celular: Radar, Nuevos, Salidas e Inversor
+  function closeMore() { $("more-menu").hidden = true; $("more-btn").setAttribute("aria-expanded", "false"); }
+  $("more-btn").addEventListener("click", () => {
+    const open = $("more-menu").hidden;
+    $("more-menu").hidden = !open;
+    $("more-btn").setAttribute("aria-expanded", String(open));
+    if (open) $("more-menu").querySelector("button").focus();
+  });
+  document.addEventListener("click", (ev) => {
+    if (!$("more-menu").hidden && !ev.target.closest("#more-menu, #more-btn")) closeMore();
+  });
+  // Tema oscuro (de inicio) o claro; se guarda en este navegador
+  function applyTheme(t) {
+    if (t === "claro") document.documentElement.dataset.theme = "claro"; else delete document.documentElement.dataset.theme;
+    $("theme-btn").textContent = t === "claro" ? "Claro ▾" : "Oscuro ▾";
+    $("theme-btn").setAttribute("aria-label", t === "claro" ? "Cambiar a tema oscuro" : "Cambiar a tema claro");
+    document.querySelector('meta[name="theme-color"]').content = t === "claro" ? "#F4F5F2" : "#0B1016";
+    try { localStorage.setItem("tema", t); } catch (e) {}
+    if (current) { drawChart(); if (!$("intra-box").hidden) drawIntraday(); }
+    drawMarketIndex();
+  }
+  $("theme-btn").addEventListener("click", () => applyTheme(document.documentElement.dataset.theme === "claro" ? "oscuro" : "claro"));
+  applyTheme(document.documentElement.dataset.theme === "claro" ? "claro" : "oscuro");
+  // "Más" del encabezado: Radar y Nuevos
+  function closeNavMore() { $("nav-more-menu").hidden = true; $("nav-more-btn").setAttribute("aria-expanded", "false"); }
+  $("nav-more-btn").addEventListener("click", () => {
+    const open = $("nav-more-menu").hidden;
+    $("nav-more-menu").hidden = !open;
+    $("nav-more-btn").setAttribute("aria-expanded", String(open));
+  });
+  document.addEventListener("click", (ev) => { if (!ev.target.closest(".nav-more")) closeNavMore(); });
+
+  // el encabezado lleva línea abajo solo cuando ya hay contenido debajo
+  const head = $("site-head");
+  addEventListener("scroll", () => head.classList.toggle("scrolled", scrollY > 4), { passive: true });
+
+  let searchTimer;
+  $("q").addEventListener("input", () => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => { shown = PAGE; renderList(); }, 150);
+  });
+  $("dormant").addEventListener("change", () => { shown = PAGE; renderList(); });
+  $("sort").addEventListener("click", (ev) => {
+    const b = ev.target.closest("button"); if (b) setSort(b.dataset.sort);
+  });
+
+  $("range").addEventListener("click", (ev) => {
+    const b = ev.target.closest("button"); if (!b) return;
+    rangeDays = Number(b.dataset.days);
+    hoverIdx = null;
+    $("range").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    drawChart();
+  });
+
+  // si el detalle se abrió desde la página, "atrás" lo cierra; si llegaron con el enlace directo, se limpia el hash
+  function closeDetail() {
+    if (openedInPage) history.back();
+    else location.hash = "dashboard-root";
+  }
+  $("back").addEventListener("click", closeDetail);
+  // sin tocar la dirección: el # de la página se usa para abrir furnis
+  $("skip").addEventListener("click", (e) => { e.preventDefault(); $("contenido").focus(); });
+  $("overlay").addEventListener("click", (e) => { if (e.target === $("overlay")) closeDetail(); });
+
+  // Teclado: Enter abre filas y tarjetas, Esc cierra el detalle, "/" va al buscador
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !$("more-menu").hidden) { closeMore(); $("more-btn").focus(); return; }
+    if (e.key === "Escape" && !$("nav-more-menu").hidden) { closeNavMore(); $("nav-more-btn").focus(); return; }
+    if (e.key === "Escape" && current) { e.preventDefault(); closeDetail(); return; }
+    if (e.key === "/" && !e.target.closest("input, select, textarea") && !current) {
+      e.preventDefault();
+      if (view === "home") $("home-q").focus(); else { showView("market"); $("q").focus(); }
+      return;
+    }
+    if ((e.key === "Enter" || e.key === " ") && e.target.matches("tr[tabindex], .radar-card[tabindex]")) {
+      e.preventDefault(); e.target.click();
+    }
+  });
+
+  $("budget-days").addEventListener("click", (ev) => {
+    const b = ev.target.closest("button"); if (!b) return;
+    budgetDays = Number(b.dataset.days);
+    $("budget-days").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  });
+
+  // ---- Initial Fetch ----
+  console.log("Cargando HabboMarket UI...");
+  const exitsReady = loadExits();
+  fetch(`indice.json?t=${Date.now()}`)
+    .then(r => r.json())
+    .then(async json => {
+      await exitsReady;
+      index = json;
+      console.log("Índice cargado:", index.hotel, "Items:", Object.keys(index.items || {}).length, "Actualizado:", index.updated);
+      // solo furnis de créditos: los NFT (código con "nft") no se compran con créditos
+      all = Object.entries(index.items || {}).filter(([k]) => !/nft/i.test(k.split(":")[1] || "")).map(([k, e]) => enrich(k, e));
+      byKey = new Map(all.map((x) => [x.key, x]));
+      
+      $("hero-count").textContent = fmt(all.length);
+      $("hotel-name").textContent = `Mercadillo de ${index.hotel}`;
+      $("hotel-sub").textContent = index.hotel;
+      ["compra", "vende", "espera"].forEach((k) => { $(`guide-${k}`).innerHTML = selloHtml(k); });
+      document.title = `Furnómetro — Mercadillo de ${index.hotel}`;
+      $("market-title").textContent = `Qué conviene comprar y vender ahora en el Mercadillo de ${index.hotel}, y cuánto vale cada uno de sus ${fmt(all.length)} furnis.`;
+      
+      renderStats();
+      loadPrediction().then(() => { renderStats(); renderMarketIndex(); });
+      
+      // Hotel switch
+      const switchEl = $("hotel-switch");
+      Object.entries(index.hotels || {}).forEach(([id, cfg]) => {
+        const opt = document.createElement("option");
+        opt.value = id; opt.textContent = cfg.name;
+        opt.selected = id === index.hotel;
+        switchEl.appendChild(opt);
+      });
+      switchEl.addEventListener("change", (e) => {
+        const url = index.hotels[e.target.value].url;
+        location.href = url;
+      });
+
+      renderCats();
+      renderList();
+      renderHome();
+      route();
+
+      if (index.live) {
+        console.log("Iniciando seguimiento en vivo:", index.live);
+        const loadLive = async () => {
+          try {
+            // no-cache: el navegador revalida con ETag y, si vivo.json no cambió, no lo vuelve a bajar
+            const r = await fetch(index.live, { cache: "no-cache" });
+            if (!r.ok) {
+                console.error("Fallo al cargar datos en vivo:", r.status, r.statusText);
+                showLiveProblem(`el servidor respondió ${r.status}`);
+                return;
+            }
+            const data = await r.json();
+            liveError = null;
+            if (live && data.t === live.t) { renderStats(); return; }   // mismo archivo: nada que redibujar
+            live = data;
+            renderStats();
+            all.forEach(applyLiveTo);
+            renderNow();
+            const ind = $("live-indicator");
+            ind.classList.remove("offline");
+            ind.querySelector("span:last-child").textContent = "En vivo";
+            ind.hidden = false;
+            if (view === "market") renderList();
+            if (view === "home") renderRails();
+            if (view === "live") renderLiveTab();
+            if (view === "deals") renderDeals();
+            if (view === "exits") renderExits();
+            if (current) {
+                // Si el furni actual tiene precio en vivo, actualizar vista
+                $("detail-price").textContent = current.price ? fmt(current.price) : "Sin ofertas";
+                $("detail-price").classList.toggle("none", !current.price);
+                const exitChanged = !!current.exit !== !$("exit-box").hidden;
+                if (exitChanged) route();   // se acaba de detectar (o dejó de detectarse) la salida: se rehace la ficha
+                else { renderFair(current); renderExit(current); renderVerdict(current); }
+                if (forecast) renderForecast(current);   // la probabilidad de ganar cambia con el precio en vivo
+                refreshIntraday(current);   // el punto "ahora" y la señal de venta cambian con el precio en vivo
+                const pill = $("detail-price").parentElement.querySelector(".delta-pill");
+                if (pill) {   // antes fallaba aquí si el detalle no tenía esta etiqueta, y apagaba el "EN VIVO"
+                  const delta = current.delta;
+                  pill.className = `delta-pill ${!delta ? "flat" : delta < -0.05 ? "down" : delta > 0.05 ? "up" : "flat"}`;
+                  pill.textContent = delta != null ? pct(delta) : "sin oferta";
+                }
+            }
+          } catch (e) {
+            console.error("Error en conexión en vivo (¿CORS, certificado o servidor caído?):", e);
+            showLiveProblem("no se pudo conectar con el servidor");
+            if (view === "live" && !live) {
+              $("live-rows").innerHTML = `<tr><td colspan="4" class="empty">El servidor en vivo no responde. La página sigue con los datos publicados por GitHub.</td></tr>`;
+            }
+          }
+        };
+        function showLiveProblem(reason) {
+          liveError = reason;
+          renderStats();
+          renderNow();
+          const ind = $("live-indicator");
+          ind.classList.add("offline");
+          ind.querySelector("span:last-child").textContent = "Sin en vivo";
+          ind.title = `Precios en vivo no disponibles: ${reason}`;
+          ind.hidden = false;
+          if (view === "live" && !live) {
+            $("live-rows").innerHTML = `<tr><td colspan="4" class="empty">Precios en vivo no disponibles (${esc(reason)}). La página sigue con los datos publicados por GitHub.</td></tr>`;
+          }
+        }
+        // cada 15 s y solo con la pestaña visible; al volver a ella se pone al día
+        let lastLive = 0;
+        const tickLive = () => {
+          if (document.hidden || Date.now() - lastLive < LIVE_EVERY - 1000) return;
+          lastLive = Date.now();
+          loadLive();
+        };
+        tickLive();
+        setInterval(tickLive, LIVE_EVERY);
+        document.addEventListener("visibilitychange", tickLive);
+      } else {
+        console.warn("No se configuró URL de datos en vivo para este hotel.");
+      }
+    })
+    .catch(err => {
+        console.error("Error crítico cargando la aplicación:", err);
+        $("market-title").innerHTML = `<span style="color:var(--red)">No se pudieron cargar los datos. Intenta de nuevo en unos minutos.</span>`;
+    });
+
+  // Budget logic simplified for this example
+  $("budget-go").addEventListener("click", async () => {
+    const fee = Number(index.fee_pct ?? 1);
+    const budget = parseInt($("budget").value, 10);
+    if (!budget || budget < 1) return;
+    const btn = $("budget-go");
+    btn.disabled = true; btn.textContent = "Midiendo tiempos de venta…";
+
+    const cands = all.map((s) => {
+      const net = s.price && s.fair ? Math.round(s.fair * (1 - fee / 100) - s.price) : 0;
+      return { ...s, net, roi: s.price ? net / s.price : 0 };
+    }).filter((s) => !(s.f && daysAgo(s.f) < 14) && s.fairOk)
+      .filter((s) => s.hasFair && s.price && s.price <= budget && s.perDay >= 1 && s.net >= 2 && s.roi >= 0.03)
+      .sort((a, b) => b.roi - a.roi || b.perDay - a.perDay)
+      .slice(0, 60);
+    await loadPrediction();
+    const hists = await Promise.all(cands.map(loadHist));
+    btn.disabled = false; btn.textContent = "Calcular inversión";
+
+    // solo entra si, al precio justo, es más probable que sí se venda en el plazo elegido que que no
+    const picks = []; let left = budget;
+    cands.forEach((c, i) => {
+      if (picks.length >= 10 || c.price > left) return;
+      const o = sellOdds(hists[i], c.fair);
+      if (!o) return;
+      c.odds = o; c.p = probWithin(o, budgetDays);
+      if (c.p >= 0.5) { picks.push(c); left -= c.price; }
+    });
+
+    if (!picks.length) {
+      $("budget-out").innerHTML = `<div class="empty"><strong>Nada convence por ahora</strong>Ningún furni que quepa en tu presupuesto está por debajo de su precio justo y tiene al menos 50% de probabilidad de venderse al justo en ${budgetDays} días.</div>`;
+      return;
+    }
+    
+    const spent = budget - left, profit = picks.reduce((a, p) => a + p.net, 0);
+    $("budget-out").innerHTML = `
+      <div class="stats-grid" style="margin-top:24px">
+        <div class="stat-card">
+          <span class="label">Inversión total</span>
+          <span class="value">${fmt(spent)}</span>
+        </div>
+        <div class="stat-card">
+          <span class="label">Ganancia si todo se vende al justo</span>
+          <span class="value" style="color:var(--green)">+${fmt(profit)}</span>
+        </div>
+      </div>
+      <div class="data-section" style="margin-top:24px">
+        <div class="table-scroll"><table class="market-table">
+          <thead><tr><th scope="col">Furni</th><th scope="col" class="r">Compra</th><th scope="col" class="r col-hide-sm">Vende a</th><th scope="col" class="r">Ganancia</th><th scope="col" class="r">Venta en ≤${budgetDays} d</th><th scope="col" class="r col-hide-sm">Normalmente</th></tr></thead>
+          <tbody>
+            ${picks.map(p => `<tr data-key="${p.key}" tabindex="0">
+              <td><div class="furni-cell">
+                <div class="furni-icon"><img ${iconAttrs(p)} alt=""></div>
+                <div style="min-width:0"><span class="furni-name">${esc(p.name)}</span><span class="furni-key">${esc(p.c)}</span></div>
+              </div></td>
+              <td class="r"><span class="price-val">${fmt(p.price)}</span></td>
+              <td class="r col-hide-sm"><span class="price-val">${fmt(p.fair)}</span></td>
+              <td class="r"><span class="delta-pill down">+${fmt(p.net)} (${Math.round(p.roi * 100)}%)</span></td>
+              <td class="r num" style="color:${pctTone(p.p)}">${Math.round(p.p * 100)}%</td>
+              <td class="r num col-hide-sm">${typicalWait(p.odds)}</td>
+            </tr>`).join("")}
+          </tbody>
+        </table></div>
+      </div>`;
+    bindRows($("budget-out"));
+  });
+
+})();
+</script>
+</body>
+</html>
